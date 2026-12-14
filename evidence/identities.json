@@ -1,0 +1,17 @@
+{
+  "partner": {
+    "display_name": "dbx-proof-partner",
+    "application_id": "12fcbb34-1577-42eb-b10f-094df63ed899",
+    "profile": "liam-free-sp"
+  },
+  "consultant": {
+    "display_name": "dbx-proof-consultant",
+    "application_id": "c1df5413-f616-4c5e-b7da-bbdceda640ef",
+    "profile": "liam-free-sp-consultant"
+  },
+  "nocaller": {
+    "display_name": "dbx-proof-nocaller",
+    "application_id": "723329b3-3bbf-4db4-9018-d577b4ce23f4",
+    "profile": "liam-free-sp-nocaller"
+  }
+}

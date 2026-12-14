@@ -1,0 +1,152 @@
+[
+  {
+    "feature": "sql_warehouse",
+    "how": "starter warehouse: get size, run select 1",
+    "checked_at": "2026-12-14T17:15:12+00:00",
+    "available": true,
+    "observed": {
+      "cluster_size": "2X-Small",
+      "serverless": true,
+      "dbsql_version": "2026.47",
+      "select_1": "1"
+    },
+    "error": null
+  },
+  {
+    "feature": "catalog_schema_volume",
+    "how": "create catalog, schema and volume; list catalogs",
+    "checked_at": "2026-12-14T17:15:17+00:00",
+    "available": true,
+    "observed": {
+      "catalogs": [
+        "dbx_proof",
+        "samples",
+        "system",
+        "workspace"
+      ],
+      "schema": "dbx_proof.probe",
+      "volume": "dbx_proof.probe.files"
+    },
+    "error": null
+  },
+  {
+    "feature": "row_filter_and_column_mask",
+    "how": "attach a SQL UDF row filter and column mask; read as owner and second identity",
+    "checked_at": "2026-12-14T17:15:19+00:00",
+    "available": true,
+    "observed": {
+      "owner_rows (filter eng<=2, admin sees rate)": [
+        [
+          "1",
+          "100.00"
+        ],
+        [
+          "2",
+          "200.00"
+        ]
+      ],
+      "second_identity_rows (rate masked)": [
+        [
+          "1",
+          null
+        ],
+        [
+          "2",
+          null
+        ]
+      ]
+    },
+    "error": null
+  },
+  {
+    "feature": "second_identity",
+    "how": "workspace service principals with OAuth secrets (scripts/identities.py); current_user()",
+    "checked_at": "2026-12-14T17:15:34+00:00",
+    "available": true,
+    "observed": {
+      "partner": {
+        "kind": "workspace service principal, OAuth M2M secret",
+        "current_user_is_application_id": true
+      },
+      "consultant": {
+        "kind": "workspace service principal, OAuth M2M secret",
+        "current_user_is_application_id": true
+      },
+      "nocaller": {
+        "kind": "workspace service principal, OAuth M2M secret",
+        "current_user_is_application_id": true
+      }
+    },
+    "error": null
+  },
+  {
+    "feature": "group_membership_functions",
+    "how": "is_member() and is_account_group_member() on workspace groups",
+    "checked_at": "2026-12-14T17:15:38+00:00",
+    "available": true,
+    "observed": {
+      "is_member('admins')": "true",
+      "is_member('users')": "true",
+      "is_member('bizdata_service')": "true",
+      "is_account_group_member('admins')": "false",
+      "is_account_group_member('users')": "false",
+      "is_account_group_member('bizdata_service')": "false",
+      "note": "owner is in workspace groups admins, users and bizdata_service; is_member() works on workspace groups, is_account_group_member() is false for every group on this workspace"
+    },
+    "error": null
+  },
+  {
+    "feature": "ai_search_delta_sync",
+    "how": "STANDARD endpoint, TRIGGERED Delta Sync index, self-managed 8-dim vectors on 10 rows, filtered query",
+    "checked_at": "2026-12-14T17:15:39+00:00",
+    "available": false,
+    "observed": {
+      "endpoint_type": "EndpointType.STANDARD",
+      "endpoint_state": "EndpointStatusState.PROVISIONING",
+      "index_ready": false,
+      "indexed_row_count": null,
+      "direct_vector_access": "not probed (work order: not supported on Free Edition)",
+      "status_message": "Delta sync index creation is pending endpoint provisioning. The index is created once endpoint dbx-proof-vs's compute is ready, which can take several minutes after the endpoint shows ONLINE. It does not wait for target-QPS scaling. The index has been waiting 13 min. Waits under 30 min are expected "
+    },
+    "error": null
+  },
+  {
+    "feature": "genie_space_and_conversation_api",
+    "how": "create_space on the probe table; start_conversation_and_wait; read result",
+    "checked_at": "2026-12-14T17:15:41+00:00",
+    "available": true,
+    "observed": {
+      "space_id": "01f1f7e010c51a71baf44e9dd42f8584",
+      "status": "COMPLETED",
+      "sql": "SELECT COUNT(*) AS row_count FROM `dbx_proof`.`probe`.`t`;",
+      "result": [
+        [
+          "2"
+        ]
+      ],
+      "note": "the probe table's row filter keeps 2 of 3 rows; Genie's count runs as the asker"
+    },
+    "error": null
+  },
+  {
+    "feature": "system_tables",
+    "how": "select count(*) from system.access.audit, system.query.history, system.billing.usage",
+    "checked_at": "2026-12-14T17:15:55+00:00",
+    "available": true,
+    "observed": {
+      "system.access.audit": {
+        "readable": true,
+        "rows": 0
+      },
+      "system.query.history": {
+        "readable": true,
+        "rows": 0
+      },
+      "system.billing.usage": {
+        "readable": true,
+        "rows": 0
+      }
+    },
+    "error": null
+  }
+]
