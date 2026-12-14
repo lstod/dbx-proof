@@ -1,0 +1,73 @@
+{
+  "rule": "spec \u00a74 row-set hash at the export's scale; Postgres re-read live as bizdata-checks",
+  "tables": {
+    "engagement_burn_v1": {
+      "postgres_rows": 264,
+      "databricks_rows": 264,
+      "postgres_sha256": "bea45479a893bc6403122ee15cd58244adac4fa66d52f515ce9c7fc82830df35",
+      "databricks_sha256": "bea45479a893bc6403122ee15cd58244adac4fa66d52f515ce9c7fc82830df35",
+      "match": true,
+      "manifest_sha256": "bea45479a893bc6403122ee15cd58244adac4fa66d52f515ce9c7fc82830df35",
+      "values_rounded_to_18_places_in_export": 1676,
+      "columns": 41,
+      "columns_with_comment": 40,
+      "table_comment": true
+    },
+    "engagement_financials_v1": {
+      "postgres_rows": 264,
+      "databricks_rows": 264,
+      "postgres_sha256": "8f5fcfbfffe7dfe58e96ebfad40d4b73b9d3a4ab1c01b7c25add6555303a2d55",
+      "databricks_sha256": "8f5fcfbfffe7dfe58e96ebfad40d4b73b9d3a4ab1c01b7c25add6555303a2d55",
+      "match": true,
+      "manifest_sha256": "8f5fcfbfffe7dfe58e96ebfad40d4b73b9d3a4ab1c01b7c25add6555303a2d55",
+      "values_rounded_to_18_places_in_export": 1824,
+      "columns": 47,
+      "columns_with_comment": 46,
+      "table_comment": true
+    },
+    "engagement_health_v1": {
+      "postgres_rows": 264,
+      "databricks_rows": 264,
+      "postgres_sha256": "1b898448548bf20e5921c5fe2babe07ec696e19799acec267ecbfe231fef41b0",
+      "databricks_sha256": "1b898448548bf20e5921c5fe2babe07ec696e19799acec267ecbfe231fef41b0",
+      "match": true,
+      "manifest_sha256": "1b898448548bf20e5921c5fe2babe07ec696e19799acec267ecbfe231fef41b0",
+      "values_rounded_to_18_places_in_export": 0,
+      "columns": 12,
+      "columns_with_comment": 11,
+      "table_comment": true
+    },
+    "portfolio_coverage_v1": {
+      "postgres_rows": 53,
+      "databricks_rows": 53,
+      "postgres_sha256": "fb005ed514f9f1865ac80788ce1f5f96c0d5fb1fe2e419d6a9d8878c87a5b483",
+      "databricks_sha256": "fb005ed514f9f1865ac80788ce1f5f96c0d5fb1fe2e419d6a9d8878c87a5b483",
+      "match": true,
+      "manifest_sha256": "fb005ed514f9f1865ac80788ce1f5f96c0d5fb1fe2e419d6a9d8878c87a5b483",
+      "values_rounded_to_18_places_in_export": 0,
+      "columns": 7,
+      "columns_with_comment": 6,
+      "table_comment": true
+    },
+    "portfolio_summary_v1": {
+      "postgres_rows": 12,
+      "databricks_rows": 12,
+      "postgres_sha256": "70859ac8775fe8e2d92a3de03b5173dbf846532243eebf9859d689c5e732e980",
+      "databricks_sha256": "70859ac8775fe8e2d92a3de03b5173dbf846532243eebf9859d689c5e732e980",
+      "match": true,
+      "manifest_sha256": "70859ac8775fe8e2d92a3de03b5173dbf846532243eebf9859d689c5e732e980",
+      "values_rounded_to_18_places_in_export": 35,
+      "columns": 18,
+      "columns_with_comment": 17,
+      "table_comment": true
+    }
+  },
+  "delta_versions": {
+    "engagement_burn_v1": 40,
+    "engagement_financials_v1": 46,
+    "engagement_health_v1": 11,
+    "portfolio_coverage_v1": 6,
+    "portfolio_summary_v1": 17
+  },
+  "all_match": true
+}
