@@ -1,0 +1,161 @@
+{
+  "space_id": "01f1f7eaf0ca1f959f4f1543c485ecb3",
+  "title": "dbx-proof gold (finished)",
+  "serialized_space": {
+    "version": 2,
+    "data_sources": {
+      "tables": [
+        {
+          "identifier": "dbx_proof.gold.engagement_burn_v1"
+        },
+        {
+          "identifier": "dbx_proof.gold.engagement_financials_v1"
+        },
+        {
+          "identifier": "dbx_proof.gold.engagement_health_v1"
+        },
+        {
+          "identifier": "dbx_proof.gold.portfolio_coverage_v1"
+        },
+        {
+          "identifier": "dbx_proof.gold.portfolio_summary_v1"
+        }
+      ]
+    },
+    "instructions": {
+      "text_instructions": [
+        {
+          "id": "4a683646f5770b097101665ab6a6dc6f",
+          "content": [
+            "These five tables are BizData's certified views (seed 42): monthly data from September 2025 to August 2026, and weekly coverage over the same span.\n",
+            "\n",
+            "Periods. A period is a calendar month. In engagement_burn_v1, engagement_financials_v1, engagement_health_v1 and portfolio_summary_v1 the month is period_start, the first day of the month: August 2026 is period_start = DATE'2026-08-01'. Filter on period_start; never derive the month from as_of, last_entry_date or another date. Columns ending _to_date are cumulative to the end of that month; period_hours is that month alone. A change \"from last month\" is the *_delta_vs_prior_period column on the later month's row.\n",
+            "\n",
+            "Ratios. Columns ending _ratio run 0 to 1 (burn_ratio, margin_ratio, portfolio_burn_ratio, blended_margin_ratio, realisation_ratio). Burn % and margin % mean these ratios; show them as percentages to one decimal place (0.6523 is 65.2%). pct_active_reporting is already a percentage.\n",
+            "\n",
+            "Scope. Portfolio figures for active engagements (number active, clients active, number green, hours, cost and revenue totals, portfolio burn, blended margin, mean health score and their changes) come from portfolio_summary_v1, which counts only engagements with status = 'active'. Do not recompute them from the engagement tables. Blended margin is a ratio of sums, never an average of margin_ratio. Questions about all engagements, or about one engagement, use engagement_burn_v1 (hours, burn, run rate, margin, people, projection confidence), engagement_financials_v1 (invoiced, paid, unbilled work in progress, client payment days) and engagement_health_v1 (score, band); these hold every engagement live in the month, whatever its status.\n",
+            "\n",
+            "Definitions. Billable hours are time entries with billable = true. An engagement is at risk when burn_ratio > 0.70 or margin_ratio < 0.15 (BizData's thresholds burn_pct > 70, margin_pct < 15). Health bands: green 70 and up, amber 40 to under 70, red under 40. Client payment days (DSO) belong to the client: use the table function client_payment_days(client_id, 'YYYY-MM-01'); never compute them from raw columns. Coverage is firm-wide, by week: use unreadable_weeks() for weeks that can't be read; such a week is never reported as zero hours.\n",
+            "\n",
+            "Answers. Return only the period the question names: filter weeks, months and function results to it (a question about a week in August 2026 returns only weeks starting in August 2026). State the period and the scope (all engagements, active engagements, one engagement or one client) of every number. If a question needs data these tables don't hold (forecasts, people's pay, periods outside the data), say so instead of approximating."
+          ]
+        }
+      ],
+      "example_question_sqls": [
+        {
+          "id": "026fb41aaa90667ee7cc6e7a044c9d4a",
+          "question": [
+            "What was engagement 11's weekly run rate in August 2026?"
+          ],
+          "sql": [
+            "select engagement_id, period_start, weekly_run_rate_4wk, weeks_counted from dbx_proof.gold.engagement_burn_v1 where engagement_id = 11 and period_start = date'2026-08-01'"
+          ]
+        },
+        {
+          "id": "2235794855949d49f3713d745dbd60f6",
+          "question": [
+            "What was engagement 19's burn in August 2026?"
+          ],
+          "sql": [
+            "select engagement_id, period_start, burn_ratio, round(100 * burn_ratio, 1) as burn_pct from dbx_proof.gold.engagement_burn_v1 where engagement_id = 19 and period_start = date'2026-08-01'"
+          ]
+        },
+        {
+          "id": "29fc15cd2e7f5ca8c3229dfd7c87f693",
+          "question": [
+            "How much did blended margin change from July to August 2026?"
+          ],
+          "sql": [
+            "select period_start, blended_margin_ratio, blended_margin_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'"
+          ]
+        },
+        {
+          "id": "3c70e2e6570201bf0c21b88cda4bd8a6",
+          "question": [
+            "What was engagement 5's margin in August 2026?"
+          ],
+          "sql": [
+            "select engagement_id, period_start, fee_type, margin_ratio, round(100 * margin_ratio, 1) as margin_pct from dbx_proof.gold.engagement_burn_v1 where engagement_id = 5 and period_start = date'2026-08-01'"
+          ]
+        },
+        {
+          "id": "6970490152cbd59291b22fc29029d934",
+          "question": [
+            "How many clients had an active engagement in August 2026?"
+          ],
+          "sql": [
+            "select period_start, clients_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'"
+          ]
+        },
+        {
+          "id": "8179e91ca2385abe121a27c23f744e6f",
+          "question": [
+            "How many weeks were unreadable firm-wide across the whole data?"
+          ],
+          "sql": [
+            "select count(*) as unreadable_weeks from dbx_proof.gold.unreadable_weeks()"
+          ]
+        },
+        {
+          "id": "89b1b065df298a8ddb0e866df690e9cc",
+          "question": [
+            "What was the mean health score of active engagements in August 2026?"
+          ],
+          "sql": [
+            "select period_start, mean_health_score from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'"
+          ]
+        },
+        {
+          "id": "da6c96576b599247af0a435213f0af4a",
+          "question": [
+            "Which week in August 2026 was unreadable firm-wide?"
+          ],
+          "sql": [
+            "select week_start, week_end, pct_active_reporting from dbx_proof.gold.unreadable_weeks() where week_start between date'2026-08-01' and date'2026-08-31'"
+          ]
+        },
+        {
+          "id": "e94a45b16dd6c089ec23ac90ad994fad",
+          "question": [
+            "How many people logged time on engagement 20 in August 2026?"
+          ],
+          "sql": [
+            "select engagement_id, period_start, people_count from dbx_proof.gold.engagement_burn_v1 where engagement_id = 20 and period_start = date'2026-08-01'"
+          ]
+        },
+        {
+          "id": "f6b9ad487653620284d84440cfe73164",
+          "question": [
+            "What percentage of active engagements reported time in the week starting 10 August 2026?"
+          ],
+          "sql": [
+            "select week_start, engagements_active, engagements_reporting, pct_active_reporting from dbx_proof.gold.portfolio_coverage_v1 where week_start = date'2026-08-10'"
+          ]
+        }
+      ],
+      "sql_functions": [
+        {
+          "id": "23609d17a9f6e07387a148bdcb477f28",
+          "identifier": "dbx_proof.gold.client_payment_days"
+        },
+        {
+          "id": "a0e30c2a198d91fa73d526e0057d4dd3",
+          "identifier": "dbx_proof.gold.unreadable_weeks"
+        }
+      ]
+    }
+  },
+  "serialized_space_sha256": "91a2281c88f749c767218668b30fbd47c57e0bb976a6f3eff2a672982bb65380",
+  "update_time": "seconds: 1797273192\nnanos: 163000000\n",
+  "setup": {
+    "functions": {
+      "dbx_proof.gold.client_payment_days": "created",
+      "dbx_proof.gold.unreadable_weeks": "created"
+    },
+    "sql_functions_in_space": "accepted",
+    "spaces": {
+      "dbx-proof gold (tables only)": "updated",
+      "dbx-proof gold (finished)": "updated"
+    }
+  }
+}

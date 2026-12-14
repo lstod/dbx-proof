@@ -1,0 +1,28 @@
+{
+  "space_id": "01f1f7eaf06c1dad87edb80399915c02",
+  "title": "dbx-proof gold (tables only)",
+  "serialized_space": {
+    "version": 2,
+    "data_sources": {
+      "tables": [
+        {
+          "identifier": "dbx_proof.gold.engagement_burn_v1"
+        },
+        {
+          "identifier": "dbx_proof.gold.engagement_financials_v1"
+        },
+        {
+          "identifier": "dbx_proof.gold.engagement_health_v1"
+        },
+        {
+          "identifier": "dbx_proof.gold.portfolio_coverage_v1"
+        },
+        {
+          "identifier": "dbx_proof.gold.portfolio_summary_v1"
+        }
+      ]
+    }
+  },
+  "serialized_space_sha256": "fceba4b60aadb58ae439d259254a327d0d4f8be086065f84f8d19fabe74b50c6",
+  "update_time": "seconds: 1797273191\nnanos: 674000000\n"
+}

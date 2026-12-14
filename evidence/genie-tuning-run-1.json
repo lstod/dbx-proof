@@ -1,0 +1,329 @@
+{
+  "mode": "tuning",
+  "space_id": "01f1f7eaf0ca1f959f4f1543c485ecb3",
+  "space_sha256": "dfea86664db6e43b1a943dfb15e76974734b3039c2111ffa989580436747e15b",
+  "at": "2026-12-14T18:23:25+00:00",
+  "score": 0,
+  "of": 10,
+  "questions": [
+    {
+      "id": "q05",
+      "question": "What was the mean health score of active engagements in August 2026?",
+      "kind": "score",
+      "certified_value": "83.4222222222222222",
+      "decoys": [
+        "84.6555555555555556",
+        "82.4300000000000000"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:20:44+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eb142719c8a92c5264519bd843",
+          "message_id": "01f1f7eb1440127da54d789ec792b21d",
+          "seconds": 12.4,
+          "text": [],
+          "sql": null,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q07",
+      "question": "How much did blended margin change from July to August 2026?",
+      "kind": "ratio",
+      "certified_value": "-0.02894613621403041463",
+      "decoys": [
+        "-0.03493260630874011831"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:20:44+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eb14271a5fa09f1c278e701e3b",
+          "message_id": "01f1f7eb14401114888b8cb98da362dc",
+          "seconds": 9.7,
+          "text": [],
+          "sql": null,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q09",
+      "question": "What was engagement 19's burn in August 2026?",
+      "kind": "ratio",
+      "certified_value": "0.86893617021276595745",
+      "decoys": [
+        "0.75819148936170212766"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:20:44+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eb142719f296ade311147442c7",
+          "message_id": "01f1f7eb14401a42a245c59f725e2b51",
+          "seconds": 9.2,
+          "text": [],
+          "sql": null,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q15",
+      "question": "How many weeks were unreadable firm-wide across the whole data?",
+      "kind": "count",
+      "certified_value": "2",
+      "decoys": [],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:20:53+00:00",
+          "retries": [
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED"
+          ],
+          "status": "ERROR",
+          "error": "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+          "seconds": 148.1,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 1
+    },
+    {
+      "id": "q16",
+      "question": "Which week in August 2026 was unreadable firm-wide?",
+      "kind": "date",
+      "certified_value": "2026-08-10",
+      "decoys": [
+        "2025-09-22"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:20:54+00:00",
+          "retries": [
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+            "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED"
+          ],
+          "status": "ERROR",
+          "error": "failed to reach COMPLETED, got MessageStatus.FAILED: current status: MessageStatus.FAILED",
+          "seconds": 151.1,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 1
+    },
+    {
+      "id": "q17",
+      "question": "What percentage of active engagements reported time in the week starting 10 August 2026?",
+      "kind": "pct",
+      "certified_value": "16.7",
+      "decoys": [
+        "100.0",
+        "94.4"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:20:57+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eb1b6d185ab947e2e46ac1e401",
+          "message_id": "01f1f7eb1b77185396c3daf253a2656c",
+          "seconds": 8.3,
+          "text": [],
+          "sql": null,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q23",
+      "question": "How many people logged time on engagement 20 in August 2026?",
+      "kind": "count",
+      "certified_value": "6",
+      "decoys": [
+        "5"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:21:05+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eb206717ba8229fef6bc8aabfa",
+          "message_id": "01f1f7eb20721094a79ef19c563f51f3",
+          "seconds": 8.8,
+          "text": [],
+          "sql": null,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q24",
+      "question": "What was engagement 11's weekly run rate in August 2026?",
+      "kind": "hours",
+      "certified_value": "70.4250000000000000",
+      "decoys": [
+        "65.7250000000000000",
+        "67.4125000000000000"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:21:14+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eb25aa1d7793f9bdcdfdc3f952",
+          "message_id": "01f1f7eb25b41f0a8b250dd9ee9f0e6b",
+          "seconds": 9.2,
+          "text": [],
+          "sql": null,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q25",
+      "question": "What was engagement 5's margin in August 2026?",
+      "kind": "ratio",
+      "certified_value": "-0.17647058823529411765",
+      "decoys": [
+        "0.15125727205289479138"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:21:23+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eb2b221fbb9b560a11856d1900",
+          "message_id": "01f1f7eb2b2b1bb5a70ca2bb166bbec6",
+          "seconds": 9.1,
+          "text": [],
+          "sql": null,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q28",
+      "question": "How many clients had an active engagement in August 2026?",
+      "kind": "count",
+      "certified_value": "11",
+      "decoys": [],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:21:32+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eb308c1da294155ac3136b92a8",
+          "message_id": "01f1f7eb309b1bb891c6331a345a53af",
+          "seconds": 8.4,
+          "text": [],
+          "sql": null,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "no result table"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    }
+  ]
+}

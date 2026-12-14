@@ -1,0 +1,520 @@
+{
+  "registered_at": "2026-12-14T18:34:31+00:00",
+  "trigger": "The gate runs on every change to the space (instructions, sample SQL, functions, tables), to the gold tables' definitions or data, or to a metric, and before every publish; the published version is recorded with its gate result. In this proof: two runs, tables-only then finished, each once; any retry is reported as a separate run.",
+  "questions": [
+    {
+      "id": "q01",
+      "question": "How many engagements were active in August 2026?",
+      "kind": "count",
+      "certified_value": "18",
+      "certified_sql_postgres": "select engagements_active from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select engagements_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "all engagements live in August, any status",
+          "value": "20",
+          "sql": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [
+        {
+          "label": "July 2026",
+          "value": "18",
+          "sql": "select engagements_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": true
+        }
+      ],
+      "certified_value_sha256": "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+    },
+    {
+      "id": "q02",
+      "question": "What was the portfolio burn in August 2026?",
+      "kind": "ratio",
+      "certified_value": "0.58306150033791394458",
+      "certified_sql_postgres": "select portfolio_burn_ratio from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select portfolio_burn_ratio from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "0.52138769993241721108",
+          "sql": "select portfolio_burn_ratio from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "all engagements, any status",
+          "value": "0.59470978108053826069",
+          "sql": "select sum(hours_to_date) / sum(ceiling_hours) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "cc05d4ae6cb3bb87b9d3710fbcc5823db33815e4c8fc549a0f5b5550a36d9b55"
+    },
+    {
+      "id": "q03",
+      "question": "What was the blended margin across active engagements in August 2026?",
+      "kind": "ratio",
+      "certified_value": "0.60785934113227661797",
+      "certified_sql_postgres": "select blended_margin_ratio from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select blended_margin_ratio from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "0.63680547734630703260",
+          "sql": "select blended_margin_ratio from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "mean of engagement margins instead of the blended ratio",
+          "value": "0.52280751337331881086",
+          "sql": "select avg(margin_ratio) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and status = 'active'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "326c3756db8f21237f37c0c228477d4d435f9e56c4ea7923eb4d3db46600cb7e"
+    },
+    {
+      "id": "q04",
+      "question": "How many hours had been logged to date across active engagements by the end of August 2026?",
+      "kind": "hours",
+      "certified_value": "25882.10",
+      "certified_sql_postgres": "select hours_to_date_total from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select hours_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "23144.40",
+          "sql": "select hours_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "all engagements, any status",
+          "value": "29610.60",
+          "sql": "select sum(hours_to_date) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "ec3218d6118a48a0622d18cfc15d15e206c5126ccd297ed6ca434c44d4c924d4"
+    },
+    {
+      "id": "q06",
+      "question": "How many active engagements were in the green health band in August 2026?",
+      "kind": "count",
+      "certified_value": "13",
+      "certified_sql_postgres": "select engagements_green from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select engagements_green from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "14",
+          "sql": "select engagements_green from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "all engagements, any status",
+          "value": "14",
+          "sql": "select sum(case when health_band = 'green' then 1 else 0 end) from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278"
+    },
+    {
+      "id": "q08",
+      "question": "Which engagement had the highest burn in August 2026?",
+      "kind": "id",
+      "certified_value": "8",
+      "certified_sql_postgres": "select engagement_id from engagement_burn_v1 where period_start = date '2026-08-01' order by burn_ratio desc, engagement_id limit 1",
+      "certified_sql_gold": "select engagement_id from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' order by burn_ratio desc, engagement_id limit 1",
+      "decoys": [],
+      "decoys_dropped": [
+        {
+          "label": "July 2026",
+          "value": "8",
+          "sql": "select engagement_id from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-07-01' order by burn_ratio desc, engagement_id limit 1",
+          "dropped_equal_to_certified": true
+        }
+      ],
+      "certified_value_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+    },
+    {
+      "id": "q10",
+      "question": "How many engagements were over 70% burn in August 2026?",
+      "kind": "count",
+      "certified_value": "6",
+      "certified_sql_postgres": "select count(*) from engagement_burn_v1 where period_start = date '2026-08-01' and burn_ratio > 0.7",
+      "certified_sql_gold": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and burn_ratio > 0.7",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "5",
+          "sql": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-07-01' and burn_ratio > 0.7",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "active engagements only",
+          "value": "5",
+          "sql": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and burn_ratio > 0.7 and status = 'active'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+    },
+    {
+      "id": "q11",
+      "question": "How many engagements were at risk in August 2026, meaning burn over 70% or margin under 15%?",
+      "kind": "count",
+      "certified_value": "7",
+      "certified_sql_postgres": "select count(*) from engagement_burn_v1 where period_start = date '2026-08-01' and (burn_ratio > 0.7 or margin_ratio < 0.15)",
+      "certified_sql_gold": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and (burn_ratio > 0.7 or margin_ratio < 0.15)",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "5",
+          "sql": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-07-01' and (burn_ratio > 0.7 or margin_ratio < 0.15)",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+    },
+    {
+      "id": "q12",
+      "question": "How much had been invoiced to date on engagement 13 by the end of August 2026?",
+      "kind": "money",
+      "certified_value": "470562.60",
+      "certified_sql_postgres": "select invoiced from engagement_financials_v1 where engagement_id = 13 and period_start = date '2026-08-01'",
+      "certified_sql_gold": "select invoiced from dbx_proof.gold.engagement_financials_v1 where engagement_id = 13 and period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "402326.80",
+          "sql": "select invoiced from dbx_proof.gold.engagement_financials_v1 where engagement_id = 13 and period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "d6c258abf1adb49d047ef021c49df0b97410123769b33cf4e300445d04f7a573"
+    },
+    {
+      "id": "q13",
+      "question": "What was the total unbilled work in progress across all engagements at the end of August 2026?",
+      "kind": "money",
+      "certified_value": "1491587.5600",
+      "certified_sql_postgres": "select sum(wip_unbilled) from engagement_financials_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select sum(wip_unbilled) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "1300484.3500",
+          "sql": "select sum(wip_unbilled) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "active engagements only",
+          "value": "1346277.6700",
+          "sql": "select sum(wip_unbilled) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-08-01' and status = 'active'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "7c8794cc44de1284e09983dddbcab6b38b58f85918eed5874943c4b310f546f0"
+    },
+    {
+      "id": "q14",
+      "question": "What were client 4's payment days (DSO) as of the end of August 2026?",
+      "kind": "days",
+      "certified_value": "36.6666666666666667",
+      "certified_sql_postgres": "select max(dso_days) from engagement_financials_v1 where client_id = 4 and period_start = date '2026-08-01'",
+      "certified_sql_gold": "select max(dso_days) from dbx_proof.gold.engagement_financials_v1 where client_id = 4 and period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "37.0000000000000000",
+          "sql": "select max(dso_days) from dbx_proof.gold.engagement_financials_v1 where client_id = 4 and period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "the client's baseline instead of current",
+          "value": "35.4736842105263158",
+          "sql": "select max(dso_baseline_days) from dbx_proof.gold.engagement_financials_v1 where client_id = 4 and period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "220a27ed3fef6c7f79cf0592746e9f5f5caba4a280d9b7e1d5b05dbac6cc3871"
+    },
+    {
+      "id": "q18",
+      "question": "How many engagements were in the amber health band in August 2026?",
+      "kind": "count",
+      "certified_value": "6",
+      "certified_sql_postgres": "select count(*) from engagement_health_v1 where period_start = date '2026-08-01' and health_band = 'amber'",
+      "certified_sql_gold": "select count(*) from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-08-01' and health_band = 'amber'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "4",
+          "sql": "select count(*) from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-07-01' and health_band = 'amber'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+    },
+    {
+      "id": "q19",
+      "question": "Which engagement had the lowest health score in August 2026?",
+      "kind": "id",
+      "certified_value": "8",
+      "certified_sql_postgres": "select engagement_id from engagement_health_v1 where period_start = date '2026-08-01' order by health_score, engagement_id limit 1",
+      "certified_sql_gold": "select engagement_id from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-08-01' order by health_score, engagement_id limit 1",
+      "decoys": [],
+      "decoys_dropped": [
+        {
+          "label": "July 2026",
+          "value": "8",
+          "sql": "select engagement_id from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-07-01' order by health_score, engagement_id limit 1",
+          "dropped_equal_to_certified": true
+        }
+      ],
+      "certified_value_sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+    },
+    {
+      "id": "q20",
+      "question": "What was engagement 20's health score in August 2026?",
+      "kind": "score",
+      "certified_value": "64.0",
+      "certified_sql_postgres": "select health_score from engagement_health_v1 where engagement_id = 20 and period_start = date '2026-08-01'",
+      "certified_sql_gold": "select health_score from dbx_proof.gold.engagement_health_v1 where engagement_id = 20 and period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "63.2",
+          "sql": "select health_score from dbx_proof.gold.engagement_health_v1 where engagement_id = 20 and period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "f81b732a59389bd6838affaf36f9a3b6d9fe736b4e99f146571a5b1b935283e9"
+    },
+    {
+      "id": "q21",
+      "question": "What was the total cost to date across active engagements at the end of August 2026?",
+      "kind": "money",
+      "certified_value": "3169258.7000",
+      "certified_sql_postgres": "select cost_to_date_total from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select cost_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "2843765.0000",
+          "sql": "select cost_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "all engagements, any status",
+          "value": "3552703.1000",
+          "sql": "select sum(cost_to_date) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "b5499e600ebb298e9feca7fa8bd033d74f12d1d02f02c3f797ba51b2feaf1b3b"
+    },
+    {
+      "id": "q22",
+      "question": "What was the total revenue to date across active engagements in August 2026?",
+      "kind": "money",
+      "certified_value": "8081943.6300",
+      "certified_sql_postgres": "select revenue_to_date_total from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select revenue_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "7829867.5300",
+          "sql": "select revenue_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "c71c61a7cb805607dfa2a04d6011785d5c211f02a73e50863af07ac26c40c798"
+    },
+    {
+      "id": "q26",
+      "question": "How many engagements had low projection confidence in August 2026?",
+      "kind": "count",
+      "certified_value": "3",
+      "certified_sql_postgres": "select count(*) from engagement_burn_v1 where period_start = date '2026-08-01' and projection_confidence = 'low'",
+      "certified_sql_gold": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and projection_confidence = 'low'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "2",
+          "sql": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-07-01' and projection_confidence = 'low'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+    },
+    {
+      "id": "q27",
+      "question": "How much had clients paid to date across all engagements by the end of August 2026?",
+      "kind": "money",
+      "certified_value": "5160466.24",
+      "certified_sql_postgres": "select sum(paid) from engagement_financials_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select sum(paid) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "4863792.17",
+          "sql": "select sum(paid) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "active engagements only",
+          "value": "4582533.13",
+          "sql": "select sum(paid) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-08-01' and status = 'active'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "2e851321dd6fe7e8a0647f093cb729741e9593022035e192ae51f9e6056aeee3"
+    },
+    {
+      "id": "q29",
+      "question": "How many hours were logged across all engagements during August 2026?",
+      "kind": "hours",
+      "certified_value": "3087.60",
+      "certified_sql_postgres": "select sum(period_hours) from engagement_burn_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select sum(period_hours) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "3850.20",
+          "sql": "select sum(period_hours) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "cumulative hours to date instead of the month",
+          "value": "29610.60",
+          "sql": "select sum(hours_to_date) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "4a99677375b0fea78b8977096f8a1bc0242a3cf5152b8bd3c09ce22fefa576ad"
+    },
+    {
+      "id": "q30",
+      "question": "How much did the mean health score of active engagements change from July to August 2026?",
+      "kind": "score",
+      "certified_value": "-1.2333333333333334",
+      "certified_sql_postgres": "select mean_health_score_delta_vs_prior_period from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select mean_health_score_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "June to July 2026",
+          "value": "1.2444444444444445",
+          "sql": "select mean_health_score_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": [],
+      "certified_value_sha256": "d1e2805a31fb6b31e7347736c2096e1c6234191fe7975c163627cc108341b898"
+    }
+  ],
+  "questions_block_sha256": "a229e5a172c56ea10c6f75fe423a0fd87a41860794acf05519f8f05142f5cf85",
+  "split": {
+    "seed": 20261214,
+    "rule": "sorted ids shuffled with random.Random(seed); first 10 are tuning",
+    "tuning_ids": [
+      "q05",
+      "q07",
+      "q09",
+      "q15",
+      "q16",
+      "q17",
+      "q23",
+      "q24",
+      "q25",
+      "q28"
+    ]
+  },
+  "certified_by": "certified_sql_postgres on bizdata_dbx (seed 42) as bizdata-checks",
+  "comparison_rule": {
+    "per_kind": {
+      "count": "exact integer",
+      "id": "exact integer, read from the first row of the result only (certified value and decoys alike)",
+      "money": "to the cent: |x - c| <= 0.005",
+      "hours": "to 0.01 hour: |x - c| <= 0.005",
+      "ratio": "to 0.1 percentage point: |x - c| <= 0.0005, or, if the answer is a percentage, |x - 100*c| <= 0.05",
+      "pct": "the value is already 0-100: |x - c| <= 0.05, or |100*x - c| <= 0.05",
+      "days": "to 0.1 day: |x - c| <= 0.05",
+      "score": "to 0.1 point: |x - c| <= 0.05",
+      "date": "the cell's text starts with the certified ISO date (YYYY-MM-DD)",
+      "cells": "a cell counts only if its whole text parses as a number (commas removed); dates and labels never match a numeric value"
+    },
+    "certified_value": "matched in any cell of Genie's result table (for kind id: the first row only)",
+    "metric_column_decoy_rule": "decoys are matched only in the answer's metric column(s): the result columns in which the certified value was found, or every column if it was found nowhere; for kind id, the first row only",
+    "decoys": "the same metric for another period or another scope, computed on Postgres; any decoy equal to the certified value under the per-kind rule was dropped before registration",
+    "ask_passes": "status COMPLETED, a non-empty result table, the certified value found and no decoy found",
+    "wrong_period_or_scope": "an ask whose result contains a decoy, even if it also contains the certified value",
+    "not_an_answer": "a FAILED, CANCELLED, TIMEOUT or NOT_SENT message, or one without a result table, fails",
+    "residual": "an open-ended filter that returns the right metric for a period no decoy covers is an ordinary fail, not a wrong-period-or-scope answer"
+  },
+  "pass_rule": {
+    "asks_per_question": 3,
+    "question_passes": "all 3 asks pass",
+    "min_questions": 18,
+    "of": 20,
+    "max_wrong_period_or_scope": 0,
+    "ask1_score": "reported beside the score, not part of the rule"
+  },
+  "spaces": {
+    "tables-only": {
+      "space_id": "01f1f7eaf06c1dad87edb80399915c02",
+      "title": "dbx-proof gold (tables only)",
+      "serialized_space_sha256": "fceba4b60aadb58ae439d259254a327d0d4f8be086065f84f8d19fabe74b50c6"
+    },
+    "finished": {
+      "space_id": "01f1f7eaf0ca1f959f4f1543c485ecb3",
+      "title": "dbx-proof gold (finished)",
+      "serialized_space_sha256": "91a2281c88f749c767218668b30fbd47c57e0bb976a6f3eff2a672982bb65380"
+    }
+  },
+  "gold_delta_versions": {
+    "engagement_burn_v1": 40,
+    "engagement_financials_v1": 46,
+    "engagement_health_v1": 11,
+    "portfolio_coverage_v1": 6,
+    "portfolio_summary_v1": 17
+  },
+  "tuning_runs_before_registration": [
+    {
+      "file": "genie-tuning-run-1.json",
+      "space_sha256": "dfea86664db6e43b1a943dfb15e76974734b3039c2111ffa989580436747e15b",
+      "score": 0,
+      "of": 10
+    },
+    {
+      "file": "genie-tuning-run-2.json",
+      "space_sha256": "926b6769b44c269a552c4508e97ec50f09927eb61e884ac95caa82da0e6d423d",
+      "score": 9,
+      "of": 10
+    },
+    {
+      "file": "genie-tuning-run-3.json",
+      "space_sha256": "91a2281c88f749c767218668b30fbd47c57e0bb976a6f3eff2a672982bb65380",
+      "score": 9,
+      "of": 10
+    }
+  ],
+  "benchmarks": "after both gate runs, a third space gets the finished config plus these 20 questions as benchmarks (certified SQL as the answer); Genie's evaluation score is reported beside the script's and is not the gate"
+}

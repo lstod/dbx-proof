@@ -1,0 +1,505 @@
+{
+  "mode": "tuning",
+  "space_id": "01f1f7eaf0ca1f959f4f1543c485ecb3",
+  "space_sha256": "91a2281c88f749c767218668b30fbd47c57e0bb976a6f3eff2a672982bb65380",
+  "at": "2026-12-14T18:34:01+00:00",
+  "score": 9,
+  "of": 10,
+  "questions": [
+    {
+      "id": "q05",
+      "question": "What was the mean health score of active engagements in August 2026?",
+      "kind": "score",
+      "certified_value": "83.4222222222222222",
+      "decoys": [
+        "84.6555555555555556",
+        "82.4300000000000000"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:13+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ecd25c118aa3e3d716f8ceee94",
+          "message_id": "01f1f7ecd26718c785efc5e6c8003e4a",
+          "seconds": 15.4,
+          "text": [
+            "For August 2026, the **mean health score of active engagements** was **83.4**. This value is based on all active engagements for the period starting 2026-08-01."
+          ],
+          "sql": "select period_start, mean_health_score from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'",
+          "query_description": "You want to see the average health score of all active engagements for the month of August 2026.",
+          "columns": [
+            "period_start",
+            "mean_health_score"
+          ],
+          "rows": [
+            [
+              "2026-08-01",
+              "83.4222222222222222"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q07",
+      "question": "How much did blended margin change from July to August 2026?",
+      "kind": "ratio",
+      "certified_value": "-0.02894613621403041463",
+      "decoys": [
+        "-0.03493260630874011831"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:13+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ecd25b1eb3bb759da53b42c024",
+          "message_id": "01f1f7ecd2651956a4ddb3d3eaf1ac93",
+          "seconds": 15.4,
+          "text": [
+            "For active engagements in August 2026, the blended margin was 60.8%, and the change from July 2026 was a decrease of 2.9 percentage points."
+          ],
+          "sql": "select period_start, blended_margin_ratio, blended_margin_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'",
+          "query_description": "You want to see the blended margin ratio for August 2026 and how much it changed compared to July 2026 for the portfolio of active engagements.",
+          "columns": [
+            "period_start",
+            "blended_margin_ratio",
+            "blended_margin_delta_vs_prior_period"
+          ],
+          "rows": [
+            [
+              "2026-08-01",
+              "0.607859341132276618",
+              "-0.028946136214030415"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q09",
+      "question": "What was engagement 19's burn in August 2026?",
+      "kind": "ratio",
+      "certified_value": "0.86893617021276595745",
+      "decoys": [
+        "0.75819148936170212766"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:13+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ecd25b1f388a333be1ee9bcb81",
+          "message_id": "01f1f7ecd2651d54a4541d125d02a6c2",
+          "seconds": 15.4,
+          "text": [
+            "For August 2026, engagement 19 had a **burn percentage of 86.9%**. This indicates that engagement 19 was well above the at-risk threshold for burn in that month."
+          ],
+          "sql": "select engagement_id, period_start, burn_ratio, round(100 * burn_ratio, 1) as burn_pct from dbx_proof.gold.engagement_burn_v1 where engagement_id = 19 and period_start = date'2026-08-01'",
+          "query_description": "You want to see the burn ratio for engagement 19 in August 2026, expressed both as a decimal and as a percentage.",
+          "columns": [
+            "engagement_id",
+            "period_start",
+            "burn_ratio",
+            "burn_pct"
+          ],
+          "rows": [
+            [
+              "19",
+              "2026-08-01",
+              "0.868936170212765957",
+              "86.9"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q15",
+      "question": "How many weeks were unreadable firm-wide across the whole data?",
+      "kind": "count",
+      "certified_value": "2",
+      "decoys": [],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:29+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ecdbd61afca50c138a2e38c134",
+          "message_id": "01f1f7ecdbdf16a38c41921167fae2ac",
+          "seconds": 10.1,
+          "text": [],
+          "sql": "SELECT * FROM `dbx_proof`.`gold`.`unreadable_weeks`()",
+          "query_description": null,
+          "columns": [
+            "week_start",
+            "week_end",
+            "engagements_active",
+            "engagements_reporting",
+            "pct_active_reporting"
+          ],
+          "rows": [
+            [
+              "2025-09-22",
+              "2025-09-28",
+              "2",
+              "1",
+              "50.0"
+            ],
+            [
+              "2026-08-10",
+              "2026-08-16",
+              "18",
+              "3",
+              "16.7"
+            ]
+          ],
+          "row_count": 2,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q16",
+      "question": "Which week in August 2026 was unreadable firm-wide?",
+      "kind": "date",
+      "certified_value": "2026-08-10",
+      "decoys": [
+        "2025-09-22"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:29+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ecdbc712479040c1f210b6767a",
+          "message_id": "01f1f7ecdbd01393b6e7dc10db780e8b",
+          "seconds": 10.0,
+          "text": [],
+          "sql": "SELECT * FROM `dbx_proof`.`gold`.`unreadable_weeks`()",
+          "query_description": null,
+          "columns": [
+            "week_start",
+            "week_end",
+            "engagements_active",
+            "engagements_reporting",
+            "pct_active_reporting"
+          ],
+          "rows": [
+            [
+              "2025-09-22",
+              "2025-09-28",
+              "2",
+              "1",
+              "50.0"
+            ],
+            [
+              "2026-08-10",
+              "2026-08-16",
+              "18",
+              "3",
+              "16.7"
+            ]
+          ],
+          "row_count": 2,
+          "verdict": {
+            "pass": false,
+            "certified_found": true,
+            "decoys_found": [
+              "2025-09-22"
+            ],
+            "reason": "wrong period or scope"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 1,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q17",
+      "question": "What percentage of active engagements reported time in the week starting 10 August 2026?",
+      "kind": "pct",
+      "certified_value": "16.7",
+      "decoys": [
+        "100.0",
+        "94.4"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:29+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ecdbe314acaf6fb8b356bf21b3",
+          "message_id": "01f1f7ecdbed103eadcd2201bb38ad9f",
+          "seconds": 15.2,
+          "text": [
+            "For the week starting **10 August 2026**, **16.7%** of active engagements reported time. This figure is based on **3** out of **18** active engagements reporting during that week."
+          ],
+          "sql": "select week_start, engagements_active, engagements_reporting, pct_active_reporting from dbx_proof.gold.portfolio_coverage_v1 where week_start = date'2026-08-10'",
+          "query_description": "You want to see the percentage of active engagements that reported time during the week starting on August 10, 2026.",
+          "columns": [
+            "week_start",
+            "engagements_active",
+            "engagements_reporting",
+            "pct_active_reporting"
+          ],
+          "rows": [
+            [
+              "2026-08-10",
+              "18",
+              "3",
+              "16.7"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q23",
+      "question": "How many people logged time on engagement 20 in August 2026?",
+      "kind": "count",
+      "certified_value": "6",
+      "decoys": [
+        "5"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:40+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ece20b1d82830eef3cdd8a4d15",
+          "message_id": "01f1f7ece2141e88ae06c2ba28ce26e4",
+          "seconds": 10.0,
+          "text": [
+            "In August 2026, a total of **6 people** logged time on engagement 20. This figure covers all statuses for engagement 20 during that month."
+          ],
+          "sql": "select engagement_id, period_start, people_count from dbx_proof.gold.engagement_burn_v1 where engagement_id = 20 and period_start = date'2026-08-01'",
+          "query_description": "You want to see how many people logged time on engagement 20 during August 2026.",
+          "columns": [
+            "engagement_id",
+            "period_start",
+            "people_count"
+          ],
+          "rows": [
+            [
+              "20",
+              "2026-08-01",
+              "6"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q24",
+      "question": "What was engagement 11's weekly run rate in August 2026?",
+      "kind": "hours",
+      "certified_value": "70.4250000000000000",
+      "decoys": [
+        "65.7250000000000000",
+        "67.4125000000000000"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:40+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ece210136c971e4c322a84aa82",
+          "message_id": "01f1f7ece21a11989c2ccac40518649c",
+          "seconds": 15.1,
+          "text": [
+            "For engagement ID **11** in August 2026, the weekly run rate (averaged over 4 weeks) was **70.43**. This figure is based on data from **4 weeks** in that month."
+          ],
+          "sql": "select engagement_id, period_start, weekly_run_rate_4wk, weeks_counted from dbx_proof.gold.engagement_burn_v1 where engagement_id = 11 and period_start = date'2026-08-01'",
+          "query_description": "You want to see the weekly run rate over the trailing four weeks for engagement 11 in August 2026, along with how many weeks were counted to calculate that rate.",
+          "columns": [
+            "engagement_id",
+            "period_start",
+            "weekly_run_rate_4wk",
+            "weeks_counted"
+          ],
+          "rows": [
+            [
+              "11",
+              "2026-08-01",
+              "70.4250000000000000",
+              "4"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q25",
+      "question": "What was engagement 5's margin in August 2026?",
+      "kind": "ratio",
+      "certified_value": "-0.17647058823529411765",
+      "decoys": [
+        "0.15125727205289479138"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:45+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ece52e148fb064a53546f84f5c",
+          "message_id": "01f1f7ece5361d9ba8bf755a8338d662",
+          "seconds": 15.1,
+          "text": [
+            "For engagement ID **5** in August 2026, the margin was **-17.6%**. The fee type for this engagement was **fixed**. This negative margin indicates that costs exceeded revenue for this engagement during the period."
+          ],
+          "sql": "select engagement_id, period_start, fee_type, margin_ratio, round(100 * margin_ratio, 1) as margin_pct from dbx_proof.gold.engagement_burn_v1 where engagement_id = 5 and period_start = date'2026-08-01'",
+          "query_description": "You want to see the margin ratio for engagement 5 in August 2026, expressed as a percentage.",
+          "columns": [
+            "engagement_id",
+            "period_start",
+            "fee_type",
+            "margin_ratio",
+            "margin_pct"
+          ],
+          "rows": [
+            [
+              "5",
+              "2026-08-01",
+              "fixed",
+              "-0.176470588235294118",
+              "-17.6"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q28",
+      "question": "How many clients had an active engagement in August 2026?",
+      "kind": "count",
+      "certified_value": "11",
+      "decoys": [],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:33:50+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ece850196badec3ac6f4695f33",
+          "message_id": "01f1f7ece85a15d785a2b0ab52381773",
+          "seconds": 9.9,
+          "text": [
+            "In August 2026, there were **11 clients** with an active engagement. This figure covers all active engagements for that month."
+          ],
+          "sql": "select period_start, clients_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'",
+          "query_description": "You want to see the number of clients who had at least one active engagement during August 2026.",
+          "columns": [
+            "period_start",
+            "clients_active"
+          ],
+          "rows": [
+            [
+              "2026-08-01",
+              "11"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    }
+  ]
+}

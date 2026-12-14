@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-14T18:25:00+00:00",
+  "finding": "Trusted-asset SQL functions on Free Edition: a function with a DATE argument is rejected only at question time, and silently for the scalar form",
+  "steps": [
+    {"config": "finished space, first version: instructions + 10 tuning sample SQL + scalar client_payment_days(int, date) returns decimal + table function unreadable_weeks()",
+     "result": "create_space accepted; every message COMPLETED with only a suggested_questions attachment: no SQL, no text, no error (tuning run 1, evidence/genie-tuning-run-1.json, 0/10)"},
+    {"config": "same without sql_functions", "result": "answers with SQL and a result table"},
+    {"config": "same without example_question_sqls", "result": "no answer (functions still present)"},
+    {"config": "same without text_instructions", "result": "no answer (functions still present)"},
+    {"config": "only client_payment_days (scalar, date argument)", "result": "no answer"},
+    {"config": "only unreadable_weeks (table function, no arguments)", "result": "answers"},
+    {"config": "client_payment_days as a table function with a DATE argument",
+     "result": "every message FAILED: INVALID_CERTIFIED_ANSWER_FUNCTION_EXCEPTION 'The following certified answer argument type is not supported: date'"},
+    {"config": "client_payment_days as a table function (int, string) casting the string to date",
+     "result": "answers; Genie called client_payment_days(p_client_id => 4, p_period_start => '2026-07-01') for a July DSO question in a scratch space"}
+  ],
+  "scratch_spaces": "titled 'dbx-proof scratch ...'; never used by the gate; not deleted"
+}
