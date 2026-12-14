@@ -1,0 +1,154 @@
+{
+  "client": "databricks-sql-connector, one connection per identity (OAuth M2M for service principals)",
+  "note": "service principals stand in for an agent acting as a user; the on-behalf-of user token of a Databricks App is not tested on Free Edition",
+  "identities": {
+    "owner": {
+      "engagement_access": {
+        "rows": 30,
+        "matches_identity": true,
+        "equals_owner_rows": true
+      },
+      "engagements": {
+        "rows": 30,
+        "matches_identity": true,
+        "equals_owner_rows": true
+      },
+      "time_entries": {
+        "rows": 40000,
+        "matches_identity": true,
+        "equals_owner_rows": true
+      },
+      "invoices": {
+        "rows": 176,
+        "matches_identity": true,
+        "equals_owner_rows": true
+      },
+      "sow_line_items": {
+        "rows": 122,
+        "matches_identity": true,
+        "equals_owner_rows": true
+      },
+      "clients": {
+        "rows": 12,
+        "matches_identity": true,
+        "equals_owner_rows": true
+      },
+      "people": {
+        "rows": 25,
+        "matches_identity": true,
+        "equals_owner_rows": true
+      }
+    },
+    "partner": {
+      "engagement_access": {
+        "rows": 4,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "engagements": {
+        "rows": 4,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "time_entries": {
+        "rows": 4346,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "invoices": {
+        "rows": 31,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "sow_line_items": {
+        "rows": 14,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "clients": {
+        "rows": 4,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "people": {
+        "rows": 9,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      }
+    },
+    "consultant": {
+      "engagement_access": {
+        "rows": 6,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "engagements": {
+        "rows": 6,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "time_entries": {
+        "rows": 6359,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "invoices": {
+        "rows": 24,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "sow_line_items": {
+        "rows": 23,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "clients": {
+        "rows": 5,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "people": {
+        "rows": 12,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      }
+    },
+    "nocaller": {
+      "engagement_access": {
+        "rows": 0,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "engagements": {
+        "rows": 0,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "time_entries": {
+        "rows": 0,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "invoices": {
+        "rows": 0,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "sow_line_items": {
+        "rows": 0,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "clients": {
+        "rows": 0,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      },
+      "people": {
+        "rows": 0,
+        "matches_identity": true,
+        "equals_owner_rows": false
+      }
+    }
+  }
+}

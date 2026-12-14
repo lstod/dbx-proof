@@ -1,0 +1,19 @@
+{
+  "requested_at": "2026-12-14T17:25:11+00:00",
+  "latest": {
+    "checked_at": "2026-12-14T17:25:12+00:00",
+    "name": "dbx_proof.raas.chunks_index",
+    "ready": false,
+    "indexed_row_count": 0,
+    "message": "Delta sync Index creation is pending. Check latest status: https://dbc-8202d80b-a823.cloud.databricks.com/explore/data/dbx_proof/raas/chunks_index",
+    "pipeline_id": "1d28e576-d4c9-4992-b99c-e2eb9da04369",
+    "pipeline_type": "TRIGGERED",
+    "status_raw": {
+      "detailed_state": "PROVISIONING_INDEX",
+      "index_url": "dbc-8202d80b-a823.cloud.databricks.com/api/2.0/vector-search/indexes/dbx_proof.raas.chunks_index",
+      "indexed_row_count": 0,
+      "message": "Delta sync Index creation is pending. Check latest status: https://dbc-8202d80b-a823.cloud.databricks.com/explore/data/dbx_proof/raas/chunks_index",
+      "ready": false
+    }
+  }
+}

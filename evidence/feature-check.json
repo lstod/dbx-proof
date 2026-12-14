@@ -98,15 +98,18 @@
   {
     "feature": "ai_search_delta_sync",
     "how": "STANDARD endpoint, TRIGGERED Delta Sync index, self-managed 8-dim vectors on 10 rows, filtered query",
-    "checked_at": "2026-12-14T17:15:39+00:00",
-    "available": false,
+    "checked_at": "2026-12-14T17:25:12+00:00",
+    "available": true,
     "observed": {
       "endpoint_type": "EndpointType.STANDARD",
-      "endpoint_state": "EndpointStatusState.PROVISIONING",
-      "index_ready": false,
-      "indexed_row_count": null,
+      "endpoint_state": "EndpointStatusState.ONLINE",
+      "index_ready": true,
+      "indexed_row_count": 10,
       "direct_vector_access": "not probed (work order: not supported on Free Edition)",
-      "status_message": "Delta sync index creation is pending endpoint provisioning. The index is created once endpoint dbx-proof-vs's compute is ready, which can take several minutes after the endpoint shows ONLINE. It does not wait for target-QPS scaling. The index has been waiting 13 min. Waits under 30 min are expected "
+      "filtered_query_permission_set_ids": [
+        1
+      ],
+      "filtered_query_rows": 3
     },
     "error": null
   },

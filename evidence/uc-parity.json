@@ -1,0 +1,188 @@
+{
+  "rule": "spec \u00a74 row-set hash (dbx/rowhash.py), both sides",
+  "identities": {
+    "owner": {
+      "sub": "bizdata-checks",
+      "tables": {
+        "engagement_access": {
+          "postgres_rows": 30,
+          "databricks_rows": 30,
+          "postgres_sha256": "0c1cecedab0cb67b12dc39d7e676c5db46d7a21d09964718e4cc5256d9fd07b0",
+          "databricks_sha256": "0c1cecedab0cb67b12dc39d7e676c5db46d7a21d09964718e4cc5256d9fd07b0",
+          "match": true,
+          "compared": "all columns"
+        },
+        "engagements": {
+          "postgres_rows": 30,
+          "databricks_rows": 30,
+          "postgres_sha256": "1a21fefcf4d1ffdbae762b60a09181fb0bd63c40ace58a5d98f35e80f91d2d73",
+          "databricks_sha256": "1a21fefcf4d1ffdbae762b60a09181fb0bd63c40ace58a5d98f35e80f91d2d73",
+          "match": true,
+          "compared": "all columns"
+        },
+        "time_entries": {
+          "postgres_rows": 40000,
+          "databricks_rows": 40000,
+          "postgres_sha256": "0e6df54dff402c63086675bd6454efcad6c64e863568afed4d094cf9a9dbc29d",
+          "databricks_sha256": "0e6df54dff402c63086675bd6454efcad6c64e863568afed4d094cf9a9dbc29d",
+          "match": true,
+          "compared": "all columns"
+        },
+        "invoices": {
+          "postgres_rows": 176,
+          "databricks_rows": 176,
+          "postgres_sha256": "d553b487d4f3fbe1288d6ee23644bf38de52e69e808e2e28020406633e73e195",
+          "databricks_sha256": "d553b487d4f3fbe1288d6ee23644bf38de52e69e808e2e28020406633e73e195",
+          "match": true,
+          "compared": "all columns"
+        },
+        "sow_line_items": {
+          "postgres_rows": 122,
+          "databricks_rows": 122,
+          "postgres_sha256": "6c19a1ec03d8d9a12c6d0d38a04b75d6e29b546bb2b21efe4b8d6599ca8cd09f",
+          "databricks_sha256": "6c19a1ec03d8d9a12c6d0d38a04b75d6e29b546bb2b21efe4b8d6599ca8cd09f",
+          "match": true,
+          "compared": "all columns"
+        },
+        "clients": {
+          "postgres_rows": 12,
+          "databricks_rows": 12,
+          "postgres_sha256": "0bf10d16e94fff104a5ca2b65ece07a8d3ca9a5193fcb04f6826b893de0501c3",
+          "databricks_sha256": "0bf10d16e94fff104a5ca2b65ece07a8d3ca9a5193fcb04f6826b893de0501c3",
+          "match": true,
+          "compared": "all columns"
+        },
+        "people": {
+          "postgres_rows": 25,
+          "databricks_rows": 25,
+          "postgres_sha256": "d5ce41e0b6a24d7f1ea85cfad97f7b9117af10cf5e1f13cd5e624b5d74761ee1",
+          "databricks_sha256": "d5ce41e0b6a24d7f1ea85cfad97f7b9117af10cf5e1f13cd5e624b5d74761ee1",
+          "match": true,
+          "compared": "all columns except cost_rate and bill_rate (masked; see uc-masks.json)"
+        }
+      }
+    },
+    "partner": {
+      "sub": "person-1",
+      "tables": {
+        "engagement_access": {
+          "postgres_rows": 4,
+          "databricks_rows": 4,
+          "postgres_sha256": "3056ac408997a9c17f6e902fbe38ef57779a913e50b1ec3b1483145baa442195",
+          "databricks_sha256": "3056ac408997a9c17f6e902fbe38ef57779a913e50b1ec3b1483145baa442195",
+          "match": true,
+          "compared": "all columns"
+        },
+        "engagements": {
+          "postgres_rows": 4,
+          "databricks_rows": 4,
+          "postgres_sha256": "32bfe50b60b3d5b9aaa4ce8cb4467d9e24b5651c8fb4aca3a3ee507206583826",
+          "databricks_sha256": "32bfe50b60b3d5b9aaa4ce8cb4467d9e24b5651c8fb4aca3a3ee507206583826",
+          "match": true,
+          "compared": "all columns"
+        },
+        "time_entries": {
+          "postgres_rows": 4346,
+          "databricks_rows": 4346,
+          "postgres_sha256": "7d7960e83160de8dc389aef9e43aedd35bcc2a71561e0a32861193d7da82fd16",
+          "databricks_sha256": "7d7960e83160de8dc389aef9e43aedd35bcc2a71561e0a32861193d7da82fd16",
+          "match": true,
+          "compared": "all columns"
+        },
+        "invoices": {
+          "postgres_rows": 31,
+          "databricks_rows": 31,
+          "postgres_sha256": "a1b2e61960e411e183279adf99b624dab4c565933f9da6e86e5d8e98acb03c8e",
+          "databricks_sha256": "a1b2e61960e411e183279adf99b624dab4c565933f9da6e86e5d8e98acb03c8e",
+          "match": true,
+          "compared": "all columns"
+        },
+        "sow_line_items": {
+          "postgres_rows": 14,
+          "databricks_rows": 14,
+          "postgres_sha256": "02b9b81049b5571a27fa6ccac5ba56187bd895b29fb26241c7419498889aa9bd",
+          "databricks_sha256": "02b9b81049b5571a27fa6ccac5ba56187bd895b29fb26241c7419498889aa9bd",
+          "match": true,
+          "compared": "all columns"
+        },
+        "clients": {
+          "postgres_rows": 4,
+          "databricks_rows": 4,
+          "postgres_sha256": "49d4606c079c5296fd8620b4b713344097175508ac678a16110fb9251664b3a0",
+          "databricks_sha256": "49d4606c079c5296fd8620b4b713344097175508ac678a16110fb9251664b3a0",
+          "match": true,
+          "compared": "all columns"
+        },
+        "people": {
+          "postgres_rows": 9,
+          "databricks_rows": 9,
+          "postgres_sha256": "5508ca440be0bc3f6634e12c4a80e17d05156a32634f1d59f0d250533448f9cc",
+          "databricks_sha256": "5508ca440be0bc3f6634e12c4a80e17d05156a32634f1d59f0d250533448f9cc",
+          "match": true,
+          "compared": "all columns except cost_rate and bill_rate (masked; see uc-masks.json)"
+        }
+      }
+    },
+    "consultant": {
+      "sub": "person-8",
+      "tables": {
+        "engagement_access": {
+          "postgres_rows": 6,
+          "databricks_rows": 6,
+          "postgres_sha256": "8fdb35083bd7547d4559a083dd62d83127170800c3d2522c38b3d755c3189ddb",
+          "databricks_sha256": "8fdb35083bd7547d4559a083dd62d83127170800c3d2522c38b3d755c3189ddb",
+          "match": true,
+          "compared": "all columns"
+        },
+        "engagements": {
+          "postgres_rows": 6,
+          "databricks_rows": 6,
+          "postgres_sha256": "b5c81be716e3441958f4ed3efa192402a49f230f012088327c5b1b63fe230f3b",
+          "databricks_sha256": "b5c81be716e3441958f4ed3efa192402a49f230f012088327c5b1b63fe230f3b",
+          "match": true,
+          "compared": "all columns"
+        },
+        "time_entries": {
+          "postgres_rows": 6359,
+          "databricks_rows": 6359,
+          "postgres_sha256": "1e2baee2c8a7b75d2e4cb88d6efc437874efe60ab314162d52db15c99f1b8e3d",
+          "databricks_sha256": "1e2baee2c8a7b75d2e4cb88d6efc437874efe60ab314162d52db15c99f1b8e3d",
+          "match": true,
+          "compared": "all columns"
+        },
+        "invoices": {
+          "postgres_rows": 24,
+          "databricks_rows": 24,
+          "postgres_sha256": "0180085c8e1be6dd04755020c16f21000310ef928fc0f40fe3beccbac54161ef",
+          "databricks_sha256": "0180085c8e1be6dd04755020c16f21000310ef928fc0f40fe3beccbac54161ef",
+          "match": true,
+          "compared": "all columns"
+        },
+        "sow_line_items": {
+          "postgres_rows": 23,
+          "databricks_rows": 23,
+          "postgres_sha256": "2778705edd112b04e55b248131a998e46ca9e346ac1e1c51990c834fb34619c6",
+          "databricks_sha256": "2778705edd112b04e55b248131a998e46ca9e346ac1e1c51990c834fb34619c6",
+          "match": true,
+          "compared": "all columns"
+        },
+        "clients": {
+          "postgres_rows": 5,
+          "databricks_rows": 5,
+          "postgres_sha256": "391b3f0a02084a2696c101fab67739b53abfda4d616316755777cba52f2b0831",
+          "databricks_sha256": "391b3f0a02084a2696c101fab67739b53abfda4d616316755777cba52f2b0831",
+          "match": true,
+          "compared": "all columns"
+        },
+        "people": {
+          "postgres_rows": 12,
+          "databricks_rows": 12,
+          "postgres_sha256": "a8731fc907030730d83d297eefa892eee15b8370a7323b62e44b6246a8735b32",
+          "databricks_sha256": "a8731fc907030730d83d297eefa892eee15b8370a7323b62e44b6246a8735b32",
+          "match": true,
+          "compared": "all columns except cost_rate and bill_rate (masked; see uc-masks.json)"
+        }
+      }
+    }
+  }
+}

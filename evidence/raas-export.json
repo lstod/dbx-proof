@@ -1,0 +1,32 @@
+{
+  "source": {
+    "database": "raas_r3_a_1x_1",
+    "chunks": 15881,
+    "distinct_acls": 314,
+    "superseded": 23,
+    "documents": 5366,
+    "embedder": "fastembed:sentence-transformers/all-MiniLM-L6-v2",
+    "dimension": 384,
+    "users": 240,
+    "permission_set_members_rows": 2463,
+    "user_groups_rows": 839
+  },
+  "databricks": {
+    "chunks": 15881,
+    "permission_sets": 314,
+    "superseded": 23,
+    "documents": 5366,
+    "embedding_size_min_max": [
+      384,
+      384
+    ],
+    "permission_set_members_rows": 2463
+  },
+  "vector_sample": {
+    "n": 20,
+    "max_abs_diff_vs_raas_db": 0.0,
+    "tolerance": 1e-06
+  },
+  "no_re_embedding": "vectors are read from raas_r3_a_1x_1.chunks.embedding; nothing is embedded",
+  "pass": true
+}

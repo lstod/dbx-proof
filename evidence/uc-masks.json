@@ -1,0 +1,26 @@
+{
+  "rule": "real cost_rate and bill_rate only for bizdata_service, the person, or a lead on an engagement the person filed time on; an addition to BizData, which hides whole people rows instead",
+  "identities": {
+    "owner": {
+      "people_rows": 25,
+      "real_rates": 25,
+      "masked": 0,
+      "expected_real": 25,
+      "mismatches": []
+    },
+    "partner": {
+      "people_rows": 9,
+      "real_rates": 9,
+      "masked": 0,
+      "expected_real": 9,
+      "mismatches": []
+    },
+    "consultant": {
+      "people_rows": 12,
+      "real_rates": 1,
+      "masked": 11,
+      "expected_real": 1,
+      "mismatches": []
+    }
+  }
+}

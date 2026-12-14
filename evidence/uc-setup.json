@@ -1,0 +1,88 @@
+{
+  "tables": {
+    "engagement_access": {
+      "rows_seen_by_owner": 30,
+      "row_filter": "dbx_proof.bizdata.rf_engagement_access"
+    },
+    "engagements": {
+      "rows_seen_by_owner": 30,
+      "row_filter": "dbx_proof.bizdata.rf_engagement"
+    },
+    "time_entries": {
+      "rows_seen_by_owner": 40000,
+      "row_filter": "dbx_proof.bizdata.rf_engagement"
+    },
+    "invoices": {
+      "rows_seen_by_owner": 176,
+      "row_filter": "dbx_proof.bizdata.rf_engagement"
+    },
+    "sow_line_items": {
+      "rows_seen_by_owner": 122,
+      "row_filter": "dbx_proof.bizdata.rf_engagement"
+    },
+    "clients": {
+      "rows_seen_by_owner": 12,
+      "row_filter": "dbx_proof.bizdata.rf_client"
+    },
+    "people": {
+      "rows_seen_by_owner": 25,
+      "row_filter": "dbx_proof.bizdata.rf_person",
+      "masks": {
+        "bill_rate": "dbx_proof.bizdata.mask_rate",
+        "cost_rate": "dbx_proof.bizdata.mask_rate"
+      }
+    },
+    "principal_map": {
+      "rows_seen_by_owner": 27
+    },
+    "principal_identity": {
+      "rows_seen_by_owner": 3
+    }
+  },
+  "grants": {
+    "partner": [
+      "catalog USE_CATALOG dbx_proof",
+      "routine EXECUTE probe.f_mask",
+      "routine EXECUTE probe.f_row",
+      "schema EXECUTE probe",
+      "schema SELECT probe",
+      "schema USE_SCHEMA bizdata",
+      "schema USE_SCHEMA probe",
+      "table SELECT bizdata.clients",
+      "table SELECT bizdata.engagement_access",
+      "table SELECT bizdata.engagements",
+      "table SELECT bizdata.invoices",
+      "table SELECT bizdata.people",
+      "table SELECT bizdata.sow_line_items",
+      "table SELECT bizdata.time_entries",
+      "table SELECT probe.__fb85bbc3_9f2b_49e5_beef_ae38e463368b___online_index_view",
+      "table SELECT probe.event_log_fb85bbc3_9f2b_49e5_beef_ae38e463368b",
+      "table SELECT probe.t",
+      "table SELECT probe.vs_t",
+      "table SELECT probe.vs_t_index"
+    ],
+    "consultant": [
+      "catalog USE_CATALOG dbx_proof",
+      "schema USE_SCHEMA bizdata",
+      "table SELECT bizdata.clients",
+      "table SELECT bizdata.engagement_access",
+      "table SELECT bizdata.engagements",
+      "table SELECT bizdata.invoices",
+      "table SELECT bizdata.people",
+      "table SELECT bizdata.sow_line_items",
+      "table SELECT bizdata.time_entries"
+    ],
+    "nocaller": [
+      "catalog USE_CATALOG dbx_proof",
+      "schema USE_SCHEMA bizdata",
+      "table SELECT bizdata.clients",
+      "table SELECT bizdata.engagement_access",
+      "table SELECT bizdata.engagements",
+      "table SELECT bizdata.invoices",
+      "table SELECT bizdata.people",
+      "table SELECT bizdata.sow_line_items",
+      "table SELECT bizdata.time_entries"
+    ]
+  },
+  "pass": true
+}

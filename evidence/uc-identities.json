@@ -1,0 +1,18 @@
+{
+  "owner": {
+    "sub": "bizdata-checks",
+    "identity": "owner (current_user(), redacted)"
+  },
+  "partner": {
+    "sub": "person-1",
+    "identity": "12fcbb34-1577-42eb-b10f-094df63ed899"
+  },
+  "consultant": {
+    "sub": "person-8",
+    "identity": "c1df5413-f616-4c5e-b7da-bbdceda640ef"
+  },
+  "nocaller": {
+    "sub": null,
+    "identity": "723329b3-3bbf-4db4-9018-d577b4ce23f4 (not mapped)"
+  }
+}
