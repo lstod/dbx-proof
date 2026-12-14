@@ -1,0 +1,207 @@
+{
+  "seed": 20261214,
+  "split_rule": "sorted ids shuffled with random.Random(seed); first 10 are tuning",
+  "certified_by": "certified_sql_postgres on bizdata_dbx (seed 42) as bizdata-checks",
+  "comparison_rule": {
+    "count": "exact integer",
+    "id": "exact integer, read from the first row of the result only (certified value and decoys alike)",
+    "money": "to the cent: |x - c| <= 0.005",
+    "hours": "to 0.01 hour: |x - c| <= 0.005",
+    "ratio": "to 0.1 percentage point: |x - c| <= 0.0005, or, if the answer is a percentage, |x - 100*c| <= 0.05",
+    "pct": "the value is already 0-100: |x - c| <= 0.05, or |100*x - c| <= 0.05",
+    "days": "to 0.1 day: |x - c| <= 0.05",
+    "score": "to 0.1 point: |x - c| <= 0.05",
+    "date": "the cell's text starts with the certified ISO date (YYYY-MM-DD)",
+    "cells": "a cell counts only if its whole text parses as a number (commas removed); dates and labels never match a numeric value"
+  },
+  "questions": [
+    {
+      "id": "q05",
+      "question": "What was the mean health score of active engagements in August 2026?",
+      "kind": "score",
+      "certified_value": "83.4222222222222222",
+      "certified_sql_postgres": "select mean_health_score from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select mean_health_score from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "84.6555555555555556",
+          "sql": "select mean_health_score from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "all engagements, any status",
+          "value": "82.4300000000000000",
+          "sql": "select avg(health_score) from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q07",
+      "question": "How much did blended margin change from July to August 2026?",
+      "kind": "ratio",
+      "certified_value": "-0.02894613621403041463",
+      "certified_sql_postgres": "select blended_margin_delta_vs_prior_period from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select blended_margin_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "June to July 2026",
+          "value": "-0.03493260630874011831",
+          "sql": "select blended_margin_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q09",
+      "question": "What was engagement 19's burn in August 2026?",
+      "kind": "ratio",
+      "certified_value": "0.86893617021276595745",
+      "certified_sql_postgres": "select burn_ratio from engagement_burn_v1 where engagement_id = 19 and period_start = date '2026-08-01'",
+      "certified_sql_gold": "select burn_ratio from dbx_proof.gold.engagement_burn_v1 where engagement_id = 19 and period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "0.75819148936170212766",
+          "sql": "select burn_ratio from dbx_proof.gold.engagement_burn_v1 where engagement_id = 19 and period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q15",
+      "question": "How many weeks were unreadable firm-wide across the whole data?",
+      "kind": "count",
+      "certified_value": "2",
+      "certified_sql_postgres": "select count(*) from portfolio_coverage_v1 where firm_wide_gap",
+      "certified_sql_gold": "select count(*) from dbx_proof.gold.portfolio_coverage_v1 where firm_wide_gap",
+      "decoys": [],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q16",
+      "question": "Which week in August 2026 was unreadable firm-wide?",
+      "kind": "date",
+      "certified_value": "2026-08-10",
+      "certified_sql_postgres": "select week_start from portfolio_coverage_v1 where firm_wide_gap and week_start between date '2026-08-01' and date '2026-08-31'",
+      "certified_sql_gold": "select week_start from dbx_proof.gold.portfolio_coverage_v1 where firm_wide_gap and week_start between date '2026-08-01' and date '2026-08-31'",
+      "decoys": [
+        {
+          "label": "the other unreadable week, outside August",
+          "value": "2025-09-22",
+          "sql": "select week_start from dbx_proof.gold.portfolio_coverage_v1 where firm_wide_gap and week_start < date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q17",
+      "question": "What percentage of active engagements reported time in the week starting 10 August 2026?",
+      "kind": "pct",
+      "certified_value": "16.7",
+      "certified_sql_postgres": "select pct_active_reporting from portfolio_coverage_v1 where week_start = date '2026-08-10'",
+      "certified_sql_gold": "select pct_active_reporting from dbx_proof.gold.portfolio_coverage_v1 where week_start = date '2026-08-10'",
+      "decoys": [
+        {
+          "label": "the week before",
+          "value": "100.0",
+          "sql": "select pct_active_reporting from dbx_proof.gold.portfolio_coverage_v1 where week_start = date '2026-08-03'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "the week after",
+          "value": "94.4",
+          "sql": "select pct_active_reporting from dbx_proof.gold.portfolio_coverage_v1 where week_start = date '2026-08-17'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q23",
+      "question": "How many people logged time on engagement 20 in August 2026?",
+      "kind": "count",
+      "certified_value": "6",
+      "certified_sql_postgres": "select people_count from engagement_burn_v1 where engagement_id = 20 and period_start = date '2026-08-01'",
+      "certified_sql_gold": "select people_count from dbx_proof.gold.engagement_burn_v1 where engagement_id = 20 and period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "5",
+          "sql": "select people_count from dbx_proof.gold.engagement_burn_v1 where engagement_id = 20 and period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q24",
+      "question": "What was engagement 11's weekly run rate in August 2026?",
+      "kind": "hours",
+      "certified_value": "70.4250000000000000",
+      "certified_sql_postgres": "select weekly_run_rate_4wk from engagement_burn_v1 where engagement_id = 11 and period_start = date '2026-08-01'",
+      "certified_sql_gold": "select weekly_run_rate_4wk from dbx_proof.gold.engagement_burn_v1 where engagement_id = 11 and period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "65.7250000000000000",
+          "sql": "select weekly_run_rate_4wk from dbx_proof.gold.engagement_burn_v1 where engagement_id = 11 and period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        },
+        {
+          "label": "the baseline run rate instead",
+          "value": "67.4125000000000000",
+          "sql": "select baseline_weekly_run_rate from dbx_proof.gold.engagement_burn_v1 where engagement_id = 11 and period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q25",
+      "question": "What was engagement 5's margin in August 2026?",
+      "kind": "ratio",
+      "certified_value": "-0.17647058823529411765",
+      "certified_sql_postgres": "select margin_ratio from engagement_burn_v1 where engagement_id = 5 and period_start = date '2026-08-01'",
+      "certified_sql_gold": "select margin_ratio from dbx_proof.gold.engagement_burn_v1 where engagement_id = 5 and period_start = date '2026-08-01'",
+      "decoys": [
+        {
+          "label": "July 2026",
+          "value": "0.15125727205289479138",
+          "sql": "select margin_ratio from dbx_proof.gold.engagement_burn_v1 where engagement_id = 5 and period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": false
+        }
+      ],
+      "decoys_dropped": []
+    },
+    {
+      "id": "q28",
+      "question": "How many clients had an active engagement in August 2026?",
+      "kind": "count",
+      "certified_value": "11",
+      "certified_sql_postgres": "select clients_active from portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "certified_sql_gold": "select clients_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+      "decoys": [],
+      "decoys_dropped": [
+        {
+          "label": "July 2026",
+          "value": "11",
+          "sql": "select clients_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-07-01'",
+          "dropped_equal_to_certified": true
+        },
+        {
+          "label": "clients with any engagement live in August, any status",
+          "value": "11",
+          "sql": "select count(distinct client_id) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+          "dropped_equal_to_certified": true
+        }
+      ]
+    }
+  ],
+  "sha256": "0cd664a18a8fb955d114e1e45982374bcc2e6c889905edc2be8a48c2b40101a1"
+}
