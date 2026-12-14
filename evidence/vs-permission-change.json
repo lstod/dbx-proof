@@ -1,0 +1,126 @@
+{
+  "rule": "U is the asker of the first permission_denied question (by id) whose gold document's set is granted directly to a group U is not in; J is the smallest such group (fewest direct members, then id); L is the smallest group U is a direct member of whose loss removes at least one set. D is the gold document of U's denied question.",
+  "graph_reproduces_loaded_membership": true,
+  "user": "u102",
+  "joins": "grp-hr-comp",
+  "leaves": "grp-sales-emea",
+  "denied_question": "q-denied-001",
+  "document_D": "HR-00009",
+  "steps": [
+    {
+      "step": "a_membership",
+      "sets_before": [
+        1,
+        27,
+        31,
+        34,
+        45,
+        47,
+        189
+      ],
+      "sets_after": [
+        1,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        189
+      ],
+      "gained": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "lost": [
+        27,
+        31,
+        34,
+        45,
+        47
+      ],
+      "results_changed": {
+        "q-denied-001": true
+      },
+      "gold_returned_before": {
+        "q-denied-001": []
+      },
+      "gold_returned_after": {
+        "q-denied-001": [
+          "HR-00009"
+        ]
+      },
+      "row_count_before": 15881,
+      "row_count_after": 15881,
+      "version_before": 1,
+      "version_after": 1,
+      "chunks_delta_version_before": 1,
+      "chunks_delta_version_after": 1,
+      "members_delta_version_before": 5,
+      "members_delta_version_after": 7,
+      "new_update_ids": [],
+      "embeddings_computed": 0
+    },
+    {
+      "step": "b_noop_sync",
+      "row_count_before": 15881,
+      "row_count_after": 15881,
+      "version_before": 1,
+      "version_after": 1,
+      "new_update_ids": [
+        "8621570c-24a2-4cb2-9c47-e25f57c86f05"
+      ],
+      "update_metrics": {
+        "8621570c-24a2-4cb2-9c47-e25f57c86f05": {
+          "num_output_rows_reported": [],
+          "flow_statuses": [
+            "COMPLETED",
+            "QUEUED",
+            "RUNNING",
+            "STARTING"
+          ]
+        }
+      },
+      "sync_seconds": 39.4
+    },
+    {
+      "step": "c_document_acl",
+      "document": "HR-00009",
+      "chunks": 3,
+      "old_set": 20,
+      "new_set": 315,
+      "new_set_acl_added": "u102",
+      "row_count_before": 15881,
+      "row_count_after": 15881,
+      "version_before": 1,
+      "version_after": 2,
+      "chunks_delta_version_before": 2,
+      "chunks_delta_version_after": 2,
+      "new_update_ids": [
+        "6beffade-908d-4947-93d0-56db94a9be41"
+      ],
+      "update_metrics": {
+        "6beffade-908d-4947-93d0-56db94a9be41": {
+          "num_output_rows_reported": [
+            0
+          ],
+          "flow_statuses": [
+            "COMPLETED",
+            "QUEUED",
+            "RUNNING",
+            "STARTING"
+          ]
+        }
+      },
+      "sync_seconds": 53.0,
+      "query_old_set_returns_D_chunks_after": 0,
+      "query_new_set_returns_D_chunks_after": 3,
+      "synced_vectors_identical_before_after": true,
+      "embeddings_computed": 0
+    }
+  ]
+}

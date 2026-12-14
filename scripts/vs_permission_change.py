@@ -29,6 +29,7 @@ from pathlib import Path
 import numpy as np
 import pyarrow.parquet as pq
 import yaml
+from databricks.sdk.errors.platform import InternalError
 
 from dbx.ws import client, sql
 from scripts.vs_eval import INDEX, K, embed_questions
@@ -74,10 +75,10 @@ def sync_and_wait(before: dict) -> dict:
         st = index_state()
         new = set(st["pipeline_update_ids"]) - set(before["pipeline_update_ids"])
         done = [u for u in st["updates"] if u["update_id"] in new and u["state"] in ("COMPLETED", "FAILED", "CANCELED")]
-        if new and done and st["detailed_state"].startswith("ONLINE") and "PENDING" not in st["detailed_state"]:
+        if new and done and st["detailed_state"] in ("ONLINE", "ONLINE_NO_PENDING_UPDATE"):
             st["sync_seconds"] = round(time.monotonic() - t0, 1)
             return st
-        if time.monotonic() - t0 > 1200:
+        if time.monotonic() - t0 > 600:
             st["sync_seconds"] = None
             st["timeout"] = True
             return st
@@ -97,8 +98,15 @@ def query(vec, sets: list[int], columns=("chunk_id", "doc_id", "permission_set_i
     filt = {"permission_set_id": sets, "superseded": False}
     if doc:
         filt["doc_id"] = doc
-    res = w.vector_search_indexes.query_index(INDEX, columns=list(columns), query_vector=[float(x) for x in vec],
-                                              num_results=K if not doc else 50, filters_json=json.dumps(filt))
+    for attempt in range(5):
+        try:
+            res = w.vector_search_indexes.query_index(INDEX, columns=list(columns), query_vector=[float(x) for x in vec],
+                                                      num_results=K if not doc else 50, filters_json=json.dumps(filt))
+            break
+        except InternalError:
+            if attempt == 4:
+                raise
+            time.sleep(5 * (attempt + 1))
     cols = [c.name for c in res.manifest.columns]
     return [dict(zip(cols, r)) for r in (res.result.data_array or [])]
 
@@ -155,7 +163,7 @@ def main() -> None:
     gold_before = {q["id"]: sorted({h["doc_id"] for h in query(qvecs[q["id"]], before_sets)} & set(q["gold_docs"]))
                    for q in user_qs}
     sql(f"delete from {SRC}.permission_set_members where user_id = '{U}'")
-    sql(f"insert into {SRC}.permission_set_members values " + ",".join(f"({s}, '{U}')" for s in after_sets))
+    sql(f"insert into {SRC}.permission_set_members (permission_set_id, user_id) values " + ",".join(f"({s}, '{U}')" for s in after_sets))
     loaded_after = sorted(int(r[0]) for r in sql(f"select permission_set_id from {SRC}.permission_set_members "
                                                  f"where user_id = '{U}'"))
     res_after = {q["id"]: [h["chunk_id"] for h in query(qvecs[q["id"]], loaded_after)] for q in user_qs}
@@ -191,9 +199,9 @@ def main() -> None:
     new_acl = sorted(sets[old_set] | {U})
     vec_q = qvecs[q_denied["id"]]
     emb_before = {h["chunk_id"]: h["embedding"] for h in query(vec_q, [old_set], ("chunk_id", "embedding"), doc=D)}
-    sql(f"insert into {SRC}.permission_sets select {new_set}, array({','.join(repr(a) for a in new_acl)})")
+    sql(f"insert into {SRC}.permission_sets (permission_set_id, acl) select {new_set}, array({','.join(repr(a) for a in new_acl)})")
     new_members = [u["id"] for u in directory["users"] if set(new_acl) & effective(u["id"], new_groups)]
-    sql(f"insert into {SRC}.permission_set_members values " + ",".join(f"({new_set}, '{u}')" for u in new_members))
+    sql(f"insert into {SRC}.permission_set_members (permission_set_id, user_id) values " + ",".join(f"({new_set}, '{u}')" for u in new_members))
     sql(f"update {SRC}.chunks set permission_set_id = {new_set} where doc_id = '{D}'")
     s3 = index_state()
     s4 = sync_and_wait(s3)

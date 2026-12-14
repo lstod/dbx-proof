@@ -1,0 +1,6 @@
+{
+  "checked_at": "2026-12-14T18:01:38+00:00",
+  "source": "dbx_proof.probe.vs_rf",
+  "rows_visible_to_owner_through_filter": 4,
+  "create_index": "refused: InvalidParameterValue: Failed to create delta sync index dbx_proof.probe.vs_rf_index in UC for source table dbx_proof.probe.vs_rf, with error: Table dbx_proof.probe.vs_rf cannot have both row/column security and online materialized views.."
+}
