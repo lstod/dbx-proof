@@ -1,0 +1,257 @@
+{
+  "checked_at": "2026-12-14T18:02:58+00:00",
+  "c3_view_over_filtered_table": {
+    "view": "dbx_proof.bizdata.v_time_entries_claims",
+    "granted_to": "partner service principal (SELECT on the view only)",
+    "owner_table": [
+      "40000",
+      "44968.30"
+    ],
+    "partner_table": [
+      "4346",
+      "4881.90"
+    ],
+    "partner_view": [
+      "4346",
+      "4881.90"
+    ],
+    "partner_view_error": null,
+    "view_bypasses_filter": false,
+    "filter_applies_through_view": true
+  },
+  "nested_filters": {
+    "inner": "dbx_proof.probe.nf_inner (row filter keeps even ids)",
+    "outer": "dbx_proof.probe.nf_outer (row filter reads dbx_proof.probe.nf_inner)",
+    "attach": "refused: ServiceErrorCode.BAD_REQUEST: [UNSUPPORTED_NESTED_ROW_OR_COLUMN_ACCESS_POLICY] Table dbx_proof.probe.nf_outer has a row level security policy or column mask which indirectly refers to another table with a row level security policy or column mask; this is not supported. Call sequence: (Table scan: \"dbx_proof.probe.nf_outer\", Row filter: \"dbx_proof.probe.nf_outer_rf\", Table scan: \"dbx_proof.probe.nf"
+  },
+  "c4_filter_cost": {
+    "query": "select count(*), sum(hours) from <table>",
+    "rows_in_table": 40000,
+    "runs_each": 5,
+    "result_cache": "off",
+    "warehouse": "Serverless Starter Warehouse (2X-Small)",
+    "cases": {
+      "owner_unfiltered_copy": {
+        "role": "owner",
+        "table": "dbx_proof.probe.time_entries_unfiltered",
+        "runs": [
+          {
+            "wall_ms": 464.7,
+            "query_id": "01f1f7e8-a439-1bdb-8f97-ef6dd9878c95",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 273,
+              "execution_duration_ms": 142,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 228.3,
+            "query_id": "01f1f7e8-a472-1265-9d2e-4252c6808155",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 132,
+              "execution_duration_ms": 52,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 232.3,
+            "query_id": "01f1f7e8-a495-1cbe-91ec-26b80ed2b63c",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 131,
+              "execution_duration_ms": 51,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 235.8,
+            "query_id": "01f1f7e8-a4b9-1f53-87c9-c8b7cacf40bb",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 132,
+              "execution_duration_ms": 53,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 230.0,
+            "query_id": "01f1f7e8-a4dc-1d9c-9acf-6dfabfc71e26",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 128,
+              "execution_duration_ms": 52,
+              "from_result_cache": "false"
+            }
+          }
+        ],
+        "median_wall_ms": 232.3,
+        "median_total_duration_ms": 132
+      },
+      "owner_filtered_service_branch": {
+        "role": "owner",
+        "table": "dbx_proof.bizdata.time_entries",
+        "runs": [
+          {
+            "wall_ms": 418.2,
+            "query_id": "01f1f7e8-a580-1ca2-b785-8bcef32ffcb2",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 274,
+              "execution_duration_ms": 79,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 443.1,
+            "query_id": "01f1f7e8-a5c9-1b29-b17b-e3baecdc1200",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 286,
+              "execution_duration_ms": 79,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 380.4,
+            "query_id": "01f1f7e8-a604-1180-95dc-0d427223e120",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 273,
+              "execution_duration_ms": 78,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 371.7,
+            "query_id": "01f1f7e8-a63e-1594-92db-53433831715b",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 272,
+              "execution_duration_ms": 74,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 438.9,
+            "query_id": "01f1f7e8-a677-121b-bb8c-e9a2090153a5",
+            "result": [
+              "40000",
+              "44968.30"
+            ],
+            "history": {
+              "total_duration_ms": 281,
+              "execution_duration_ms": 84,
+              "from_result_cache": "false"
+            }
+          }
+        ],
+        "median_wall_ms": 418.2,
+        "median_total_duration_ms": 274
+      },
+      "partner_filtered_lookup_branch": {
+        "role": "partner",
+        "table": "dbx_proof.bizdata.time_entries",
+        "runs": [
+          {
+            "wall_ms": 539.9,
+            "query_id": "01f1f7e8-a788-1259-8de1-e205d8a2e6fd",
+            "result": [
+              "4346",
+              "4881.90"
+            ],
+            "history": {
+              "total_duration_ms": 438,
+              "execution_duration_ms": 231,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 557.7,
+            "query_id": "01f1f7e8-a7da-16cb-a1ab-35a96196ea50",
+            "result": [
+              "4346",
+              "4881.90"
+            ],
+            "history": {
+              "total_duration_ms": 433,
+              "execution_duration_ms": 225,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 737.5,
+            "query_id": "01f1f7e8-a830-18c5-afa4-e402b02a2f9e",
+            "result": [
+              "4346",
+              "4881.90"
+            ],
+            "history": {
+              "total_duration_ms": 481,
+              "execution_duration_ms": 232,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 522.5,
+            "query_id": "01f1f7e8-a89f-19ef-9c26-699a66b61844",
+            "result": [
+              "4346",
+              "4881.90"
+            ],
+            "history": {
+              "total_duration_ms": 418,
+              "execution_duration_ms": 217,
+              "from_result_cache": "false"
+            }
+          },
+          {
+            "wall_ms": 565.5,
+            "query_id": "01f1f7e8-a8f4-1288-a2b3-39e66cd51171",
+            "result": [
+              "4346",
+              "4881.90"
+            ],
+            "history": {
+              "total_duration_ms": 436,
+              "execution_duration_ms": 236,
+              "from_result_cache": "false"
+            }
+          }
+        ],
+        "median_wall_ms": 557.7,
+        "median_total_duration_ms": 436
+      }
+    },
+    "query_history_rows_found": "15 of 15"
+  },
+  "finished_at": "2026-12-14T18:09:23+00:00"
+}

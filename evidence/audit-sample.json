@@ -1,0 +1,353 @@
+{
+  "runs": [
+    {
+      "checked_at": "2026-12-14T18:03:27+00:00",
+      "since": "2026-12-14T16:58:00Z",
+      "queries": {
+        "draft_get_table": {
+          "rows": 0,
+          "status": "not populated in the run window",
+          "checked_at": "2026-12-14T18:03:27+00:00"
+        },
+        "draft_query_history": {
+          "rows": 153,
+          "sample": [
+            [
+              "2026-12-14T17:32:59.119Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, role from dbx_proof.bizdata.people"
+            ],
+            [
+              "2026-12-14T17:32:58.538Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, role from dbx_proof.bizdata.people"
+            ],
+            [
+              "2026-12-14T17:32:57.988Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, segment from dbx_proof.bizdata.clients"
+            ],
+            [
+              "2026-12-14T17:32:57.554Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, segment from dbx_proof.bizdata.clients"
+            ],
+            [
+              "2026-12-14T17:32:57.023Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, deliverable, hours_budgeted, amount, due_date from dbx_proof.bizdata.sow_line_items"
+            ],
+            [
+              "2026-12-14T17:32:56.521Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, deliverable, hours_budgeted, amount, due_date from dbx_proof.bizdata.sow_line_items"
+            ],
+            [
+              "2026-12-14T17:32:56.010Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, period, amount, status, issued_at, paid_at from dbx_proof.bizdata.invoices"
+            ],
+            [
+              "2026-12-14T17:32:55.573Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, period, amount, status, issued_at, paid_at from dbx_proof.bizdata.invoices"
+            ],
+            [
+              "2026-12-14T17:32:55.057Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, person_id, engagement_id, entry_date, hours, billable, note, submitted_at from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T17:32:54.601Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, person_id, engagement_id, entry_date, hours, billable, note, submitted_at from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T17:32:54.011Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, client_id, name, sow_ref, fee_type, ceiling_hours, ceiling_amount, start_date, end_date, status from dbx_proof.bizdata.engagements"
+            ],
+            [
+              "2026-12-14T17:32:53.536Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, client_id, name, sow_ref, fee_type, ceiling_hours, ceiling_amount, start_date, end_date, status from dbx_proof.bizdata.engagements"
+            ],
+            [
+              "2026-12-14T17:32:53.075Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select person_id, engagement_id, role from dbx_proof.bizdata.engagement_access"
+            ],
+            [
+              "2026-12-14T17:32:52.130Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select person_id, engagement_id, role from dbx_proof.bizdata.engagement_access"
+            ],
+            [
+              "2026-12-14T17:32:49.653Z",
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "12",
+              "select id, name, role from dbx_proof.bizdata.people"
+            ],
+            [
+              "2026-12-14T17:32:49.016Z",
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "5",
+              "select id, name, segment from dbx_proof.bizdata.clients"
+            ],
+            [
+              "2026-12-14T17:32:48.485Z",
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "23",
+              "select id, engagement_id, deliverable, hours_budgeted, amount, due_date from dbx_proof.bizdata.sow_line_items"
+            ],
+            [
+              "2026-12-14T17:32:47.953Z",
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "24",
+              "select id, engagement_id, period, amount, status, issued_at, paid_at from dbx_proof.bizdata.invoices"
+            ],
+            [
+              "2026-12-14T17:32:47.122Z",
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "6359",
+              "select id, person_id, engagement_id, entry_date, hours, billable, note, submitted_at from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T17:32:46.587Z",
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "6",
+              "select id, client_id, name, sow_ref, fee_type, ceiling_hours, ceiling_amount, start_date, end_date, status from dbx_proof.bizdata.engagements"
+            ],
+            [
+              "2026-12-14T17:32:46.086Z",
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "6",
+              "select person_id, engagement_id, role from dbx_proof.bizdata.engagement_access"
+            ],
+            [
+              "2026-12-14T17:32:44.095Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "9",
+              "select id, name, role from dbx_proof.bizdata.people"
+            ],
+            [
+              "2026-12-14T17:32:43.472Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "4",
+              "select id, name, segment from dbx_proof.bizdata.clients"
+            ],
+            [
+              "2026-12-14T17:32:42.883Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "14",
+              "select id, engagement_id, deliverable, hours_budgeted, amount, due_date from dbx_proof.bizdata.sow_line_items"
+            ],
+            [
+              "2026-12-14T17:32:42.339Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "31",
+              "select id, engagement_id, period, amount, status, issued_at, paid_at from dbx_proof.bizdata.invoices"
+            ]
+          ]
+        },
+        "audit_actions_in_window": {
+          "rows": 0,
+          "status": "not populated in the run window",
+          "checked_at": "2026-12-14T18:03:27+00:00"
+        },
+        "audit_bizdata_actions_and_keys": {
+          "rows": 0,
+          "status": "not populated in the run window",
+          "checked_at": "2026-12-14T18:03:27+00:00"
+        },
+        "query_history_clients": {
+          "rows": 8,
+          "sample": [
+            [
+              "owner",
+              "owner",
+              "unknown",
+              "88"
+            ],
+            [
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "16"
+            ],
+            [
+              "partner service principal",
+              "partner service principal",
+              "unknown",
+              "11"
+            ],
+            [
+              "consultant service principal",
+              "consultant service principal",
+              "unknown",
+              "10"
+            ],
+            [
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "7"
+            ],
+            [
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "7"
+            ],
+            [
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "7"
+            ],
+            [
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "7"
+            ]
+          ]
+        },
+        "freshness": {
+          "rows": 2,
+          "sample": [
+            [
+              "system.access.audit",
+              null,
+              "0"
+            ],
+            [
+              "system.query.history",
+              "2026-12-14T17:58:23.607Z",
+              "424"
+            ]
+          ]
+        }
+      },
+      "action_names_seen_for_bizdata": [],
+      "client_applications_seen": [
+        "Databricks SQL Connector for Python",
+        "unknown"
+      ]
+    }
+  ]
+}
