@@ -1,0 +1,614 @@
+{
+  "tag_commit_time_utc": "2026-12-14T18:34:45+00:00",
+  "close_ratio": 0.6,
+  "spaces": [
+    {
+      "title": "dbx-proof gold (finished + gate benchmarks)",
+      "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+      "conversations": 0,
+      "messages_before_tag": []
+    },
+    {
+      "title": "dbx-proof gold (finished)",
+      "space_id": "01f1f7eaf0ca1f959f4f1543c485ecb3",
+      "conversations": 101,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T18:20:45+00:00",
+          "question": "How much did blended margin change from July to August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q30",
+          "ratio": 0.685
+        },
+        {
+          "at": "2026-12-14T18:20:45+00:00",
+          "question": "What was engagement 19's burn in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.816
+        },
+        {
+          "at": "2026-12-14T18:20:45+00:00",
+          "question": "What was the mean health score of active engagements in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q03",
+          "ratio": 0.818
+        },
+        {
+          "at": "2026-12-14T18:20:54+00:00",
+          "question": "Which week in August 2026 was unreadable firm-wide?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q08",
+          "ratio": 0.462
+        },
+        {
+          "at": "2026-12-14T18:20:54+00:00",
+          "question": "How many weeks were unreadable firm-wide across the whole data?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T18:20:57+00:00",
+          "question": "What percentage of active engagements reported time in the week starting 10 August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q06",
+          "ratio": 0.658
+        },
+        {
+          "at": "2026-12-14T18:21:01+00:00",
+          "question": "Which week in August 2026 was unreadable firm-wide?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q08",
+          "ratio": 0.462
+        },
+        {
+          "at": "2026-12-14T18:21:01+00:00",
+          "question": "How many weeks were unreadable firm-wide across the whole data?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T18:21:05+00:00",
+          "question": "How many people logged time on engagement 20 in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.729
+        },
+        {
+          "at": "2026-12-14T18:21:13+00:00",
+          "question": "Which week in August 2026 was unreadable firm-wide?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q08",
+          "ratio": 0.462
+        },
+        {
+          "at": "2026-12-14T18:21:13+00:00",
+          "question": "How many weeks were unreadable firm-wide across the whole data?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T18:21:14+00:00",
+          "question": "What was engagement 11's weekly run rate in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.789
+        },
+        {
+          "at": "2026-12-14T18:21:23+00:00",
+          "question": "What was engagement 5's margin in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.828
+        },
+        {
+          "at": "2026-12-14T18:21:33+00:00",
+          "question": "How many clients had an active engagement in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q27",
+          "ratio": 0.686
+        },
+        {
+          "at": "2026-12-14T18:21:35+00:00",
+          "question": "How many weeks were unreadable firm-wide across the whole data?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T18:21:36+00:00",
+          "question": "Which week in August 2026 was unreadable firm-wide?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q08",
+          "ratio": 0.462
+        },
+        {
+          "at": "2026-12-14T18:22:17+00:00",
+          "question": "How many weeks were unreadable firm-wide across the whole data?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T18:22:21+00:00",
+          "question": "Which week in August 2026 was unreadable firm-wide?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q08",
+          "ratio": 0.462
+        },
+        {
+          "at": "2026-12-14T18:23:19+00:00",
+          "question": "How many weeks were unreadable firm-wide across the whole data?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T18:23:23+00:00",
+          "question": "Which week in August 2026 was unreadable firm-wide?",
+          "status": "FAILED",
+          "class": "tuning",
+          "closest_gate": "q08",
+          "ratio": 0.462
+        },
+        {
+          "at": "2026-12-14T18:24:01+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:32:07+00:00",
+          "question": "What was the mean health score of active engagements in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q03",
+          "ratio": 0.818
+        },
+        {
+          "at": "2026-12-14T18:32:07+00:00",
+          "question": "What was engagement 19's burn in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.816
+        },
+        {
+          "at": "2026-12-14T18:32:07+00:00",
+          "question": "How much did blended margin change from July to August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q30",
+          "ratio": 0.685
+        },
+        {
+          "at": "2026-12-14T18:32:23+00:00",
+          "question": "What percentage of active engagements reported time in the week starting 10 August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q06",
+          "ratio": 0.658
+        },
+        {
+          "at": "2026-12-14T18:32:23+00:00",
+          "question": "How many weeks were unreadable firm-wide across the whole data?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T18:32:23+00:00",
+          "question": "Which week in August 2026 was unreadable firm-wide?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q08",
+          "ratio": 0.462
+        },
+        {
+          "at": "2026-12-14T18:32:33+00:00",
+          "question": "What was engagement 11's weekly run rate in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.789
+        },
+        {
+          "at": "2026-12-14T18:32:33+00:00",
+          "question": "How many people logged time on engagement 20 in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.729
+        },
+        {
+          "at": "2026-12-14T18:32:39+00:00",
+          "question": "What was engagement 5's margin in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.828
+        },
+        {
+          "at": "2026-12-14T18:32:49+00:00",
+          "question": "How many clients had an active engagement in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q27",
+          "ratio": 0.686
+        },
+        {
+          "at": "2026-12-14T18:33:13+00:00",
+          "question": "What was the mean health score of active engagements in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q03",
+          "ratio": 0.818
+        },
+        {
+          "at": "2026-12-14T18:33:13+00:00",
+          "question": "What was engagement 19's burn in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.816
+        },
+        {
+          "at": "2026-12-14T18:33:13+00:00",
+          "question": "How much did blended margin change from July to August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q30",
+          "ratio": 0.685
+        },
+        {
+          "at": "2026-12-14T18:33:29+00:00",
+          "question": "What percentage of active engagements reported time in the week starting 10 August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q06",
+          "ratio": 0.658
+        },
+        {
+          "at": "2026-12-14T18:33:29+00:00",
+          "question": "How many weeks were unreadable firm-wide across the whole data?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T18:33:29+00:00",
+          "question": "Which week in August 2026 was unreadable firm-wide?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q08",
+          "ratio": 0.462
+        },
+        {
+          "at": "2026-12-14T18:33:40+00:00",
+          "question": "What was engagement 11's weekly run rate in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.789
+        },
+        {
+          "at": "2026-12-14T18:33:40+00:00",
+          "question": "How many people logged time on engagement 20 in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q29",
+          "ratio": 0.729
+        },
+        {
+          "at": "2026-12-14T18:33:45+00:00",
+          "question": "What was engagement 5's margin in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q20",
+          "ratio": 0.828
+        },
+        {
+          "at": "2026-12-14T18:33:50+00:00",
+          "question": "How many clients had an active engagement in August 2026?",
+          "status": "COMPLETED",
+          "class": "tuning",
+          "closest_gate": "q27",
+          "ratio": 0.686
+        }
+      ]
+    },
+    {
+      "title": "dbx-proof gold (tables only)",
+      "space_id": "01f1f7eaf06c1dad87edb80399915c02",
+      "conversations": 62,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T18:23:46+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:30:27+00:00",
+          "question": "How many rows does portfolio_coverage_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.449
+        }
+      ]
+    },
+    {
+      "title": "dbx-proof scratch table fn",
+      "space_id": "01f1f7ebb91e174995a99ca9e086e833",
+      "conversations": 15,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T18:25:22+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:25:33+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:25:45+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:26:06+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:26:49+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:27:50+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:27:59+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:28:06+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:28:18+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:28:40+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:29:22+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:30:24+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:30:51+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "FAILED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:31:09+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        },
+        {
+          "at": "2026-12-14T18:31:23+00:00",
+          "question": "What were client 4's payment days (DSO) as of the end of July 2026?",
+          "status": "COMPLETED",
+          "class": "gate variant",
+          "closest_gate": "q14",
+          "ratio": 0.941
+        }
+      ]
+    },
+    {
+      "title": "dbx-proof scratch only client_payment_days",
+      "space_id": "01f1f7eba1f11d668001e21b2ef33296",
+      "conversations": 1,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T18:24:43+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        }
+      ]
+    },
+    {
+      "title": "dbx-proof scratch only unreadable_weeks",
+      "space_id": "01f1f7eba21d18bebab5544d9e6dee0f",
+      "conversations": 1,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T18:24:52+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        }
+      ]
+    },
+    {
+      "title": "dbx-proof scratch no_text",
+      "space_id": "01f1f7eb949f120bbbc8c484748af2ce",
+      "conversations": 1,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T18:24:21+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        }
+      ]
+    },
+    {
+      "title": "dbx-proof scratch no_examples",
+      "space_id": "01f1f7eb947315daaebfe3c66ac3360f",
+      "conversations": 1,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T18:24:21+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        }
+      ]
+    },
+    {
+      "title": "dbx-proof scratch no_functions",
+      "space_id": "01f1f7eb943f14d6ba73c5a0c48ee0b4",
+      "conversations": 1,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T18:24:21+00:00",
+          "question": "How many rows does portfolio_summary_v1 have?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q02",
+          "ratio": 0.455
+        }
+      ]
+    },
+    {
+      "title": "dbx-proof probe",
+      "space_id": "01f1f7e010c51a71baf44e9dd42f8584",
+      "conversations": 2,
+      "messages_before_tag": [
+        {
+          "at": "2026-12-14T17:01:56+00:00",
+          "question": "How many rows are in the table?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q18",
+          "ratio": 0.515
+        },
+        {
+          "at": "2026-12-14T17:15:42+00:00",
+          "question": "How many rows are in the table?",
+          "status": "COMPLETED",
+          "class": "other",
+          "closest_gate": "q18",
+          "ratio": 0.515
+        }
+      ]
+    }
+  ],
+  "touching_gate": [
+    {
+      "space": "dbx-proof scratch table fn",
+      "at": "2026-12-14T18:31:23+00:00",
+      "question": "What were client 4's payment days (DSO) as of the end of July 2026?",
+      "status": "COMPLETED",
+      "class": "gate variant",
+      "closest_gate": "q14",
+      "ratio": 0.941
+    }
+  ],
+  "gate_questions_touched": [
+    "q14"
+  ],
+  "counts": {
+    "tuning": 40,
+    "other": 24,
+    "gate variant": 1
+  }
+}

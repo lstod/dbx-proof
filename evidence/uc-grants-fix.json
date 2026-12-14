@@ -1,0 +1,157 @@
+{
+  "before": {
+    "at": "2026-12-14T19:11:19+00:00",
+    "pass": false,
+    "unexpected_grants": {
+      "partner": [
+        "routine EXECUTE probe.f_mask",
+        "routine EXECUTE probe.f_rf",
+        "routine EXECUTE probe.f_row",
+        "routine EXECUTE probe.nf_inner_rf",
+        "routine EXECUTE probe.nf_outer_rf",
+        "schema EXECUTE probe",
+        "schema SELECT probe",
+        "schema USE_SCHEMA probe",
+        "table SELECT probe.__fb85bbc3_9f2b_49e5_beef_ae38e463368b___online_index_view",
+        "table SELECT probe.event_log_fb85bbc3_9f2b_49e5_beef_ae38e463368b",
+        "table SELECT probe.nf_inner",
+        "table SELECT probe.nf_outer",
+        "table SELECT probe.t",
+        "table SELECT probe.time_entries_unfiltered",
+        "table SELECT probe.vs_rf",
+        "table SELECT probe.vs_t",
+        "table SELECT probe.vs_t_index"
+      ]
+    },
+    "partner_reads_unfiltered_copy": {
+      "readable": true,
+      "rows": 40000
+    }
+  },
+  "revoked": [
+    {
+      "role": "partner",
+      "grant": "routine EXECUTE probe.f_mask",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:23+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "routine EXECUTE probe.f_rf",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:24+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "routine EXECUTE probe.f_row",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:24+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "routine EXECUTE probe.nf_inner_rf",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:24+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "routine EXECUTE probe.nf_outer_rf",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:25+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "schema EXECUTE probe",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:25+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "schema SELECT probe",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:26+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "schema USE_SCHEMA probe",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:26+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.__fb85bbc3_9f2b_49e5_beef_ae38e463368b___online_index_view",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:26+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.event_log_fb85bbc3_9f2b_49e5_beef_ae38e463368b",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:27+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.nf_inner",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:27+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.nf_outer",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:28+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.t",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:28+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.time_entries_unfiltered",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:29+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.vs_rf",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:29+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.vs_t",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:29+00:00"
+    },
+    {
+      "role": "partner",
+      "grant": "table SELECT probe.vs_t_index",
+      "error": null,
+      "revoked_at": "2026-12-14T19:11:30+00:00"
+    }
+  ],
+  "after_partner_reads_unfiltered_copy": {
+    "at": "2026-12-14T19:11:32+00:00",
+    "readable": false,
+    "error_class": "ServiceErrorCode.BAD_REQUEST: [INSUFFICIENT_PERMISSIONS"
+  },
+  "partner_probe_history": {
+    "history_covers_until": "2026-12-14T18:55:39.984Z",
+    "statements": [
+      {
+        "at": "2026-12-14T17:01:32.591Z",
+        "status": "FINISHED",
+        "statement": "select current_user() = session_user(), is_member('bizdata_service'), is_account_group_member('bizdata_service'), (select count(*) from dbx_proof.probe.t), (select max(rate) from dbx_proof.probe.t)",
+        "reads_unfiltered_copy": false
+      },
+      {
+        "at": "2026-12-14T17:15:33.119Z",
+        "status": "FINISHED",
+        "statement": "select id, rate from dbx_proof.probe.t order by id",
+        "reads_unfiltered_copy": false
+      }
+    ]
+  }
+}

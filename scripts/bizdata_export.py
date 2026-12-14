@@ -4,8 +4,9 @@ Base tables are read as the owner (the source rows). The five certified `_v1` vi
 checks read them: as mcp_readonly with a dev-signed caller token for `bizdata-checks` (minted per statement by
 BizData-wt/caller-token/scripts/caller_token.py), so their row-level security and definer functions apply.
 
-Numeric columns keep exact values: a column with a declared scale keeps it; an unscaled numeric column gets the
-largest scale any of its values has (rounded values are counted in the manifest, and there should be none).
+Numeric columns: a column with a declared scale keeps it; an unscaled numeric column gets the largest scale any
+of its values has, capped at 18 places. Values the cap rounds are counted in the manifest (3,535 in the five
+views, all in the 19th place or beyond; scripts/gold_precision.py measures them against spec §4's uncapped rule).
 
     uv run python -m scripts.bizdata_export          # export
     uv run python -m scripts.bizdata_export --check  # re-read and compare row counts and hashes with the files

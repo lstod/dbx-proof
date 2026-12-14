@@ -1,0 +1,62 @@
+{
+  "rule": "spec \u00a74 strict: unscaled numeric normalized, trailing zeros stripped, no 18-place cap",
+  "tables": {
+    "engagement_burn_v1": {
+      "postgres_rows": 264,
+      "databricks_rows": 264,
+      "postgres_sha256_strict": "caa57af127e08c07ec48cc252d69d51d4692a8a71db861da40b6ae2091af1d9b",
+      "databricks_sha256_strict": "c2f051b45dbb79dbd056f3d08de82b80596cb1270e04fe04dead3c854d2fb76b",
+      "match_strict": false,
+      "values_rounded": 1676,
+      "max_abs_rounding_error": "5.0e-19",
+      "values_over_half_cent": 0,
+      "rows_with_rescued_data": 0
+    },
+    "engagement_financials_v1": {
+      "postgres_rows": 264,
+      "databricks_rows": 264,
+      "postgres_sha256_strict": "3fe4a3fef83ef9a012a0967585838c1c9b2f2dd0543cca6dafc0269f8a4ef294",
+      "databricks_sha256_strict": "4160b68110282525546b9105a0e856d84aeaa0bf2d8ef9913efb8ceb92279610",
+      "match_strict": false,
+      "values_rounded": 1824,
+      "max_abs_rounding_error": "5.0e-19",
+      "values_over_half_cent": 0,
+      "rows_with_rescued_data": 0
+    },
+    "engagement_health_v1": {
+      "postgres_rows": 264,
+      "databricks_rows": 264,
+      "postgres_sha256_strict": "69ed370994be9caa481a6d9bb6d10427b003cd52292f9894bddbe9341959784c",
+      "databricks_sha256_strict": "69ed370994be9caa481a6d9bb6d10427b003cd52292f9894bddbe9341959784c",
+      "match_strict": true,
+      "values_rounded": 0,
+      "max_abs_rounding_error": "0",
+      "values_over_half_cent": 0,
+      "rows_with_rescued_data": 0
+    },
+    "portfolio_coverage_v1": {
+      "postgres_rows": 53,
+      "databricks_rows": 53,
+      "postgres_sha256_strict": "194c7dc477a5899f9d226923315280247639d2ad1c0c62fe6a02b84de6fec577",
+      "databricks_sha256_strict": "194c7dc477a5899f9d226923315280247639d2ad1c0c62fe6a02b84de6fec577",
+      "match_strict": true,
+      "values_rounded": 0,
+      "max_abs_rounding_error": "0",
+      "values_over_half_cent": 0,
+      "rows_with_rescued_data": 0
+    },
+    "portfolio_summary_v1": {
+      "postgres_rows": 12,
+      "databricks_rows": 12,
+      "postgres_sha256_strict": "387493f2b87bc2a0fababccb56932547d78bd68136eeebef72019481e0f8be54",
+      "databricks_sha256_strict": "84a87d500a768c1c98a667a82987bbca28ec0bb9982bd6bf3d5d8ebbd58cae4f",
+      "match_strict": false,
+      "values_rounded": 35,
+      "max_abs_rounding_error": "4.9e-19",
+      "values_over_half_cent": 0,
+      "rows_with_rescued_data": 0
+    }
+  },
+  "all_match_strict": false,
+  "values_rounded_total": 3535
+}

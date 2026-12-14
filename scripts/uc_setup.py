@@ -6,16 +6,19 @@ through this repo) to bizdata-checks, the partner service principal to a partner
 consultant service principal to a consultant who leads none. The no-caller service principal is not mapped.
 
 Grants follow the spec's Privileges constraint: the three service principals get USE CATALOG, USE SCHEMA on
-bizdata, and SELECT on the seven scoped tables, nothing else.
+bizdata, and SELECT on the seven scoped tables, nothing else. The partner also gets SELECT on the C3 test view
+(scripts/uc_claims.py). --check fails on any grant outside that set; --revoke-strays revokes those grants.
 
-    uv run python -m scripts.uc_setup          # load, map, attach filters and masks, grant
-    uv run python -m scripts.uc_setup --check  # list tables, filters, masks and grants
+    uv run python -m scripts.uc_setup                 # load, map, attach filters and masks, grant
+    uv run python -m scripts.uc_setup --check         # list tables, filters, masks and grants
+    uv run python -m scripts.uc_setup --revoke-strays # revoke grants outside the expected set, then check
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 import psycopg
@@ -84,8 +87,71 @@ def setup() -> dict:
     return mapping
 
 
+def expected_grants(role: str) -> set[str]:
+    want = {"catalog USE_CATALOG dbx_proof", "schema USE_SCHEMA bizdata"}
+    want |= {f"table SELECT bizdata.{t}" for t in SCOPED}
+    if role == "partner":
+        want.add("table SELECT bizdata.v_time_entries_claims")
+    return want
+
+
+def grants_of(app: str) -> list[str]:
+    g = sql(f"select 'catalog', privilege_type, catalog_name from dbx_proof.information_schema.catalog_privileges "
+            f"where grantee = '{app}' union all "
+            f"select 'schema', privilege_type, schema_name from dbx_proof.information_schema.schema_privileges "
+            f"where grantee = '{app}' union all "
+            f"select 'table', privilege_type, table_schema || '.' || table_name "
+            f"from dbx_proof.information_schema.table_privileges where grantee = '{app}' union all "
+            f"select 'routine', privilege_type, specific_schema || '.' || specific_name "
+            f"from dbx_proof.information_schema.routine_privileges where grantee = '{app}'")
+    return sorted(" ".join(r) for r in g)
+
+
+def revoke_strays() -> dict:
+    """Revoke every grant a service principal holds in dbx_proof outside expected_grants(). Drops nothing."""
+    ids = json.loads((ROOT / "evidence" / "identities.json").read_text())
+    kinds = {"catalog": "catalog", "schema": "schema", "table": "table", "routine": "function"}
+    revoked = []
+    for role, info in ids.items():
+        app = info["application_id"]
+        for g in grants_of(app):
+            if g in expected_grants(role):
+                continue
+            kind, priv, obj = g.split(" ", 2)
+            full = obj if kind == "catalog" else f"dbx_proof.{obj}"
+            try:
+                sql(f"revoke {priv.replace('_', ' ')} on {kinds[kind]} {full} from `{app}`")
+                err = None
+            except Exception as e:
+                err = str(e).splitlines()[0][:200]
+            revoked.append({"role": role, "grant": g, "error": err,
+                            "revoked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+    return {"revoked": revoked}
+
+
+def partner_reads_copy() -> dict:
+    """The C4 cost copy (dbx_proof.probe.time_entries_unfiltered) must be owner-only."""
+    try:
+        n = sql("select count(*) from dbx_proof.probe.time_entries_unfiltered", profile="liam-free-sp")[0][0]
+        return {"readable": True, "rows": int(n)}
+    except Exception as e:
+        msg = str(e)
+        return {"readable": False, "error_class": msg.split("]")[0].lstrip("[") if "]" in msg else msg[:80]}
+
+
+def partner_probe_history() -> dict:
+    """Every statement the partner ran that names dbx_proof.probe, as far as system.query.history has caught up."""
+    app = json.loads((ROOT / "evidence" / "identities.json").read_text())["partner"]["application_id"]
+    covered = sql("select max(start_time) from system.query.history")[0][0]
+    rows = sql(f"select start_time, execution_status, statement_text from system.query.history "
+               f"where executed_by = '{app}' and lower(statement_text) like '%probe%' order by start_time")
+    return {"history_covers_until": covered,
+            "statements": [{"at": r[0], "status": r[1], "statement": r[2][:200],
+                            "reads_unfiltered_copy": "time_entries_unfiltered" in r[2]} for r in rows]}
+
+
 def check() -> dict:
-    out = {"tables": {}, "grants": {}}
+    out = {"tables": {}, "grants": {}, "unexpected_grants": {}}
     for t in LOADED + ["principal_identity"]:
         n = sql(f"select count(*) from {SCHEMA}.{t}")[0][0]
         out["tables"][t] = {"rows_seen_by_owner": int(n)}
@@ -99,28 +165,41 @@ def check() -> dict:
         out["tables"].setdefault(t, {}).setdefault("masks", {})[c] = m
     ids = json.loads((ROOT / "evidence" / "identities.json").read_text())
     for role, info in ids.items():
-        app = info["application_id"]
-        g = sql(f"select 'catalog', privilege_type, catalog_name from dbx_proof.information_schema.catalog_privileges "
-                f"where grantee = '{app}' union all "
-                f"select 'schema', privilege_type, schema_name from dbx_proof.information_schema.schema_privileges "
-                f"where grantee = '{app}' union all "
-                f"select 'table', privilege_type, table_schema || '.' || table_name "
-                f"from dbx_proof.information_schema.table_privileges where grantee = '{app}' union all "
-                f"select 'routine', privilege_type, specific_schema || '.' || specific_name "
-                f"from dbx_proof.information_schema.routine_privileges where grantee = '{app}'")
-        out["grants"][role] = sorted(" ".join(r) for r in g)
+        out["grants"][role] = grants_of(info["application_id"])
+        extra = sorted(set(out["grants"][role]) - expected_grants(role))
+        missing = sorted(expected_grants(role) - set(out["grants"][role]))
+        if extra or missing:
+            out["unexpected_grants"][role] = {"extra": extra, "missing": missing}
     out["pass"] = (all("row_filter" in out["tables"][t] for t in SCOPED)
                    and set(out["tables"]["people"].get("masks", {})) == {"cost_rate", "bill_rate"}
-                   and not any("bizdata.principal" in g or "MODIFY" in g or "ALL" in g
-                               for gs in out["grants"].values() for g in gs))
+                   and not out["unexpected_grants"])
     return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--check", action="store_true")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument("--revoke-strays", action="store_true")
+    mode.add_argument("--partner-history", action="store_true")
     args = ap.parse_args()
-    if not args.check:
+    if args.partner_history:
+        path = ROOT / "evidence" / "uc-grants-fix.json"
+        fix = json.loads(path.read_text())
+        fix["partner_probe_history"] = partner_probe_history()
+        path.write_text(json.dumps(fix, indent=2) + "\n")
+        print(json.dumps(fix["partner_probe_history"], indent=2))
+        return
+    if args.revoke_strays:
+        now = lambda: datetime.now(timezone.utc).isoformat(timespec="seconds")
+        before = check()
+        fix = {"before": {"at": now(), "pass": before["pass"], "unexpected_grants": before["unexpected_grants"],
+                          "partner_reads_unfiltered_copy": partner_reads_copy()}}
+        fix.update(revoke_strays())
+        fix["after_partner_reads_unfiltered_copy"] = {"at": now(), **partner_reads_copy()}
+        (ROOT / "evidence" / "uc-grants-fix.json").write_text(json.dumps(fix, indent=2) + "\n")
+        print(json.dumps(fix, indent=2))
+    elif not args.check:
         print(json.dumps(setup(), indent=2))
     out = check()
     (ROOT / "evidence" / "uc-setup.json").write_text(json.dumps(out, indent=2) + "\n")
