@@ -348,6 +348,1120 @@
         "Databricks SQL Connector for Python",
         "unknown"
       ]
+    },
+    {
+      "checked_at": "2026-12-14T18:50:51+00:00",
+      "since": "2026-12-14T16:58:00Z",
+      "queries": {
+        "draft_get_table": {
+          "rows": 0,
+          "status": "not populated in the run window",
+          "checked_at": "2026-12-14T18:50:51+00:00"
+        },
+        "draft_query_history": {
+          "rows": 171,
+          "sample": [
+            [
+              "2026-12-14T18:04:04.760Z",
+              "owner",
+              "owner",
+              "unknown",
+              "SELECT",
+              "153",
+              "8",
+              "select executed_by, executed_as, client_application, count(*) as statements\nfrom system.query.history\nwhere start_time >= :since\n  and statement_text ilike '%dbx_proof.bizdata.%'\ngroup by executed_by, executed_as, client_application\norder by statements desc"
+            ],
+            [
+              "2026-12-14T18:03:38.204Z",
+              "owner",
+              "owner",
+              "unknown",
+              "SELECT",
+              "153",
+              "153",
+              "select start_time, executed_by, executed_as, client_application,\n       statement_type, read_rows, produced_rows, statement_text\nfrom system.query.history\nwhere start_time >= :since\n  and statement_text ilike '%dbx_proof.bizdata.%'\norder by start_time desc\nlimit 200"
+            ],
+            [
+              "2026-12-14T18:03:27.516Z",
+              "owner",
+              "owner",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select event_time, user_identity.email, identity_metadata.run_by, identity_metadata.run_as,\n       action_name, request_params.full_name_arg as table_name, response.status_code\nfrom system.access.audit\nwhere event_date >= date(:since)\n  and service_name = 'unityCatalog'\n  and action_name = 'getTable'\n  and request_params.full_name_arg like 'dbx_proof.bizdata.%'\norder by event_time desc\nlimit 200"
+            ],
+            [
+              "2026-12-14T18:03:26.425Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:25.876Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:25.147Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:24.582Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:24.039Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:22.250Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:21.878Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:21.496Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:21.113Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:20.636Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:05.951Z",
+              "partner service principal",
+              "partner service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.v_time_entries_claims"
+            ],
+            [
+              "2026-12-14T18:03:04.016Z",
+              "partner service principal",
+              "partner service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:01.764Z",
+              "owner",
+              "owner",
+              "unknown",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:01.111Z",
+              "owner",
+              "owner",
+              "unknown",
+              "GRANT",
+              "0",
+              "0",
+              "grant select on table dbx_proof.bizdata.v_time_entries_claims to `partner service principal`"
+            ],
+            [
+              "2026-12-14T18:02:59.552Z",
+              "owner",
+              "owner",
+              "unknown",
+              "REPLACE",
+              "0",
+              "0",
+              "create or replace view dbx_proof.bizdata.v_time_entries_claims comment 'uc_claims C3 test view' as select * from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T17:32:59.119Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, role from dbx_proof.bizdata.people"
+            ],
+            [
+              "2026-12-14T17:32:58.538Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, role from dbx_proof.bizdata.people"
+            ],
+            [
+              "2026-12-14T17:32:57.988Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, segment from dbx_proof.bizdata.clients"
+            ],
+            [
+              "2026-12-14T17:32:57.554Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, segment from dbx_proof.bizdata.clients"
+            ],
+            [
+              "2026-12-14T17:32:57.023Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, deliverable, hours_budgeted, amount, due_date from dbx_proof.bizdata.sow_line_items"
+            ],
+            [
+              "2026-12-14T17:32:56.521Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, deliverable, hours_budgeted, amount, due_date from dbx_proof.bizdata.sow_line_items"
+            ],
+            [
+              "2026-12-14T17:32:56.010Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, period, amount, status, issued_at, paid_at from dbx_proof.bizdata.invoices"
+            ]
+          ]
+        },
+        "audit_actions_in_window": {
+          "rows": 65,
+          "sample": [
+            [
+              "accounts",
+              "tokenLogin",
+              "1913"
+            ],
+            [
+              "unityCatalog",
+              "getTable",
+              "811"
+            ],
+            [
+              "unityCatalog",
+              "listEntityTagAssignments",
+              "311"
+            ],
+            [
+              "unityCatalog",
+              "updateTables",
+              "261"
+            ],
+            [
+              "unityCatalog",
+              "metadataAndPermissionsSnapshot",
+              "248"
+            ],
+            [
+              "aibiGenie",
+              "genieGetConversationMessage",
+              "230"
+            ],
+            [
+              "unityCatalog",
+              "generateTemporaryTableCredential",
+              "185"
+            ],
+            [
+              "unityCatalog",
+              "getFunction",
+              "164"
+            ],
+            [
+              "unityCatalog",
+              "operationAuthzEval",
+              "149"
+            ],
+            [
+              "unityCatalog",
+              "RetrieveManagedEncryptionKeys",
+              "105"
+            ],
+            [
+              "aibiGenie",
+              "genieStartConversationMessage",
+              "64"
+            ],
+            [
+              "unityCatalog",
+              "getPipeline",
+              "37"
+            ],
+            [
+              "ucPipelinesService",
+              "getUcPipeline",
+              "34"
+            ],
+            [
+              "aibiGenie",
+              "genieGetMessageAttachmentQueryResult",
+              "28"
+            ],
+            [
+              "unityCatalog",
+              "deltaSharingProxyQueryTable",
+              "26"
+            ],
+            [
+              "unityCatalog",
+              "deltaSharingProxyGetTableMetadata",
+              "25"
+            ],
+            [
+              "unityCatalog",
+              "getSchema",
+              "21"
+            ],
+            [
+              "unityCatalog",
+              "getVolume",
+              "21"
+            ],
+            [
+              "unityCatalog",
+              "authzEval",
+              "20"
+            ],
+            [
+              "predictiveOptimization",
+              "PutMetrics",
+              "14"
+            ],
+            [
+              "aibiGenie",
+              "genieGetSpace",
+              "14"
+            ],
+            [
+              "unityCatalog",
+              "createFunction",
+              "11"
+            ],
+            [
+              "accounts",
+              "oidcTokenAuthorization",
+              "11"
+            ],
+            [
+              "unityCatalog",
+              "createTable",
+              "10"
+            ],
+            [
+              "unityCatalog",
+              "getTableById",
+              "10"
+            ]
+          ]
+        },
+        "audit_bizdata_actions_and_keys": {
+          "rows": 5,
+          "sample": [
+            [
+              "generateTemporaryTableCredential",
+              "partner service principal",
+              "[\"aws_access_key_id\",\"credential_id\",\"credential_kind\",\"credential_type\",\"is_partition_metadata_url\",\"is_permissions_enforcing_client\",\"metastore_id\",\"operation\",\"table_full_name\",\"table_id\",\"table_url\",\"token_correlation_id\",\"workspace_id\"]",
+              "4"
+            ],
+            [
+              "generateTemporaryTableCredential",
+              "partner service principal",
+              "[\"aws_access_key_id\",\"credential_id\",\"credential_kind\",\"credential_type\",\"dependent\",\"is_partition_metadata_url\",\"is_permissions_enforcing_client\",\"metastore_id\",\"operation\",\"table_full_name\",\"table_id\",\"table_url\",\"token_correlation_id\",\"url\",\"workspace_id\"]",
+              "3"
+            ],
+            [
+              "metadataAndPermissionsSnapshot",
+              "partner service principal",
+              "[\"generate_temporary_credentials\",\"include_coordinated_commits_info\",\"include_delta_metadata\",\"include_manifest_capabilities\",\"include_secondary_indexes\",\"include_table_recommendations\",\"is_partition_metadata_url\",\"is_permissions_enforcing_client\",\"metastore_id\",\"omit_permissions\",\"omit_usernames\",\"operation\",\"securables\",\"table_full_name\",\"table_id\",\"table_url\",\"workspace_id\"]",
+              "1"
+            ],
+            [
+              "tableExists",
+              "owner",
+              "[\"full_name_arg\",\"metastore_id\",\"workspace_id\"]",
+              "1"
+            ],
+            [
+              "updatePermissions",
+              "owner",
+              "[\"changes\",\"metastore_id\",\"omit_permissions_in_response\",\"securable_full_name\",\"securable_type\",\"workspace_id\"]",
+              "1"
+            ]
+          ]
+        },
+        "query_history_clients": {
+          "rows": 8,
+          "sample": [
+            [
+              "owner",
+              "owner",
+              "unknown",
+              "94"
+            ],
+            [
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "16"
+            ],
+            [
+              "partner service principal",
+              "partner service principal",
+              "unknown",
+              "13"
+            ],
+            [
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "12"
+            ],
+            [
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "12"
+            ],
+            [
+              "consultant service principal",
+              "consultant service principal",
+              "unknown",
+              "10"
+            ],
+            [
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "7"
+            ],
+            [
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "7"
+            ]
+          ]
+        },
+        "freshness": {
+          "rows": 2,
+          "sample": [
+            [
+              "system.access.audit",
+              "2026-12-14T18:35:42.432Z",
+              "4833"
+            ],
+            [
+              "system.query.history",
+              "2026-12-14T18:44:28.759Z",
+              "1162"
+            ]
+          ]
+        },
+        "audit_all_time": {
+          "rows": 1,
+          "sample": [
+            [
+              "2026-12-14T18:00:55.261Z",
+              "2026-12-14T18:35:42.432Z",
+              "4833"
+            ]
+          ]
+        }
+      },
+      "action_names_seen_for_bizdata": [
+        "generateTemporaryTableCredential",
+        "metadataAndPermissionsSnapshot",
+        "tableExists",
+        "updatePermissions"
+      ],
+      "client_applications_seen": [
+        "Databricks SQL Connector for Python",
+        "unknown"
+      ]
+    },
+    {
+      "checked_at": "2026-12-14T18:52:59+00:00",
+      "since": "2026-12-14T16:58:00Z",
+      "queries": {
+        "draft_get_table": {
+          "rows": 0,
+          "status": "not populated in the run window",
+          "checked_at": "2026-12-14T18:52:59+00:00"
+        },
+        "draft_query_history": {
+          "rows": 171,
+          "sample": [
+            [
+              "2026-12-14T18:04:04.760Z",
+              "owner",
+              "owner",
+              "unknown",
+              "SELECT",
+              "153",
+              "8",
+              "select executed_by, executed_as, client_application, count(*) as statements\nfrom system.query.history\nwhere start_time >= :since\n  and statement_text ilike '%dbx_proof.bizdata.%'\ngroup by executed_by, executed_as, client_application\norder by statements desc"
+            ],
+            [
+              "2026-12-14T18:03:38.204Z",
+              "owner",
+              "owner",
+              "unknown",
+              "SELECT",
+              "153",
+              "153",
+              "select start_time, executed_by, executed_as, client_application,\n       statement_type, read_rows, produced_rows, statement_text\nfrom system.query.history\nwhere start_time >= :since\n  and statement_text ilike '%dbx_proof.bizdata.%'\norder by start_time desc\nlimit 200"
+            ],
+            [
+              "2026-12-14T18:03:27.516Z",
+              "owner",
+              "owner",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select event_time, user_identity.email, identity_metadata.run_by, identity_metadata.run_as,\n       action_name, request_params.full_name_arg as table_name, response.status_code\nfrom system.access.audit\nwhere event_date >= date(:since)\n  and service_name = 'unityCatalog'\n  and action_name = 'getTable'\n  and request_params.full_name_arg like 'dbx_proof.bizdata.%'\norder by event_time desc\nlimit 200"
+            ],
+            [
+              "2026-12-14T18:03:26.425Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:25.876Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:25.147Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:24.582Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:24.039Z",
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:22.250Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:21.878Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:21.496Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:21.113Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:20.636Z",
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:05.951Z",
+              "partner service principal",
+              "partner service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.v_time_entries_claims"
+            ],
+            [
+              "2026-12-14T18:03:04.016Z",
+              "partner service principal",
+              "partner service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:01.764Z",
+              "owner",
+              "owner",
+              "unknown",
+              "SELECT",
+              "0",
+              "1",
+              "select count(*), sum(hours) from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T18:03:01.111Z",
+              "owner",
+              "owner",
+              "unknown",
+              "GRANT",
+              "0",
+              "0",
+              "grant select on table dbx_proof.bizdata.v_time_entries_claims to `partner service principal`"
+            ],
+            [
+              "2026-12-14T18:02:59.552Z",
+              "owner",
+              "owner",
+              "unknown",
+              "REPLACE",
+              "0",
+              "0",
+              "create or replace view dbx_proof.bizdata.v_time_entries_claims comment 'uc_claims C3 test view' as select * from dbx_proof.bizdata.time_entries"
+            ],
+            [
+              "2026-12-14T17:32:59.119Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, role from dbx_proof.bizdata.people"
+            ],
+            [
+              "2026-12-14T17:32:58.538Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, role from dbx_proof.bizdata.people"
+            ],
+            [
+              "2026-12-14T17:32:57.988Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, segment from dbx_proof.bizdata.clients"
+            ],
+            [
+              "2026-12-14T17:32:57.554Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, name, segment from dbx_proof.bizdata.clients"
+            ],
+            [
+              "2026-12-14T17:32:57.023Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, deliverable, hours_budgeted, amount, due_date from dbx_proof.bizdata.sow_line_items"
+            ],
+            [
+              "2026-12-14T17:32:56.521Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, deliverable, hours_budgeted, amount, due_date from dbx_proof.bizdata.sow_line_items"
+            ],
+            [
+              "2026-12-14T17:32:56.010Z",
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "SELECT",
+              "0",
+              "0",
+              "select id, engagement_id, period, amount, status, issued_at, paid_at from dbx_proof.bizdata.invoices"
+            ]
+          ]
+        },
+        "audit_actions_in_window": {
+          "rows": 65,
+          "sample": [
+            [
+              "accounts",
+              "tokenLogin",
+              "1913"
+            ],
+            [
+              "unityCatalog",
+              "getTable",
+              "811"
+            ],
+            [
+              "unityCatalog",
+              "listEntityTagAssignments",
+              "311"
+            ],
+            [
+              "unityCatalog",
+              "updateTables",
+              "261"
+            ],
+            [
+              "unityCatalog",
+              "metadataAndPermissionsSnapshot",
+              "248"
+            ],
+            [
+              "aibiGenie",
+              "genieGetConversationMessage",
+              "230"
+            ],
+            [
+              "unityCatalog",
+              "generateTemporaryTableCredential",
+              "185"
+            ],
+            [
+              "unityCatalog",
+              "getFunction",
+              "164"
+            ],
+            [
+              "unityCatalog",
+              "operationAuthzEval",
+              "149"
+            ],
+            [
+              "unityCatalog",
+              "RetrieveManagedEncryptionKeys",
+              "105"
+            ],
+            [
+              "aibiGenie",
+              "genieStartConversationMessage",
+              "64"
+            ],
+            [
+              "unityCatalog",
+              "getPipeline",
+              "37"
+            ],
+            [
+              "ucPipelinesService",
+              "getUcPipeline",
+              "34"
+            ],
+            [
+              "aibiGenie",
+              "genieGetMessageAttachmentQueryResult",
+              "28"
+            ],
+            [
+              "unityCatalog",
+              "deltaSharingProxyQueryTable",
+              "26"
+            ],
+            [
+              "unityCatalog",
+              "deltaSharingProxyGetTableMetadata",
+              "25"
+            ],
+            [
+              "unityCatalog",
+              "getSchema",
+              "21"
+            ],
+            [
+              "unityCatalog",
+              "getVolume",
+              "21"
+            ],
+            [
+              "unityCatalog",
+              "authzEval",
+              "20"
+            ],
+            [
+              "predictiveOptimization",
+              "PutMetrics",
+              "14"
+            ],
+            [
+              "aibiGenie",
+              "genieGetSpace",
+              "14"
+            ],
+            [
+              "unityCatalog",
+              "createFunction",
+              "11"
+            ],
+            [
+              "accounts",
+              "oidcTokenAuthorization",
+              "11"
+            ],
+            [
+              "unityCatalog",
+              "createTable",
+              "10"
+            ],
+            [
+              "unityCatalog",
+              "getTableById",
+              "10"
+            ]
+          ]
+        },
+        "audit_bizdata_actions_and_keys": {
+          "rows": 5,
+          "sample": [
+            [
+              "generateTemporaryTableCredential",
+              "partner service principal",
+              "[\"aws_access_key_id\",\"credential_id\",\"credential_kind\",\"credential_type\",\"is_partition_metadata_url\",\"is_permissions_enforcing_client\",\"metastore_id\",\"operation\",\"table_full_name\",\"table_id\",\"table_url\",\"token_correlation_id\",\"workspace_id\"]",
+              "4"
+            ],
+            [
+              "generateTemporaryTableCredential",
+              "partner service principal",
+              "[\"aws_access_key_id\",\"credential_id\",\"credential_kind\",\"credential_type\",\"dependent\",\"is_partition_metadata_url\",\"is_permissions_enforcing_client\",\"metastore_id\",\"operation\",\"table_full_name\",\"table_id\",\"table_url\",\"token_correlation_id\",\"url\",\"workspace_id\"]",
+              "3"
+            ],
+            [
+              "metadataAndPermissionsSnapshot",
+              "partner service principal",
+              "[\"generate_temporary_credentials\",\"include_coordinated_commits_info\",\"include_delta_metadata\",\"include_manifest_capabilities\",\"include_secondary_indexes\",\"include_table_recommendations\",\"is_partition_metadata_url\",\"is_permissions_enforcing_client\",\"metastore_id\",\"omit_permissions\",\"omit_usernames\",\"operation\",\"securables\",\"table_full_name\",\"table_id\",\"table_url\",\"workspace_id\"]",
+              "1"
+            ],
+            [
+              "tableExists",
+              "owner",
+              "[\"full_name_arg\",\"metastore_id\",\"workspace_id\"]",
+              "1"
+            ],
+            [
+              "updatePermissions",
+              "owner",
+              "[\"changes\",\"metastore_id\",\"omit_permissions_in_response\",\"securable_full_name\",\"securable_type\",\"workspace_id\"]",
+              "1"
+            ]
+          ]
+        },
+        "query_history_clients": {
+          "rows": 8,
+          "sample": [
+            [
+              "owner",
+              "owner",
+              "unknown",
+              "94"
+            ],
+            [
+              "nocaller service principal",
+              "nocaller service principal",
+              "unknown",
+              "16"
+            ],
+            [
+              "partner service principal",
+              "partner service principal",
+              "unknown",
+              "13"
+            ],
+            [
+              "partner service principal",
+              "partner service principal",
+              "Databricks SQL Connector for Python",
+              "12"
+            ],
+            [
+              "owner",
+              "owner",
+              "Databricks SQL Connector for Python",
+              "12"
+            ],
+            [
+              "consultant service principal",
+              "consultant service principal",
+              "unknown",
+              "10"
+            ],
+            [
+              "consultant service principal",
+              "consultant service principal",
+              "Databricks SQL Connector for Python",
+              "7"
+            ],
+            [
+              "nocaller service principal",
+              "nocaller service principal",
+              "Databricks SQL Connector for Python",
+              "7"
+            ]
+          ]
+        },
+        "freshness": {
+          "rows": 2,
+          "sample": [
+            [
+              "system.access.audit",
+              "2026-12-14T18:35:42.432Z",
+              "4833"
+            ],
+            [
+              "system.query.history",
+              "2026-12-14T18:46:52.747Z",
+              "1261"
+            ]
+          ]
+        },
+        "audit_all_time": {
+          "rows": 1,
+          "sample": [
+            [
+              "2026-12-14T18:00:55.261Z",
+              "2026-12-14T18:35:42.432Z",
+              "4833"
+            ]
+          ]
+        },
+        "get_table_by_schema": {
+          "rows": 6,
+          "sample": [
+            [
+              "dbx_proof.gold",
+              "785",
+              "2026-12-14T18:11:50.483Z",
+              "2026-12-14T18:35:35.763Z"
+            ],
+            [
+              "dbx_proof.probe",
+              "10",
+              "2026-12-14T18:01:42.454Z",
+              "2026-12-14T18:17:49.590Z"
+            ],
+            [
+              "dbx_proof.raas",
+              "7",
+              "2026-12-14T18:01:08.939Z",
+              "2026-12-14T18:01:22.992Z"
+            ],
+            [
+              "system.query",
+              "6",
+              "2026-12-14T18:03:28.078Z",
+              "2026-12-14T18:09:21.202Z"
+            ],
+            [
+              "system.access",
+              "2",
+              "2026-12-14T18:03:28.287Z",
+              "2026-12-14T18:04:30.380Z"
+            ],
+            [
+              "system.telemetry",
+              "1",
+              "2026-12-14T18:01:23.892Z",
+              "2026-12-14T18:01:23.892Z"
+            ]
+          ]
+        },
+        "table_reads_by_action": {
+          "rows": 5,
+          "sample": [
+            [
+              "generateTemporaryTableCredential",
+              "dbx_proof.bizdata.principal_map",
+              "partner service principal",
+              "2"
+            ],
+            [
+              "generateTemporaryTableCredential",
+              "dbx_proof.bizdata.principal_identity",
+              "partner service principal",
+              "2"
+            ],
+            [
+              "generateTemporaryTableCredential",
+              "dbx_proof.bizdata_lookup.engagement_access",
+              "partner service principal",
+              "2"
+            ],
+            [
+              "generateTemporaryTableCredential",
+              "dbx_proof.bizdata.time_entries",
+              "partner service principal",
+              "1"
+            ],
+            [
+              "metadataAndPermissionsSnapshot",
+              "dbx_proof.bizdata.time_entries",
+              "partner service principal",
+              "1"
+            ]
+          ]
+        }
+      },
+      "action_names_seen_for_bizdata": [
+        "generateTemporaryTableCredential",
+        "metadataAndPermissionsSnapshot",
+        "tableExists",
+        "updatePermissions"
+      ],
+      "client_applications_seen": [
+        "Databricks SQL Connector for Python",
+        "unknown"
+      ]
     }
   ]
 }

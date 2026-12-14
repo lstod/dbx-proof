@@ -60,3 +60,22 @@ from system.query.history where start_time >= :since;
 -- name: audit_all_time
 select min(event_time) as earliest, max(event_time) as latest, count(*) as rows_ever
 from system.access.audit;
+
+-- name: get_table_by_schema
+select split(request_params.full_name_arg, '[.]')[0] || '.' || split(request_params.full_name_arg, '[.]')[1]
+           as schema_name,
+       count(*) as events, min(event_time) as first_event, max(event_time) as last_event
+from system.access.audit
+where event_time >= :since and action_name = 'getTable'
+group by 1
+order by events desc;
+
+-- name: table_reads_by_action
+select action_name, request_params.table_full_name as table_name, user_identity.email as identity,
+       count(*) as events
+from system.access.audit
+where event_time >= :since
+  and action_name in ('generateTemporaryTableCredential', 'metadataAndPermissionsSnapshot', 'getTable')
+  and coalesce(request_params.table_full_name, request_params.full_name_arg) like 'dbx_proof.bizdata%'
+group by 1, 2, 3
+order by events desc;
