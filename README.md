@@ -75,5 +75,3 @@ uv run python -m scripts.secret_scan --repo
 | Q3 permission change | membership: no sync, results change at once; document ACL: one 53 s sync, vectors identical |
 | Q5 gold | 5 of 5 equal to Postgres at 18 places; under spec §4's uncapped encoding 2 of 5 (3,535 values differ by at most 5e-19) |
 | Q5 gate (tag `genie-gate-prereg`) | tables only 18/20 with 3 wrong-scope answers: fail; finished 19/20 with 0: pass (18/20 if the tuned-on q14 counts as failed, still a pass); Genie's benchmark 19/20, same verdicts |
-
-The full write-up is `mj-followup/results/databricks-r4.md` in Liam's notes; it is not part of this repo.
