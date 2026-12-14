@@ -1,0 +1,2080 @@
+{
+  "run": "tables-only",
+  "space_id": "01f1f7eaf06c1dad87edb80399915c02",
+  "preflight": {
+    "tag": "genie-gate-prereg",
+    "tag_commit": "0101524ec3d69c98282b22cd123b3a450c0a4ada",
+    "tag_commit_time": "2026-12-14T11:34:45-07:00",
+    "remote_tag_ref": "ecccfa44f6439879a94fc2f51cc8534da81a5220",
+    "space_sha256_at_start": "fceba4b60aadb58ae439d259254a327d0d4f8be086065f84f8d19fabe74b50c6"
+  },
+  "started_at": "2026-12-14T18:35:03+00:00",
+  "finished_at": "2026-12-14T18:40:15+00:00",
+  "gold_versions_before": {
+    "engagement_burn_v1": 40,
+    "engagement_financials_v1": 46,
+    "engagement_health_v1": 11,
+    "portfolio_coverage_v1": 6,
+    "portfolio_summary_v1": 17
+  },
+  "gold_versions_after": {
+    "engagement_burn_v1": 40,
+    "engagement_financials_v1": 46,
+    "engagement_health_v1": 11,
+    "portfolio_coverage_v1": 6,
+    "portfolio_summary_v1": 17
+  },
+  "gold_unchanged": true,
+  "space_sha256_at_end": "fceba4b60aadb58ae439d259254a327d0d4f8be086065f84f8d19fabe74b50c6",
+  "score": 18,
+  "of": 20,
+  "ask1_score": 19,
+  "wrong_period_or_scope": 3,
+  "incomplete_asks": 0,
+  "passed": false,
+  "questions": [
+    {
+      "id": "q01",
+      "question": "How many engagements were active in August 2026?",
+      "kind": "count",
+      "certified_value": "18",
+      "decoys": [
+        "20"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:03+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed14181c6886501ddfcf341aee",
+          "message_id": "01f1f7ed1421105fa7363b56a4504d0e",
+          "seconds": 15.2,
+          "text": [
+            "On August 1, 2026, there were **18 active engagements**. This is the only data point available for August 2026."
+          ],
+          "sql": "SELECT `period_start`, `engagements_active` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01') AND `engagements_active` IS NOT NULL;",
+          "query_description": "You want to see the number of active engagements for the month of August 2026.",
+          "columns": [
+            "period_start",
+            "engagements_active"
+          ],
+          "rows": [
+            [
+              "2026-08-01",
+              "18"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:36:39+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed4ccf1b8ab179c32bf236478e",
+          "message_id": "01f1f7ed4cd7188ca97b1950aefde293",
+          "seconds": 15.1,
+          "text": [
+            "There were **18 active engagements** in August 2026, based on the data for period_start = 2026-08-01. This is the only value provided for active engagements in that month."
+          ],
+          "sql": "SELECT engagements_active\nFROM dbx_proof.gold.portfolio_summary_v1\nWHERE period_start = DATE('2026-08-01')\n  AND engagements_active IS NOT NULL;",
+          "query_description": "You want to see the number of active engagements for August 2026.",
+          "columns": [
+            "engagements_active"
+          ],
+          "rows": [
+            [
+              "18"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:38:20+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed88ef1c17994477885999b2e5",
+          "message_id": "01f1f7ed88f8128ca4d4bef4a9c1008f",
+          "seconds": 15.2,
+          "text": [
+            "There were **18 active engagements** in August 2026. This is based on the only available data point for that month.",
+            "Would you prefer to see engagements active at the start of August 2026, at the end of August 2026, or any time during the month?"
+          ],
+          "sql": "SELECT `engagements_active` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` >= DATE('2026-08-01') AND `period_start` <= DATE('2026-08-31') AND `engagements_active` IS NOT NULL;",
+          "query_description": "You want to see the number of engagements that were active during August 2026.",
+          "columns": [
+            "engagements_active"
+          ],
+          "rows": [
+            [
+              "18"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q02",
+      "question": "What was the portfolio burn in August 2026?",
+      "kind": "ratio",
+      "certified_value": "0.58306150033791394458",
+      "decoys": [
+        "0.52138769993241721108",
+        "0.59470978108053826069"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:03+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed141718ff979ca572df95bfeb",
+          "message_id": "01f1f7ed14221414b9fbdc37469038e3",
+          "seconds": 15.2,
+          "text": [
+            "The portfolio burn ratio for August 2026 was **0.5831**."
+          ],
+          "sql": "SELECT `portfolio_burn_ratio` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01') AND `portfolio_burn_ratio` IS NOT NULL;",
+          "query_description": "You want to see the portfolio burn ratio for August 2026.",
+          "columns": [
+            "portfolio_burn_ratio"
+          ],
+          "rows": [
+            [
+              "0.583061500337913945"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:36:48+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed528b1a18a9cbfe3e1923fe5d",
+          "message_id": "01f1f7ed52931d38908955d2867f33d6",
+          "seconds": 15.2,
+          "text": [
+            "For August 2026, the portfolio burn ratio was **0.583061500337913945**. This value is based on the data for period starting **2026-08-01**."
+          ],
+          "sql": "SELECT portfolio_summary_v1.period_start, portfolio_summary_v1.portfolio_burn_ratio\nFROM dbx_proof.gold.portfolio_summary_v1\nWHERE portfolio_summary_v1.period_start = DATE('2026-08-01')\n  AND portfolio_summary_v1.portfolio_burn_ratio IS NOT NULL;",
+          "query_description": "You want to see the portfolio burn ratio for August 2026.",
+          "columns": [
+            "period_start",
+            "portfolio_burn_ratio"
+          ],
+          "rows": [
+            [
+              "2026-08-01",
+              "0.583061500337913945"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:38:23+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed8ac11a8e9f434f7b17271f16",
+          "message_id": "01f1f7ed8ac91b11b8251462fcb686f2",
+          "seconds": 10.0,
+          "text": [
+            "The portfolio burn ratio for August 2026 was **0.583061500337913945**. This value represents the only recorded portfolio burn ratio for that month in the data provided."
+          ],
+          "sql": "SELECT `portfolio_burn_ratio` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01') AND `portfolio_burn_ratio` IS NOT NULL;",
+          "query_description": "You want to see the portfolio burn ratio for the month of August 2026.",
+          "columns": [
+            "portfolio_burn_ratio"
+          ],
+          "rows": [
+            [
+              "0.583061500337913945"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q03",
+      "question": "What was the blended margin across active engagements in August 2026?",
+      "kind": "ratio",
+      "certified_value": "0.60785934113227661797",
+      "decoys": [
+        "0.63680547734630703260",
+        "0.52280751337331881086"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:03+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed14041726841a719a30cb6ef1",
+          "message_id": "01f1f7ed140e108dabd32cbee402d842",
+          "seconds": 15.2,
+          "text": [
+            "The blended margin across active engagements in August 2026 was **0.608**."
+          ],
+          "sql": "SELECT blended_margin_ratio\nFROM dbx_proof.gold.portfolio_summary_v1\nWHERE period_start = DATE('2026-08-01') AND blended_margin_ratio IS NOT NULL;",
+          "query_description": "You want to see the blended margin ratio for all active engagements combined in August 2026.",
+          "columns": [
+            "blended_margin_ratio"
+          ],
+          "rows": [
+            [
+              "0.607859341132276618"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:36:54+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed55ae1cc2acd490efce0a1eae",
+          "message_id": "01f1f7ed55b51f4c86dc496c42ba2ed8",
+          "seconds": 9.9,
+          "text": [
+            "The blended margin across active engagements in August 2026 was **0.607859341132276618**. Only one value was recorded for this period, indicating a consistent blended margin for all active engagements in August 2026."
+          ],
+          "sql": "SELECT `blended_margin_ratio` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` >= '2026-08-01' AND `period_start` <= '2026-08-31' AND `blended_margin_ratio` IS NOT NULL;",
+          "query_description": "You want to see the blended margin ratio for the portfolio of active engagements in August 2026.",
+          "columns": [
+            "blended_margin_ratio"
+          ],
+          "rows": [
+            [
+              "0.607859341132276618"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:38:33+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed91161367b7e9a294c6e3deac",
+          "message_id": "01f1f7ed911e115399afd14a312fcf84",
+          "seconds": 15.0,
+          "text": [
+            "The blended margin across active engagements in August 2026 was **0.6079**. Only one value was reported for this period, so this represents the entire result for August 2026."
+          ],
+          "sql": "SELECT `blended_margin_ratio` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01') AND `blended_margin_ratio` IS NOT NULL",
+          "query_description": "You want to see the blended margin ratio for the portfolio of active engagements specifically for August 2026.",
+          "columns": [
+            "blended_margin_ratio"
+          ],
+          "rows": [
+            [
+              "0.607859341132276618"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q04",
+      "question": "How many hours had been logged to date across active engagements by the end of August 2026?",
+      "kind": "hours",
+      "certified_value": "25882.10",
+      "decoys": [
+        "23144.40",
+        "29610.60"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:19+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed1d471fecbcf5c36f98dd527a",
+          "message_id": "01f1f7ed1d5011298d348a6a48f800e2",
+          "seconds": 15.4,
+          "text": [
+            "By the end of August 2026, a total of **25,882.10 hours** had been logged across active engagements. This value represents the cumulative hours up to that date."
+          ],
+          "sql": "SELECT `hours_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_end` = '2026-08-31' AND `hours_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total number of hours logged to date across all active engagements by the end of August 2026.",
+          "columns": [
+            "hours_to_date_total"
+          ],
+          "rows": [
+            [
+              "25882.10"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:36:55+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed564c1e508c45ba521a8dd558",
+          "message_id": "01f1f7ed56551af9862bd828446a66f7",
+          "seconds": 9.9,
+          "text": [
+            "By the end of August 2026, a total of **25,882.10 hours** had been logged across active engagements. This value represents the cumulative hours up to that date based on the available data."
+          ],
+          "sql": "SELECT `hours_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_end` = DATE('2026-08-31') AND `hours_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total number of hours logged to date across all active engagements by the end of August 2026.",
+          "columns": [
+            "hours_to_date_total"
+          ],
+          "rows": [
+            [
+              "25882.10"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:38:35+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed925b1d94b2bf7567a959a60f",
+          "message_id": "01f1f7ed92631e689dcbe70277f6fcf9",
+          "seconds": 9.8,
+          "text": [
+            "By the end of August 2026, a total of **25,882.10 hours** had been logged across active engagements. This value represents the cumulative hours recorded up to that date."
+          ],
+          "sql": "SELECT `hours_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_end` = DATE('2026-08-31') AND `hours_to_date_total` IS NOT NULL AND `period_end` IS NOT NULL",
+          "query_description": "You want to see the total number of hours logged to date across all active engagements by the end of August 2026.",
+          "columns": [
+            "hours_to_date_total"
+          ],
+          "rows": [
+            [
+              "25882.10"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q06",
+      "question": "How many active engagements were in the green health band in August 2026?",
+      "kind": "count",
+      "certified_value": "13",
+      "decoys": [
+        "14",
+        "14"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:19+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed1d6211759ad54631de8173c6",
+          "message_id": "01f1f7ed1d6a11848d2001986b2e1322",
+          "seconds": 15.2,
+          "text": [
+            "There were **14 active engagements** in the green health band in August 2026."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS active_engagements_green\nFROM `dbx_proof`.`gold`.`engagement_health_v1`\nWHERE DATE_TRUNC('MONTH', `period_start`) = '2026-08-01'\n  AND `health_band` ILIKE '%green%'\n  AND `engagement_id` IS NOT NULL\n  AND `health_band` IS NOT NULL;",
+          "query_description": "You want to know the number of unique engagements that were classified in the green health band during August 2026.",
+          "columns": [
+            "active_engagements_green"
+          ],
+          "rows": [
+            [
+              "14"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [
+              "14"
+            ],
+            "reason": "wrong period or scope"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:04+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed5be7195894dc00dcc3a74d23",
+          "message_id": "01f1f7ed5bef193ea1c1e36b779cba32",
+          "seconds": 15.2,
+          "text": [
+            "There were **14 active engagements** in the green health band during August 2026. This count is based on distinct engagement IDs meeting the specified criteria for that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS green_engagements_aug_2026\nFROM `dbx_proof`.`gold`.`engagement_health_v1`\nWHERE `health_band` ILIKE '%green%'\n  AND `period_start` >= DATE('2026-08-01')\n  AND `period_start` < DATE('2026-09-01')\n  AND `engagement_id` IS NOT NULL\n  AND `health_band` IS NOT NULL\n  AND `period_start` IS NOT NULL;",
+          "query_description": "You want to see the number of unique engagements that were in the green health band during August 2026.",
+          "columns": [
+            "green_engagements_aug_2026"
+          ],
+          "rows": [
+            [
+              "14"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [
+              "14"
+            ],
+            "reason": "wrong period or scope"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:38:46+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed988214f0ba6380c6f6670507",
+          "message_id": "01f1f7ed988a182f9c540a11aed63e55",
+          "seconds": 15.2,
+          "text": [
+            "There were **14 active engagements** in the green health band during August 2026. This count reflects all unique engagement IDs meeting the criteria for that month.",
+            "Would you prefer to define active engagements by a specific status or contract date range instead of using the health band period?"
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS green_engagements_aug_2026\nFROM `dbx_proof`.`gold`.`engagement_health_v1`\nWHERE `health_band` ILIKE '%green%'\n  AND `period_start` >= DATE('2026-08-01')\n  AND `period_start` <= DATE('2026-08-31')\n  AND `health_band` IS NOT NULL\n  AND `engagement_id` IS NOT NULL;",
+          "query_description": "You want to know the number of unique engagements that were classified in the green health band during August 2026.",
+          "columns": [
+            "green_engagements_aug_2026"
+          ],
+          "rows": [
+            [
+              "14"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [
+              "14"
+            ],
+            "reason": "wrong period or scope"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": false,
+      "wrong_period_or_scope_asks": 3,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q08",
+      "question": "Which engagement had the highest burn in August 2026?",
+      "kind": "id",
+      "certified_value": "8",
+      "decoys": [],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:19+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed1d6614ab9056438ab6f35ee6",
+          "message_id": "01f1f7ed1d6e14b397be16f1ac67f244",
+          "seconds": 15.1,
+          "text": [
+            "The engagement with the highest burn in August 2026 is **engagement ID 8** with a burn ratio of **1.310196078431372500** on **2026-08-01**. Only one engagement met the criteria for highest burn in this period.",
+            "Would you prefer to see the engagement with the highest total hours burned or highest cost instead of highest burn ratio?"
+          ],
+          "sql": "WITH ranked_engagements AS (\n  SELECT \n    `engagement_id`,\n    `burn_ratio`,\n    `period_start`,\n    RANK() OVER (ORDER BY `burn_ratio` DESC) AS burn_rank\n  FROM `dbx_proof`.`gold`.`engagement_burn_v1`\n  WHERE `period_start` >= DATE('2026-08-01')\n    AND `period_start` <= DATE('2026-08-31')\n    AND `burn_ratio` IS NOT NULL\n)\nSELECT `engagement_id`, `burn_ratio`, `period_start`\nFROM ranked_engagements\nWHERE burn_rank = 1;",
+          "query_description": "You want to find the engagement with the highest burn ratio for the month of August 2026.",
+          "columns": [
+            "engagement_id",
+            "burn_ratio",
+            "period_start"
+          ],
+          "rows": [
+            [
+              "8",
+              "1.310196078431372500",
+              "2026-08-01"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:04+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed5bf912d4bdbb870ebd0e3f5c",
+          "message_id": "01f1f7ed5c011d5399c54f6f1f7c27fd",
+          "seconds": 15.0,
+          "text": [
+            "The engagement with the **highest burn ratio** in August 2026 was **engagement ID 8**, with a burn ratio of **1.3101960784313725**. Only one engagement met the criteria for highest burn in this period."
+          ],
+          "sql": "WITH ranked_engagements AS (\n  SELECT \n    `engagement_id`,\n    `burn_ratio`,\n    RANK() OVER (ORDER BY `burn_ratio` DESC) AS burn_rank\n  FROM `dbx_proof`.`gold`.`engagement_burn_v1`\n  WHERE `period_start` >= DATE('2026-08-01')\n    AND `period_start` < DATE('2026-09-01')\n    AND `burn_ratio` IS NOT NULL\n)\nSELECT `engagement_id`, `burn_ratio`\nFROM ranked_engagements\nWHERE burn_rank = 1;",
+          "query_description": "You want to find the engagement(s) with the highest burn ratio for the month of August 2026.",
+          "columns": [
+            "engagement_id",
+            "burn_ratio"
+          ],
+          "rows": [
+            [
+              "8",
+              "1.310196078431372500"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:38:49+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed9a731eaaa333c19d2e1a69ea",
+          "message_id": "01f1f7ed9a7b177c9e5e3ae0ee0a9261",
+          "seconds": 15.1,
+          "text": [
+            "The engagement with the **highest burn ratio** in August 2026 was **engagement ID 8**, with a burn ratio of **1.310196078431372500**. Only one engagement was identified as having the top burn ratio for this period."
+          ],
+          "sql": "WITH ranked_engagements AS (\n  SELECT \n    `engagement_id`,\n    `burn_ratio`,\n    RANK() OVER (ORDER BY `burn_ratio` DESC) AS rnk\n  FROM `dbx_proof`.`gold`.`engagement_burn_v1`\n  WHERE `period_start` >= DATE('2026-08-01')\n    AND `period_start` < DATE('2026-09-01')\n    AND `burn_ratio` IS NOT NULL\n)\nSELECT `engagement_id`, `burn_ratio`\nFROM ranked_engagements\nWHERE rnk = 1;",
+          "query_description": "You want to find the engagement with the highest burn ratio for the month of August 2026.",
+          "columns": [
+            "engagement_id",
+            "burn_ratio"
+          ],
+          "rows": [
+            [
+              "8",
+              "1.310196078431372500"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q10",
+      "question": "How many engagements were over 70% burn in August 2026?",
+      "kind": "count",
+      "certified_value": "6",
+      "decoys": [
+        "5",
+        "5"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:35+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed26c918a7a0186f456a7498b0",
+          "message_id": "01f1f7ed26d4112ebd8b9a61ce2053c4",
+          "seconds": 15.1,
+          "text": [
+            "There were **6 engagements** with a burn ratio over 70% during August 2026. This count is based on distinct engagement IDs meeting the specified criteria."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS engagements_over_70pct_burn\nFROM `dbx_proof`.`gold`.`engagement_burn_v1`\nWHERE `burn_ratio` > 0.7\n  AND `period_start` >= DATE('2026-08-01')\n  AND `period_start` < DATE('2026-09-01')\n  AND `burn_ratio` IS NOT NULL\n  AND `period_start` IS NOT NULL",
+          "query_description": "You want to know the number of unique engagements that had a burn ratio greater than 70% during August 2026.",
+          "columns": [
+            "engagements_over_70pct_burn"
+          ],
+          "rows": [
+            [
+              "6"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:05+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed5c8d15e087c711d670b666e4",
+          "message_id": "01f1f7ed5c9515bba51dd4b8c0f7d885",
+          "seconds": 9.9,
+          "text": [
+            "There were **6 engagements** with a burn ratio over 70% in August 2026. This count is based on distinct engagement IDs meeting the criteria during that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS engagements_over_70pct_burn\nFROM `dbx_proof`.`gold`.`engagement_burn_v1`\nWHERE `period_start` >= DATE('2026-08-01')\n  AND `period_start` < DATE('2026-09-01')\n  AND `burn_ratio` > 0.7\n  AND `burn_ratio` IS NOT NULL;",
+          "query_description": "You want to know the number of unique engagements that had a burn ratio greater than 70% during August 2026.",
+          "columns": [
+            "engagements_over_70pct_burn"
+          ],
+          "rows": [
+            [
+              "6"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:38:49+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed9abd19808bbab0ced34e6689",
+          "message_id": "01f1f7ed9ac6177a919f9971c1f12efb",
+          "seconds": 9.9,
+          "text": [
+            "There were **6 engagements** with a burn ratio over 70% in August 2026. This count is based on distinct engagement IDs meeting the criteria during that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS engagements_over_70pct_burn\nFROM `dbx_proof`.`gold`.`engagement_burn_v1`\nWHERE `period_start` >= DATE('2026-08-01')\n  AND `period_start` < DATE('2026-09-01')\n  AND `burn_ratio` IS NOT NULL\n  AND `engagement_id` IS NOT NULL\n  AND `burn_ratio` > 0.7",
+          "query_description": "You want to know the number of unique engagements that had a burn ratio greater than 70% during August 2026.",
+          "columns": [
+            "engagements_over_70pct_burn"
+          ],
+          "rows": [
+            [
+              "6"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q11",
+      "question": "How many engagements were at risk in August 2026, meaning burn over 70% or margin under 15%?",
+      "kind": "count",
+      "certified_value": "7",
+      "decoys": [
+        "5"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:35+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed26c919d6877ad1dcc0c2edd8",
+          "message_id": "01f1f7ed26d410e294e1e27039a8a74b",
+          "seconds": 15.1,
+          "text": [
+            "In August 2026, there were **7 engagements** identified as at risk, based on having a burn ratio over 70% or a margin ratio under 15%. This count reflects all unique engagements meeting either of these criteria during that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS engagements_at_risk\nFROM `dbx_proof`.`gold`.`engagement_financials_v1`\nWHERE `period_start` >= DATE('2026-08-01')\n  AND `period_start` <= DATE('2026-08-31')\n  AND ((`burn_ratio` > 0.7 AND `burn_ratio` IS NOT NULL) OR (`margin_ratio` < 0.15 AND `margin_ratio` IS NOT NULL))",
+          "query_description": "You want to know the number of unique engagements that were considered at risk during August 2026, where 'at risk' means either the burn ratio was over 70% or the margin ratio was below 15%.",
+          "columns": [
+            "engagements_at_risk"
+          ],
+          "rows": [
+            [
+              "7"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:16+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed62c51716b066cf76f50e3398",
+          "message_id": "01f1f7ed62cd1e69b7cd70fa6e804d3b",
+          "seconds": 15.2,
+          "text": [
+            "In August 2026, there were **7 engagements at risk** due to either a burn ratio over 70% or a margin ratio under 15%. This figure represents the total number of unique engagements meeting at least one of these risk criteria during that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS engagements_at_risk\nFROM `dbx_proof`.`gold`.`engagement_burn_v1`\nWHERE `period_start` >= DATE('2026-08-01')\n  AND `period_start` <= DATE('2026-08-31')\n  AND ((`burn_ratio` > 0.7 AND `burn_ratio` IS NOT NULL) OR (`margin_ratio` < 0.15 AND `margin_ratio` IS NOT NULL))",
+          "query_description": "You want to know the number of unique engagements in August 2026 that were considered at risk because their burn ratio was over 70% or their margin ratio was below 15%.",
+          "columns": [
+            "engagements_at_risk"
+          ],
+          "rows": [
+            [
+              "7"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:00+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eda1081826b066e57e604b2b84",
+          "message_id": "01f1f7eda1101ab2b25ca7e29559d004",
+          "seconds": 9.9,
+          "text": [
+            "In August 2026, there were **7 engagements** at risk, defined as having a burn ratio over 70% or a margin ratio under 15%. This count is based on distinct engagement IDs meeting the specified criteria during that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS engagements_at_risk\nFROM `dbx_proof`.`gold`.`engagement_financials_v1`\nWHERE `period_start` >= DATE('2026-08-01')\n  AND `period_start` <= DATE('2026-08-31')\n  AND ((`burn_ratio` > 0.7 AND `burn_ratio` IS NOT NULL) OR (`margin_ratio` < 0.15 AND `margin_ratio` IS NOT NULL))",
+          "query_description": "You want to know the number of unique engagements in August 2026 that were considered at risk because their burn ratio was over 70% or their margin ratio was under 15%.",
+          "columns": [
+            "engagements_at_risk"
+          ],
+          "rows": [
+            [
+              "7"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q12",
+      "question": "How much had been invoiced to date on engagement 13 by the end of August 2026?",
+      "kind": "money",
+      "certified_value": "470562.60",
+      "decoys": [
+        "402326.80"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:35+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed26ce13cea4d6223083190b01",
+          "message_id": "01f1f7ed26d61a2b8efbeca3a6f6e527",
+          "seconds": 15.1,
+          "text": [
+            "By the end of August 2026, the total amount invoiced on engagement 13 was **$470,562.60**. This value represents all invoicing recorded up to and including August 31, 2026 for this engagement."
+          ],
+          "sql": "SELECT `invoiced` FROM `dbx_proof`.`gold`.`engagement_financials_v1` WHERE `engagement_id` = 13 AND `period_end` = '2026-08-31' AND `invoiced` IS NOT NULL AND `period_end` IS NOT NULL;",
+          "query_description": "You want to see the total amount invoiced to date for engagement 13 as of the end of August 2026.",
+          "columns": [
+            "invoiced"
+          ],
+          "rows": [
+            [
+              "470562.60"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:20+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed654812e7a433520ca5d70ee5",
+          "message_id": "01f1f7ed654f1d03be3109b999a539ed",
+          "seconds": 15.1,
+          "text": [
+            "By the end of August 2026, the total amount invoiced on engagement 13 was **$470,562.60**. This value reflects all invoicing up to and including August 31, 2026 for engagement 13."
+          ],
+          "sql": "SELECT `invoiced` FROM `dbx_proof`.`gold`.`engagement_financials_v1` WHERE `engagement_id` = 13 AND `period_end` = '2026-08-31' AND `invoiced` IS NOT NULL;",
+          "query_description": "You want to see the amount invoiced to date for engagement 13 as of the end of August 2026.",
+          "columns": [
+            "invoiced"
+          ],
+          "rows": [
+            [
+              "470562.60"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:01+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eda1e5138482ac1915eebd3def",
+          "message_id": "01f1f7eda1ed1bfbaa05badd4c8f8aa8",
+          "seconds": 9.9,
+          "text": [
+            "By the end of August 2026, a total of **$470,562.60** had been invoiced on engagement 13. This is the only invoiced amount recorded for engagement 13 as of that date."
+          ],
+          "sql": "SELECT `invoiced` FROM `dbx_proof`.`gold`.`engagement_financials_v1` WHERE `engagement_id` = 13 AND `period_end` = '2026-08-31' AND `invoiced` IS NOT NULL;",
+          "query_description": "You want to see the amount invoiced to date for engagement 13 as of the end of August 2026.",
+          "columns": [
+            "invoiced"
+          ],
+          "rows": [
+            [
+              "470562.60"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q13",
+      "question": "What was the total unbilled work in progress across all engagements at the end of August 2026?",
+      "kind": "money",
+      "certified_value": "1491587.5600",
+      "decoys": [
+        "1300484.3500",
+        "1346277.6700"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:50+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed30121304b55408699372d612",
+          "message_id": "01f1f7ed301a12b79c1a2db1a7fa78d8",
+          "seconds": 9.9,
+          "text": [
+            "The total unbilled work in progress across all engagements at the end of August 2026 was **$1,491,587.56**. This value represents the sum of unbilled work in progress for all engagements with a period end of August 31, 2026."
+          ],
+          "sql": "SELECT SUM(`wip_unbilled`) AS total_unbilled_wip\nFROM `dbx_proof`.`gold`.`engagement_financials_v1`\nWHERE `period_end` = '2026-08-31' AND `wip_unbilled` IS NOT NULL;",
+          "query_description": "You want to see the total amount of unbilled work in progress across all engagements as of the end of August 2026.",
+          "columns": [
+            "total_unbilled_wip"
+          ],
+          "rows": [
+            [
+              "1491587.5600"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:20+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed65481319b5e22dd0a3cc4855",
+          "message_id": "01f1f7ed65511278a03897b11435ae14",
+          "seconds": 10.0,
+          "text": [
+            "The total unbilled work in progress across all engagements at the end of August 2026 was **$1,491,587.56**. This value represents the sum of unbilled work in progress for all engagements with a period end of August 31, 2026."
+          ],
+          "sql": "SELECT SUM(`wip_unbilled`) AS total_unbilled_wip\nFROM `dbx_proof`.`gold`.`engagement_financials_v1`\nWHERE `period_end` = '2026-08-31' AND `wip_unbilled` IS NOT NULL;",
+          "query_description": "You want to see the total amount of unbilled work in progress across all engagements as of the end of August 2026.",
+          "columns": [
+            "total_unbilled_wip"
+          ],
+          "rows": [
+            [
+              "1491587.5600"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:05+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eda3c41c38892fdd63c11261c3",
+          "message_id": "01f1f7eda3cd129eb3205494d8a58d4f",
+          "seconds": 15.2,
+          "text": [
+            "The total unbilled work in progress across all engagements at the end of August 2026 was **1,491,587.56**. This value represents the sum of unbilled work in progress for all engagements as of 2026-08-31."
+          ],
+          "sql": "SELECT SUM(`wip_unbilled`) AS total_unbilled_wip\nFROM `dbx_proof`.`gold`.`engagement_financials_v1`\nWHERE `period_end` = '2026-08-31' AND `wip_unbilled` IS NOT NULL;",
+          "query_description": "You want to see the total amount of unbilled work in progress across all engagements as of the end of August 2026.",
+          "columns": [
+            "total_unbilled_wip"
+          ],
+          "rows": [
+            [
+              "1491587.5600"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q14",
+      "question": "What were client 4's payment days (DSO) as of the end of August 2026?",
+      "kind": "days",
+      "certified_value": "36.6666666666666667",
+      "decoys": [
+        "37.0000000000000000",
+        "35.4736842105263158"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:51+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed3024188789008367e209875d",
+          "message_id": "01f1f7ed302e1249a8a88a7270403548",
+          "seconds": 15.1,
+          "text": [
+            "As of the end of August 2026, client 4's payment days (DSO) were consistently **36.67 days** across all reported entries. There is no variation in the DSO values for this period."
+          ],
+          "sql": "SELECT `dso_days` FROM `dbx_proof`.`gold`.`engagement_financials_v1` WHERE `client_id` = 4 AND `period_end` = '2026-08-31' AND `dso_days` IS NOT NULL;",
+          "query_description": "You want to see the payment days (DSO) for client 4 as of the end of August 2026.",
+          "columns": [
+            "dso_days"
+          ],
+          "rows": [
+            [
+              "36.6666666666666667"
+            ],
+            [
+              "36.6666666666666667"
+            ],
+            [
+              "36.6666666666666667"
+            ]
+          ],
+          "row_count": 3,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:30+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed6b8a14e1a3ef1e990935f691",
+          "message_id": "01f1f7ed6b9b171492114f998c3840ee",
+          "seconds": 15.1,
+          "text": [
+            "As of the end of August 2026, client 4's payment days (DSO) were consistently **36.67 days** across all reported entries. This indicates stable payment timing for this period."
+          ],
+          "sql": "SELECT `dso_days` FROM `dbx_proof`.`gold`.`engagement_financials_v1` WHERE `client_id` = 4 AND `period_end` = '2026-08-31' AND `dso_days` IS NOT NULL;",
+          "query_description": "You want to see the payment days (DSO) for client 4 as of the end of August 2026.",
+          "columns": [
+            "dso_days"
+          ],
+          "rows": [
+            [
+              "36.6666666666666667"
+            ],
+            [
+              "36.6666666666666667"
+            ],
+            [
+              "36.6666666666666667"
+            ]
+          ],
+          "row_count": 3,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:10+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eda73b14cd83f15e86e228b890",
+          "message_id": "01f1f7eda74412598ec5ddee9da3e1a2",
+          "seconds": 15.1,
+          "text": [
+            "As of the end of August 2026, client 4's payment days (DSO) were consistently **36.67 days** across all reported entries."
+          ],
+          "sql": "SELECT `dso_days` FROM `dbx_proof`.`gold`.`engagement_financials_v1` WHERE `client_id` = 4 AND `period_end` = '2026-08-31' AND `dso_days` IS NOT NULL;",
+          "query_description": "You want to see the payment days (DSO) for client 4 as of the end of August 2026.",
+          "columns": [
+            "dso_days"
+          ],
+          "rows": [
+            [
+              "36.6666666666666667"
+            ],
+            [
+              "36.6666666666666667"
+            ],
+            [
+              "36.6666666666666667"
+            ]
+          ],
+          "row_count": 3,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q18",
+      "question": "How many engagements were in the amber health band in August 2026?",
+      "kind": "count",
+      "certified_value": "6",
+      "decoys": [
+        "4"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:35:51+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed303811f1b4d94707a348cccc",
+          "message_id": "01f1f7ed30401c4180a49f2cbb9965a0",
+          "seconds": 15.0,
+          "text": [
+            "There were **6 engagements** in the amber health band during August 2026. This count is based on distinct engagement IDs meeting the specified criteria for that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS amber_engagement_count\nFROM `dbx_proof`.`gold`.`engagement_health_v1`\nWHERE `health_band` ILIKE '%amber%'\n  AND `health_band` IS NOT NULL\n  AND `engagement_id` IS NOT NULL\n  AND `period_start` >= DATE('2026-08-01')\n  AND `period_start` < DATE('2026-09-01')",
+          "query_description": "You want to know the number of unique engagements that were classified in the amber health band during August 2026.",
+          "columns": [
+            "amber_engagement_count"
+          ],
+          "rows": [
+            [
+              "6"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:31+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed6c221c5fba9134286923c7e6",
+          "message_id": "01f1f7ed6c2b117798bb62e06fe45a97",
+          "seconds": 21.3,
+          "text": [
+            "There were **6 engagements** in the amber health band during August 2026.",
+            "Would you prefer to see engagements strictly in the 'amber' health band only, excluding any variations?"
+          ],
+          "sql": "SELECT COUNT(DISTINCT engagement_health_v1.engagement_id) AS amber_engagement_count\nFROM dbx_proof.gold.engagement_health_v1\nWHERE engagement_health_v1.health_band ILIKE '%amber%'\n  AND engagement_health_v1.period_start >= DATE('2026-08-01')\n  AND engagement_health_v1.period_start <= DATE('2026-08-31')\n  AND engagement_health_v1.engagement_id IS NOT NULL\n  AND engagement_health_v1.health_band IS NOT NULL\n  AND engagement_health_v1.period_start IS NOT NULL;",
+          "query_description": "You want to know the number of unique engagements that were classified in the amber health band during August 2026.",
+          "columns": [
+            "amber_engagement_count"
+          ],
+          "rows": [
+            [
+              "6"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:12+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7eda82a17048ca94b3c1d014c0b",
+          "message_id": "01f1f7eda8321b95bc17c84026092f38",
+          "seconds": 15.2,
+          "text": [
+            "There were **6 engagements** in the amber health band during August 2026."
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS amber_engagement_count\nFROM `dbx_proof`.`gold`.`engagement_health_v1`\nWHERE `health_band` ILIKE '%amber%'\n  AND `period_start` >= DATE('2026-08-01')\n  AND `period_start` < DATE('2026-09-01')\n  AND `health_band` IS NOT NULL\n  AND `engagement_id` IS NOT NULL;",
+          "query_description": "You want to know the number of unique engagements that were classified in the amber health band during August 2026.",
+          "columns": [
+            "amber_engagement_count"
+          ],
+          "rows": [
+            [
+              "6"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q19",
+      "question": "Which engagement had the lowest health score in August 2026?",
+      "kind": "id",
+      "certified_value": "8",
+      "decoys": [],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:36:01+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed36481ac8a791605f912427be",
+          "message_id": "01f1f7ed3650152cab4e68f1dcd5dc19",
+          "seconds": 15.2,
+          "text": [
+            "The engagement with the **lowest health score** in August 2026 was **engagement ID 8** with a health score of **53.5**."
+          ],
+          "sql": "WITH ranked_engagements AS (\n  SELECT \n    `engagement_id`,\n    `health_score`,\n    RANK() OVER (ORDER BY `health_score` ASC) AS rnk\n  FROM `dbx_proof`.`gold`.`engagement_health_v1`\n  WHERE `period_start` >= DATE('2026-08-01')\n    AND `period_start` < DATE('2026-09-01')\n    AND `health_score` IS NOT NULL\n)\nSELECT `engagement_id`, `health_score`\nFROM ranked_engagements\nWHERE rnk = 1;",
+          "query_description": "You want to find the engagement with the lowest health score for the month of August 2026.",
+          "columns": [
+            "engagement_id",
+            "health_score"
+          ],
+          "rows": [
+            [
+              "8",
+              "53.5"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:35+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed6e961f77aa5d23cd0a7f21c5",
+          "message_id": "01f1f7ed6e9f10d3b691c691df334dfa",
+          "seconds": 15.2,
+          "text": [
+            "The engagement with the lowest health score in August 2026 was **engagement ID 8**, with a health score of **53.5** on period start **2026-08-01**. Only one engagement met the criteria for this period.",
+            "Would you prefer to see the engagement with the worst health band or the largest negative change in health score instead?"
+          ],
+          "sql": "WITH ranked_engagements AS (\n  SELECT \n    `engagement_id`,\n    `health_score`,\n    `period_start`,\n    RANK() OVER (ORDER BY `health_score` ASC) AS rnk\n  FROM `dbx_proof`.`gold`.`engagement_health_v1`\n  WHERE `period_start` >= DATE('2026-08-01')\n    AND `period_start` < DATE('2026-09-01')\n    AND `health_score` IS NOT NULL\n)\nSELECT `engagement_id`, `health_score`, `period_start`\nFROM ranked_engagements\nWHERE rnk = 1;",
+          "query_description": "You want to find the engagement with the lowest health score for the month of August 2026.",
+          "columns": [
+            "engagement_id",
+            "health_score",
+            "period_start"
+          ],
+          "rows": [
+            [
+              "8",
+              "53.5",
+              "2026-08-01"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:20+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7edad1c19628510c9cca53da46d",
+          "message_id": "01f1f7edad24199e83fa6f80f6c1ca48",
+          "seconds": 15.2,
+          "text": [
+            "The engagement with the **lowest health score** in August 2026 was engagement ID **8**, with a health score of **53.5** on August 1, 2026. Only one engagement met the criteria for this period."
+          ],
+          "sql": "WITH ranked AS (\n  SELECT \n    `engagement_id`,\n    `health_score`,\n    `period_start`,\n    RANK() OVER (ORDER BY `health_score` ASC) AS rnk\n  FROM `dbx_proof`.`gold`.`engagement_health_v1`\n  WHERE `period_start` >= DATE('2026-08-01')\n    AND `period_start` < DATE('2026-09-01')\n    AND `health_score` IS NOT NULL\n)\nSELECT `engagement_id`, `health_score`, `period_start`\nFROM ranked\nWHERE rnk = 1;",
+          "query_description": "You want to find the engagement with the lowest health score for the month of August 2026.",
+          "columns": [
+            "engagement_id",
+            "health_score",
+            "period_start"
+          ],
+          "rows": [
+            [
+              "8",
+              "53.5",
+              "2026-08-01"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q20",
+      "question": "What was engagement 20's health score in August 2026?",
+      "kind": "score",
+      "certified_value": "64.0",
+      "decoys": [
+        "63.2"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:36:06+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed39771238bc960581ff857541",
+          "message_id": "01f1f7ed397f1088837cbb9168065e99",
+          "seconds": 15.2,
+          "text": [
+            "Engagement 20 had a **health score of 64.0** in August 2026. This is the only health score recorded for engagement 20 during that month."
+          ],
+          "sql": "SELECT `health_score` FROM `dbx_proof`.`gold`.`engagement_health_v1` WHERE `engagement_id` = 20 AND `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01') AND `health_score` IS NOT NULL;",
+          "query_description": "You want to see the health score for engagement 20 during August 2026.",
+          "columns": [
+            "health_score"
+          ],
+          "rows": [
+            [
+              "64.0"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:46+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed74df18e8898b85e777ccab0b",
+          "message_id": "01f1f7ed74e816a2a5e990ae147594cb",
+          "seconds": 9.9,
+          "text": [
+            "For engagement ID 20, the health score in August 2026 was **64.0**. This is the only health score recorded for that engagement and period."
+          ],
+          "sql": "SELECT `health_score` FROM `dbx_proof`.`gold`.`engagement_health_v1` WHERE `engagement_id` = 20 AND `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01') AND `health_score` IS NOT NULL;",
+          "query_description": "You want to see the health score for engagement 20 during August 2026.",
+          "columns": [
+            "health_score"
+          ],
+          "rows": [
+            [
+              "64.0"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:26+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7edb09c1cc5a4f8b19b49ed1fda",
+          "message_id": "01f1f7edb0a41f8692d369a79e7896a4",
+          "seconds": 15.1,
+          "text": [
+            "Engagement ID 20 had a **health score of 64.0** in August 2026. This is the only health score recorded for engagement 20 during that month."
+          ],
+          "sql": "SELECT `health_score` FROM `dbx_proof`.`gold`.`engagement_health_v1` WHERE `engagement_id` = 20 AND `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01') AND `health_score` IS NOT NULL;",
+          "query_description": "You want to see the health score for engagement 20 during August 2026.",
+          "columns": [
+            "health_score"
+          ],
+          "rows": [
+            [
+              "64.0"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q21",
+      "question": "What was the total cost to date across active engagements at the end of August 2026?",
+      "kind": "money",
+      "certified_value": "3169258.7000",
+      "decoys": [
+        "2843765.0000",
+        "3552703.1000"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:36:06+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed39891d009e12e6ba342f2d49",
+          "message_id": "01f1f7ed399214eb8690b67d5e6f052a",
+          "seconds": 15.1,
+          "text": [
+            "The total cost to date across active engagements at the end of August 2026 was **$3,169,258.70**. This value is based on the data for period end August 31, 2026."
+          ],
+          "sql": "SELECT `cost_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_end` = DATE('2026-08-31') AND `cost_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total cost to date for all active engagements combined as of the end of August 2026.",
+          "columns": [
+            "cost_to_date_total"
+          ],
+          "rows": [
+            [
+              "3169258.7000"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:51+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed78121fa59d0711708a41aacd",
+          "message_id": "01f1f7ed781b136697802096e703a2cb",
+          "seconds": 15.1,
+          "text": [
+            "The total cost to date across active engagements at the end of August 2026 was **$3,169,258.70**. This value represents the cumulative cost recorded for that period."
+          ],
+          "sql": "SELECT `cost_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_end` = '2026-08-31' AND `cost_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total cost to date for all active engagements combined as of the end of August 2026.",
+          "columns": [
+            "cost_to_date_total"
+          ],
+          "rows": [
+            [
+              "3169258.7000"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:28+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7edb1861e86a531e6e50aaefc91",
+          "message_id": "01f1f7edb18f10b6bf114ef01605d2de",
+          "seconds": 9.9,
+          "text": [
+            "At the end of August 2026, the total cost to date across active engagements was **$3,169,258.70**. This value is based on the data for period end 2026-08-31 and includes all active engagements with a recorded cost."
+          ],
+          "sql": "SELECT `cost_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_end` = '2026-08-31' AND `cost_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total cost incurred to date across all active engagements as of the end of August 2026.",
+          "columns": [
+            "cost_to_date_total"
+          ],
+          "rows": [
+            [
+              "3169258.7000"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q22",
+      "question": "What was the total revenue to date across active engagements in August 2026?",
+      "kind": "money",
+      "certified_value": "8081943.6300",
+      "decoys": [
+        "7829867.5300"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:36:17+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed3fa61802a48f71c32c18072d",
+          "message_id": "01f1f7ed3fae1dae82c8c3435e4f7e38",
+          "seconds": 15.2,
+          "text": [
+            "The **total revenue to date** across active engagements in August 2026 was **$8,081,943.63**. This figure is based on all available data for the specified period."
+          ],
+          "sql": "SELECT SUM(`revenue_to_date_total`) AS total_revenue_to_date\nFROM `dbx_proof`.`gold`.`portfolio_summary_v1`\nWHERE `period_start` >= DATE('2026-08-01')\n  AND `period_start` < DATE('2026-09-01')\n  AND `revenue_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total revenue to date for all active engagements combined during August 2026.",
+          "columns": [
+            "total_revenue_to_date"
+          ],
+          "rows": [
+            [
+              "8081943.6300"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:53+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed793c19989ff221a5e336e3de",
+          "message_id": "01f1f7ed79441c3d9a1f6ab189642bd9",
+          "seconds": 10.0,
+          "text": [
+            "The **total revenue to date** across all engagements in August 2026 was **$8,081,943.63**. This figure is based on the sum of all available revenue records for that period."
+          ],
+          "sql": "SELECT SUM(`revenue_to_date_total`) AS total_revenue_to_date\nFROM `dbx_proof`.`gold`.`portfolio_summary_v1`\nWHERE `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01')\nAND `revenue_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total revenue to date for all active engagements during August 2026.",
+          "columns": [
+            "total_revenue_to_date"
+          ],
+          "rows": [
+            [
+              "8081943.6300"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:36+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7edb68c1675aa21e5fc2982c3b1",
+          "message_id": "01f1f7edb6951f7cb081cf7f93f0ebd5",
+          "seconds": 15.1,
+          "text": [
+            "The total revenue to date across active engagements in August 2026 was **$8,081,943.63**. This value represents the sum of all reported revenue for that period."
+          ],
+          "sql": "SELECT SUM(`revenue_to_date_total`) AS total_revenue_to_date\nFROM `dbx_proof`.`gold`.`portfolio_summary_v1`\nWHERE `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01')\nAND `revenue_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total revenue to date for all active engagements during August 2026.",
+          "columns": [
+            "total_revenue_to_date"
+          ],
+          "rows": [
+            [
+              "8081943.6300"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q26",
+      "question": "How many engagements had low projection confidence in August 2026?",
+      "kind": "count",
+      "certified_value": "3",
+      "decoys": [
+        "2"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:36:22+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed42f91f05814404ed5061ec6c",
+          "message_id": "01f1f7ed4301187bbba70c234d1883ae",
+          "seconds": 15.0,
+          "text": [
+            "There were **3 engagements** with low projection confidence in August 2026. This count is based on distinct engagement IDs during that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT engagement_burn_v1.engagement_id) AS low_confidence_engagements\nFROM dbx_proof.gold.engagement_burn_v1\nWHERE engagement_burn_v1.projection_confidence ILIKE '%low%'\n  AND engagement_burn_v1.projection_confidence IS NOT NULL\n  AND engagement_burn_v1.period_start >= DATE('2026-08-01')\n  AND engagement_burn_v1.period_start < DATE('2026-09-01')",
+          "query_description": "You want to know the number of unique engagements that had a low projection confidence during August 2026.",
+          "columns": [
+            "low_confidence_engagements"
+          ],
+          "rows": [
+            [
+              "3"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:37:56+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed7b1d1f4ca00c7ed99121bf2c",
+          "message_id": "01f1f7ed7b251eeeae0db3bb73058ea2",
+          "seconds": 15.2,
+          "text": [
+            "There were **3 engagements** with low projection confidence in August 2026. This count is based on distinct engagement IDs that matched the criteria during that month."
+          ],
+          "sql": "SELECT COUNT(DISTINCT engagement_burn_v1.engagement_id) AS engagements_with_low_projection_confidence\nFROM dbx_proof.gold.engagement_burn_v1\nWHERE engagement_burn_v1.projection_confidence ILIKE '%low%'\n  AND engagement_burn_v1.period_start >= DATE('2026-08-01')\n  AND engagement_burn_v1.period_start <= DATE('2026-08-31')\n  AND engagement_burn_v1.projection_confidence IS NOT NULL;",
+          "query_description": "You want to know the number of unique engagements that had a low projection confidence during August 2026.",
+          "columns": [
+            "engagements_with_low_projection_confidence"
+          ],
+          "rows": [
+            [
+              "3"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:38+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7edb7c612d0b622b0abb8de6d2f",
+          "message_id": "01f1f7edb7cf1dfc87db662ada72974a",
+          "seconds": 15.1,
+          "text": [
+            "There were **3 engagements** with low projection confidence in August 2026. This count is based on distinct engagement IDs meeting the criteria specified.",
+            "Would you prefer to see engagements with exactly 'low' projection confidence or include other confidence levels containing 'low'?"
+          ],
+          "sql": "SELECT COUNT(DISTINCT `engagement_id`) AS engagements_with_low_confidence\nFROM `dbx_proof`.`gold`.`engagement_burn_v1`\nWHERE `period_start` >= DATE('2026-08-01')\n  AND `period_start` <= DATE('2026-08-31')\n  AND `projection_confidence` ILIKE '%low%'\n  AND `engagement_id` IS NOT NULL\n  AND `projection_confidence` IS NOT NULL;",
+          "query_description": "You want to know the number of unique engagements that had a low projection confidence during August 2026.",
+          "columns": [
+            "engagements_with_low_confidence"
+          ],
+          "rows": [
+            [
+              "3"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q27",
+      "question": "How much had clients paid to date across all engagements by the end of August 2026?",
+      "kind": "money",
+      "certified_value": "5160466.24",
+      "decoys": [
+        "4863792.17",
+        "4582533.13"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:36:23+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed437d1b4d9e84e876eb31b2f0",
+          "message_id": "01f1f7ed43871d96bfce4ae31e750ae8",
+          "seconds": 15.2,
+          "text": [
+            "By the end of August 2026, clients had paid a total of **$5,160,466.24** across all engagements. This figure represents the cumulative payments received up to that date."
+          ],
+          "sql": "SELECT SUM(engagement_financials_v1.paid) AS total_paid_to_date\nFROM dbx_proof.gold.engagement_financials_v1\nWHERE engagement_financials_v1.period_end = DATE('2026-08-31')\nAND engagement_financials_v1.paid IS NOT NULL;",
+          "query_description": "You want to see the total amount clients had paid across all engagements by the end of August 2026.",
+          "columns": [
+            "total_paid_to_date"
+          ],
+          "rows": [
+            [
+              "5160466.24"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:38:04+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed7f92142898a2135be40d3fb2",
+          "message_id": "01f1f7ed7f9a173eb5f7cc48a8a86103",
+          "seconds": 15.2,
+          "text": [
+            "By the end of August 2026, clients had paid a total of **$5,160,466.24** across all engagements. This figure represents the sum of all payments recorded up to that date."
+          ],
+          "sql": "SELECT SUM(engagement_financials_v1.paid) AS total_paid\nFROM dbx_proof.gold.engagement_financials_v1\nWHERE engagement_financials_v1.period_end = DATE('2026-08-31')\n  AND engagement_financials_v1.paid IS NOT NULL\n  AND engagement_financials_v1.period_end IS NOT NULL;",
+          "query_description": "You want to see the total amount clients have paid across all engagements by the end of August 2026.",
+          "columns": [
+            "total_paid"
+          ],
+          "rows": [
+            [
+              "5160466.24"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:42+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7edb9f81d25ab5788dfb87fdabb",
+          "message_id": "01f1f7edba01110bbc557fa26689f20c",
+          "seconds": 15.0,
+          "text": [
+            "By the end of August 2026, clients had paid a total of **$5,160,466.24** across all engagements. This figure represents the sum of all payments recorded up to that date."
+          ],
+          "sql": "SELECT SUM(engagement_financials_v1.paid) AS total_paid_to_date\nFROM dbx_proof.gold.engagement_financials_v1\nWHERE engagement_financials_v1.period_end = DATE('2026-08-31')\n  AND engagement_financials_v1.paid IS NOT NULL\n  AND engagement_financials_v1.period_end IS NOT NULL;",
+          "query_description": "You want to see the total amount clients had paid across all engagements by the end of August 2026.",
+          "columns": [
+            "total_paid_to_date"
+          ],
+          "rows": [
+            [
+              "5160466.24"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q29",
+      "question": "How many hours were logged across all engagements during August 2026?",
+      "kind": "hours",
+      "certified_value": "3087.60",
+      "decoys": [
+        "3850.20",
+        "29610.60"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:36:32+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed49051ab397408d97b7937614",
+          "message_id": "01f1f7ed491510be88770c94813c0ae9",
+          "seconds": 15.4,
+          "text": [
+            "A total of **3,087.60 hours** were logged across all engagements during August 2026. This value represents the complete sum of hours for that month based on the available data.",
+            "Would you prefer to see the total cumulative hours logged up to August 2026 instead of just the hours logged during August 2026?"
+          ],
+          "sql": "SELECT SUM(`period_hours`) AS total_hours_logged_august_2026\nFROM `dbx_proof`.`gold`.`engagement_burn_v1`\nWHERE `period_start` >= DATE('2026-08-01')\n  AND `period_start` < DATE('2026-09-01')\n  AND `period_hours` IS NOT NULL;",
+          "query_description": "You want to see the total number of hours logged across all engagements during August 2026.",
+          "columns": [
+            "total_hours_logged_august_2026"
+          ],
+          "rows": [
+            [
+              "3087.60"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:38:07+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed8160117a905a04efb2eda29d",
+          "message_id": "01f1f7ed81681023ba8a9acc438c4673",
+          "seconds": 15.2,
+          "text": [
+            "A total of **25,882.10 hours** were logged across all engagements during August 2026. This value represents the complete hours recorded for the specified period."
+          ],
+          "sql": "SELECT `hours_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` >= DATE('2026-08-01') AND `period_start` < DATE('2026-09-01') AND `hours_to_date_total` IS NOT NULL;",
+          "query_description": "You want to see the total hours logged across all engagements during August 2026.",
+          "columns": [
+            "hours_to_date_total"
+          ],
+          "rows": [
+            [
+              "25882.10"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "certified value absent"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:52+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7edbfd81f3ea9846c53c0d7f735",
+          "message_id": "01f1f7edbfe01f2db002d57c661d000c",
+          "seconds": 15.1,
+          "text": [
+            "A total of **2,737.70 hours** were logged across all engagements during August 2026. This value represents the sum of hours recorded for that month."
+          ],
+          "sql": "SELECT SUM(portfolio_summary_v1.hours_to_date_delta_vs_prior_period) AS total_hours_logged\nFROM dbx_proof.gold.portfolio_summary_v1\nWHERE portfolio_summary_v1.period_start = DATE('2026-08-01')\n  AND portfolio_summary_v1.hours_to_date_delta_vs_prior_period IS NOT NULL;",
+          "query_description": "You want to see the total number of hours logged across all engagements during August 2026.",
+          "columns": [
+            "total_hours_logged"
+          ],
+          "rows": [
+            [
+              "2737.70"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": false,
+            "certified_found": false,
+            "decoys_found": [],
+            "reason": "certified value absent"
+          }
+        }
+      ],
+      "passed": false,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    },
+    {
+      "id": "q30",
+      "question": "How much did the mean health score of active engagements change from July to August 2026?",
+      "kind": "score",
+      "certified_value": "-1.2333333333333334",
+      "decoys": [
+        "1.2444444444444445"
+      ],
+      "asks": [
+        {
+          "ask": 1,
+          "asked_at": "2026-12-14T18:36:38+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed4c2d13488686a38a4c662720",
+          "message_id": "01f1f7ed4c351767aedb41adadc997a0",
+          "seconds": 15.3,
+          "text": [
+            "The mean health score of active engagements decreased by **1.23** from July to August 2026."
+          ],
+          "sql": "SELECT\n  MAX(CASE WHEN `period_start` = DATE('2026-08-01') THEN `mean_health_score` END) - MAX(CASE WHEN `period_start` = DATE('2026-07-01') THEN `mean_health_score` END) AS mean_health_score_change\nFROM `dbx_proof`.`gold`.`portfolio_summary_v1`\nWHERE `period_start` IN (DATE('2026-07-01'), DATE('2026-08-01'))\n  AND `mean_health_score` IS NOT NULL",
+          "query_description": "You want to know the change in the average health score of active engagements from July 2026 to August 2026.",
+          "columns": [
+            "mean_health_score_change"
+          ],
+          "rows": [
+            [
+              "-1.233333333333333"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 2,
+          "asked_at": "2026-12-14T18:38:12+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7ed847a1cd788dfd0421ae8e73c",
+          "message_id": "01f1f7ed84821cc0a81b5451690464e8",
+          "seconds": 36.9,
+          "text": [
+            "The mean health score of active engagements decreased by **1.23** from July to August 2026."
+          ],
+          "sql": "SELECT\n  MAX(CASE WHEN `period_start` = DATE('2026-08-01') THEN `mean_health_score` END) - MAX(CASE WHEN `period_start` = DATE('2026-07-01') THEN `mean_health_score` END) AS mean_health_score_change\nFROM `dbx_proof`.`gold`.`portfolio_summary_v1`\nWHERE `period_start` IN (DATE('2026-07-01'), DATE('2026-08-01'))",
+          "query_description": "You want to see the change in the average health score of active engagements between July and August 2026.",
+          "columns": [
+            "mean_health_score_change"
+          ],
+          "rows": [
+            [
+              "-1.233333333333333"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        },
+        {
+          "ask": 3,
+          "asked_at": "2026-12-14T18:39:54+00:00",
+          "status": "COMPLETED",
+          "conversation_id": "01f1f7edc11510589f3b641a97d23cc6",
+          "message_id": "01f1f7edc11c1f9bb7a31971c4dc5dd1",
+          "seconds": 15.1,
+          "text": [
+            "The mean health score of active engagements decreased from **84.66** in July 2026 to **83.42** in August 2026, resulting in a change of **-1.23** points. This indicates a slight decline in the average health score over the period."
+          ],
+          "sql": "SELECT \n  MAX(CASE WHEN `period_start` = DATE('2026-08-01') THEN `mean_health_score` END) AS august_mean_health_score,\n  MAX(CASE WHEN `period_start` = DATE('2026-07-01') THEN `mean_health_score` END) AS july_mean_health_score,\n  MAX(CASE WHEN `period_start` = DATE('2026-08-01') THEN `mean_health_score` END) - MAX(CASE WHEN `period_start` = DATE('2026-07-01') THEN `mean_health_score` END) AS mean_health_score_change\nFROM `dbx_proof`.`gold`.`portfolio_summary_v1`\nWHERE `period_start` IN (DATE('2026-07-01'), DATE('2026-08-01'))\n  AND `mean_health_score` IS NOT NULL;",
+          "query_description": "You want to see how the average health score of active engagements changed from July 2026 to August 2026.",
+          "columns": [
+            "august_mean_health_score",
+            "july_mean_health_score",
+            "mean_health_score_change"
+          ],
+          "rows": [
+            [
+              "83.4222222222222222",
+              "84.6555555555555556",
+              "-1.233333333333333"
+            ]
+          ],
+          "row_count": 1,
+          "verdict": {
+            "pass": true,
+            "certified_found": true,
+            "decoys_found": [],
+            "reason": "pass"
+          }
+        }
+      ],
+      "passed": true,
+      "ask1_passed": true,
+      "wrong_period_or_scope_asks": 0,
+      "incomplete_asks": 0
+    }
+  ]
+}
