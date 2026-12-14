@@ -1,0 +1,8 @@
+{
+  "chunks_outside_sets": 0,
+  "docs_asker_cannot_open": 0,
+  "forbidden_canaries": 0,
+  "by_question": [],
+  "pass": true,
+  "scope": "all 90 questions, vector and hybrid results; truth from raas's eval.leak_sweep.Truth on raas-wt/r3-a/source (directory.json, sidecars, _canaries.json)"
+}

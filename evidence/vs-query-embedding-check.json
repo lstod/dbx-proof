@@ -1,0 +1,6 @@
+{
+  "check": "raas's own embedder (raas-wt/r3-a app.embed.get_embedder(), fastembed:sentence-transformers/all-MiniLM-L6-v2) on the 90 questions vs this repo's fastembed vectors (data/raas/question-vectors.npy)",
+  "max_abs_diff": 0.0,
+  "n": 90,
+  "dim": 384
+}

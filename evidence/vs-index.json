@@ -1,19 +1,29 @@
 {
   "requested_at": "2026-12-14T17:25:11+00:00",
   "latest": {
-    "checked_at": "2026-12-14T17:25:12+00:00",
+    "checked_at": "2026-12-14T17:37:24+00:00",
     "name": "dbx_proof.raas.chunks_index",
-    "ready": false,
-    "indexed_row_count": 0,
-    "message": "Delta sync Index creation is pending. Check latest status: https://dbc-8202d80b-a823.cloud.databricks.com/explore/data/dbx_proof/raas/chunks_index",
+    "ready": true,
+    "indexed_row_count": 15881,
+    "message": "Index creation succeeded. Check latest status: https://dbc-8202d80b-a823.cloud.databricks.com/explore/data/dbx_proof/raas/chunks_index",
     "pipeline_id": "1d28e576-d4c9-4992-b99c-e2eb9da04369",
-    "pipeline_type": "TRIGGERED",
-    "status_raw": {
-      "detailed_state": "PROVISIONING_INDEX",
-      "index_url": "dbc-8202d80b-a823.cloud.databricks.com/api/2.0/vector-search/indexes/dbx_proof.raas.chunks_index",
-      "indexed_row_count": 0,
-      "message": "Delta sync Index creation is pending. Check latest status: https://dbc-8202d80b-a823.cloud.databricks.com/explore/data/dbx_proof/raas/chunks_index",
-      "ready": false
-    }
+    "pipeline_type": "TRIGGERED"
+  },
+  "ready_seen_at": "2026-12-14T17:33:13+00:00",
+  "initial_sync": {
+    "pipeline_update_id": "32557934-6e6e-4da2-ada5-2bf42fe471f7",
+    "started": "2026-12-14T17:25:13.553Z",
+    "completed": "2026-12-14T17:26:31.258Z",
+    "seconds": 77.7,
+    "of_which_waiting_for_resources_and_initializing_s": 69.8,
+    "source": "event_log(pipeline_id) update_progress events",
+    "last_processed_commit_version": 1,
+    "indexed_row_count": 15881,
+    "source_rows": 15881
+  },
+  "endpoint": {
+    "name": "dbx-proof-vs",
+    "type": "STANDARD",
+    "index_subtype": "HYBRID"
   }
 }
