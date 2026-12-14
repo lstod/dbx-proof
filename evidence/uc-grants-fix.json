@@ -138,7 +138,7 @@
     "error_class": "ServiceErrorCode.BAD_REQUEST: [INSUFFICIENT_PERMISSIONS"
   },
   "partner_probe_history": {
-    "history_covers_until": "2026-12-14T18:55:39.984Z",
+    "history_covers_until": "2026-12-14T19:15:50.286Z",
     "statements": [
       {
         "at": "2026-12-14T17:01:32.591Z",
@@ -151,6 +151,24 @@
         "status": "FINISHED",
         "statement": "select id, rate from dbx_proof.probe.t order by id",
         "reads_unfiltered_copy": false
+      },
+      {
+        "at": "2026-12-14T19:05:41.215Z",
+        "status": "FINISHED",
+        "statement": "select count(*) from dbx_proof.probe.time_entries_unfiltered",
+        "reads_unfiltered_copy": true
+      },
+      {
+        "at": "2026-12-14T19:11:21.341Z",
+        "status": "FINISHED",
+        "statement": "select count(*) from dbx_proof.probe.time_entries_unfiltered",
+        "reads_unfiltered_copy": true
+      },
+      {
+        "at": "2026-12-14T19:11:33.087Z",
+        "status": "FAILED",
+        "statement": "select count(*) from dbx_proof.probe.time_entries_unfiltered",
+        "reads_unfiltered_copy": true
       }
     ]
   }
