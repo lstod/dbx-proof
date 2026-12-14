@@ -305,14 +305,37 @@ def benchmark() -> None:
     print(json.dumps({k: v for k, v in out.items() if k != "results"}, indent=2, default=str)[:3000])
 
 
+def benchmark_details() -> None:
+    """Per-question assessments of the evaluation run already in evidence/genie-benchmark.json (no new run)."""
+    w = client()
+    path = EV / "genie-benchmark.json"
+    b = json.loads(path.read_text())
+    prereg = {q["question"]: q["id"] for q in json.loads(PREREG.read_text())["questions"]}
+    script = {q["id"]: q["passed"] for q in json.loads((EV / "genie-gate-finished.json").read_text())["questions"]}
+    details = []
+    for item in b["results"]["eval_results"]:
+        d = w.genie.genie_get_eval_result_details(b["space_id"], b["eval_run_id"], item["result_id"]).as_dict()
+        qid = prereg.get(item["question"])
+        details.append({"id": qid, "question": item["question"], "script_finished_run_passed": script.get(qid),
+                        "details": d})
+    b["details"] = sorted(details, key=lambda x: x["id"] or "")
+    path.write_text(json.dumps(b, indent=2, default=str) + "\n")
+    for x in b["details"]:
+        d = x["details"]
+        print(x["id"], x["script_finished_run_passed"], d.get("assessment"), json.dumps(d.get("assessment_reasons"))[:200])
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", choices=["tables-only", "finished"])
     ap.add_argument("--tuning", action="store_true")
     ap.add_argument("--benchmark", action="store_true")
     ap.add_argument("--prereg", action="store_true")
+    ap.add_argument("--benchmark-details", action="store_true")
     args = ap.parse_args()
-    if args.prereg:
+    if args.benchmark_details:
+        benchmark_details()
+    elif args.prereg:
         write_prereg()
     elif args.tuning:
         tuning_run()

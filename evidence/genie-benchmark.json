@@ -1,0 +1,2336 @@
+{
+  "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+  "created_at": "2026-12-14T18:46:11+00:00",
+  "eval_run_id": "01f1f7eea1bc1f0f8796996be409099a",
+  "eval_run": {
+    "created_timestamp": 1797273971293,
+    "eval_run_id": "01f1f7eea1bc1f0f8796996be409099a",
+    "eval_run_status": "DONE",
+    "last_updated_timestamp": 1797273973223,
+    "num_correct": 19,
+    "num_done": 20,
+    "num_needs_review": 0,
+    "num_questions": 20,
+    "run_by_user": 70728800763457
+  },
+  "results": {
+    "eval_results": [
+      {
+        "benchmark_answer": "select engagement_id from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-08-01' order by health_score, engagement_id limit 1",
+        "benchmark_question_id": "f445c40287a8130e96b9c30bfd9e1503",
+        "created_by_user": 70728800763457,
+        "question": "Which engagement had the lowest health score in August 2026?",
+        "result_id": "01f1f7eea1cc19a2abb951abc0b6d084",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select sum(period_hours) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "f1d94613d814ce07485a50a11ed2eeae",
+        "created_by_user": 70728800763457,
+        "question": "How many hours were logged across all engagements during August 2026?",
+        "result_id": "01f1f7eea1cc1011903670f57fb93fe3",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select sum(wip_unbilled) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "eac8301a22ded50adf4a03653e1d019b",
+        "created_by_user": 70728800763457,
+        "question": "What was the total unbilled work in progress across all engagements at the end of August 2026?",
+        "result_id": "01f1f7eea1cb16398df89d53816aa922",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select max(dso_days) from dbx_proof.gold.engagement_financials_v1 where client_id = 4 and period_start = date '2026-08-01'",
+        "benchmark_question_id": "e31d1782776235fe90b6ccaee853b965",
+        "created_by_user": 70728800763457,
+        "question": "What were client 4's payment days (DSO) as of the end of August 2026?",
+        "result_id": "01f1f7eea1ca1cd5988fbfff022cf20f",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and burn_ratio > 0.7",
+        "benchmark_question_id": "c6258649620c13a3ae522b70c0785130",
+        "created_by_user": 70728800763457,
+        "question": "How many engagements were over 70% burn in August 2026?",
+        "result_id": "01f1f7eea1ca13249bb07cb1ab48fdad",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and (burn_ratio > 0.7 or margin_ratio < 0.15)",
+        "benchmark_question_id": "c2f8c8f579be58267a5ecb68cd29d76b",
+        "created_by_user": 70728800763457,
+        "question": "How many engagements were at risk in August 2026, meaning burn over 70% or margin under 15%?",
+        "result_id": "01f1f7eea1c9193f926c1b40ec89b498",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select engagements_green from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "a7e0f361d48bdee6ede537f9c3a8c25b",
+        "created_by_user": 70728800763457,
+        "question": "How many active engagements were in the green health band in August 2026?",
+        "result_id": "01f1f7eea1c81f72802b374376223676",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select hours_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "a54e56b31c90aa431aefe14978356a21",
+        "created_by_user": 70728800763457,
+        "question": "How many hours had been logged to date across active engagements by the end of August 2026?",
+        "result_id": "01f1f7eea1c815ad8a75f21023e99fa9",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and projection_confidence = 'low'",
+        "benchmark_question_id": "8b92dcd64ce938bcc45feef5043b3450",
+        "created_by_user": 70728800763457,
+        "question": "How many engagements had low projection confidence in August 2026?",
+        "result_id": "01f1f7eea1c71bdcad040384bfa70323",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select sum(paid) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "8634434f8f208fc34025b2cc4d4f4802",
+        "created_by_user": 70728800763457,
+        "question": "How much had clients paid to date across all engagements by the end of August 2026?",
+        "result_id": "01f1f7eea1c7115697c8136d1e347516",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select health_score from dbx_proof.gold.engagement_health_v1 where engagement_id = 20 and period_start = date '2026-08-01'",
+        "benchmark_question_id": "744cd4d176d025514e7a40ec80aa13b7",
+        "created_by_user": 70728800763457,
+        "question": "What was engagement 20's health score in August 2026?",
+        "result_id": "01f1f7eea1c61799bd2585c69793e0a8",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select invoiced from dbx_proof.gold.engagement_financials_v1 where engagement_id = 13 and period_start = date '2026-08-01'",
+        "benchmark_question_id": "66919c20ceaa95f3a54c69822a3f7a2f",
+        "created_by_user": 70728800763457,
+        "question": "How much had been invoiced to date on engagement 13 by the end of August 2026?",
+        "result_id": "01f1f7eea1c51dc49ab99e2e1ca3d829",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select mean_health_score_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "57c8fc167e9c3466856f3867587ae58a",
+        "created_by_user": 70728800763457,
+        "question": "How much did the mean health score of active engagements change from July to August 2026?",
+        "result_id": "01f1f7eea1c51419a91e32cfac70812a",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select portfolio_burn_ratio from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "496e2a0e4ce7acd023ec0f38f72a5379",
+        "created_by_user": 70728800763457,
+        "question": "What was the portfolio burn in August 2026?",
+        "result_id": "01f1f7eea1c419b9a8ca415503377f94",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select blended_margin_ratio from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "452de5865732db5e950f04916cad69c0",
+        "created_by_user": 70728800763457,
+        "question": "What was the blended margin across active engagements in August 2026?",
+        "result_id": "01f1f7eea1c313ccb85689d0dbe54e7c",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select count(*) from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-08-01' and health_band = 'amber'",
+        "benchmark_question_id": "3aef9bd4116f71a8b5547fe242996ad0",
+        "created_by_user": 70728800763457,
+        "question": "How many engagements were in the amber health band in August 2026?",
+        "result_id": "01f1f7eea1c2198e9a0737189f13d466",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select cost_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "1bb8c1bb15a7af22050fc2363a186504",
+        "created_by_user": 70728800763457,
+        "question": "What was the total cost to date across active engagements at the end of August 2026?",
+        "result_id": "01f1f7eea1c11e00b194fd939ca8460e",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select engagements_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "1211155bf2269914c0fe8d23af8399ab",
+        "created_by_user": 70728800763457,
+        "question": "How many engagements were active in August 2026?",
+        "result_id": "01f1f7eea1c1143d9cc022b851dd8610",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select engagement_id from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' order by burn_ratio desc, engagement_id limit 1",
+        "benchmark_question_id": "0a9eb83fe1fd7890cf9c9babe8aefce3",
+        "created_by_user": 70728800763457,
+        "question": "Which engagement had the highest burn in August 2026?",
+        "result_id": "01f1f7eea1c017ee8a93a87bf17c6013",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      },
+      {
+        "benchmark_answer": "select revenue_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+        "benchmark_question_id": "0244c4d2bc6a24008cf831b354dcf317",
+        "created_by_user": 70728800763457,
+        "question": "What was the total revenue to date across active engagements in August 2026?",
+        "result_id": "01f1f7eea1bf1b7bacdb234a50b9e1c4",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f",
+        "status": "DONE"
+      }
+    ]
+  },
+  "details": [
+    {
+      "id": "q01",
+      "question": "How many engagements were active in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "select period_start, engagements_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 768,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "engagements_active",
+                      "position": 1,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 768,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ef-0138-1d49-b59b-ba63f429c5c0",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "1211155bf2269914c0fe8d23af8399ab",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select engagements_active from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 472,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "engagements_active",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 472,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-ff41-1e52-865c-11f5dca260c0",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c1143d9cc022b851dd8610",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q02",
+      "question": "What was the portfolio burn in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT `period_start`, `portfolio_burn_ratio`, ROUND(100 * `portfolio_burn_ratio`, 1) AS burn_pct FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` = DATE'2026-08-01' AND `portfolio_burn_ratio` IS NOT NULL",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 872,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 3,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "portfolio_burn_ratio",
+                      "position": 1,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 18,
+                      "type_text": "DECIMAL(38,18)"
+                    },
+                    {
+                      "name": "burn_pct",
+                      "position": 2,
+                      "type_name": "DECIMAL",
+                      "type_precision": 26,
+                      "type_scale": 1,
+                      "type_text": "DECIMAL(26,1)"
+                    }
+                  ]
+                },
+                "total_byte_count": 872,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-e81e-18be-aeb1-03458b858bee",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "496e2a0e4ce7acd023ec0f38f72a5379",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select portfolio_burn_ratio from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 456,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "portfolio_burn_ratio",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 18,
+                      "type_text": "DECIMAL(38,18)"
+                    }
+                  ]
+                },
+                "total_byte_count": 456,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-e533-13ad-8ebd-a1aa35a4dbac",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c419b9a8ca415503377f94",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q03",
+      "question": "What was the blended margin across active engagements in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT period_start, blended_margin_ratio FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE period_start = DATE'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 776,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "blended_margin_ratio",
+                      "position": 1,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 18,
+                      "type_text": "DECIMAL(38,18)"
+                    }
+                  ]
+                },
+                "total_byte_count": 776,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-edfc-1e91-8c6e-4d274c950e5b",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "452de5865732db5e950f04916cad69c0",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select blended_margin_ratio from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 480,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "blended_margin_ratio",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 18,
+                      "type_text": "DECIMAL(38,18)"
+                    }
+                  ]
+                },
+                "total_byte_count": 480,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-eba4-1ce8-8f4f-b4845a9502ec",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c313ccb85689d0dbe54e7c",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q04",
+      "question": "How many hours had been logged to date across active engagements by the end of August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT `period_start`, `hours_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` = DATE'2026-08-01' AND `hours_to_date_total` IS NOT NULL",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 728,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "hours_to_date_total",
+                      "position": 1,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 2,
+                      "type_text": "DECIMAL(38,2)"
+                    }
+                  ]
+                },
+                "total_byte_count": 728,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-c11d-1346-9c95-d716b60d52f3",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "a54e56b31c90aa431aefe14978356a21",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select hours_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 456,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "hours_to_date_total",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 2,
+                      "type_text": "DECIMAL(38,2)"
+                    }
+                  ]
+                },
+                "total_byte_count": 456,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-be37-1789-ba28-f318c7dda734",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c815ad8a75f21023e99fa9",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q06",
+      "question": "How many active engagements were in the green health band in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT period_start, engagements_green FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE period_start = DATE'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 760,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "engagements_green",
+                      "position": 1,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 760,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-ba59-1302-9297-8fa3084bf9b9",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "a7e0f361d48bdee6ede537f9c3a8c25b",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select engagements_green from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 472,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "engagements_green",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 472,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-b7ca-1a9e-8022-64444e5a1ef2",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c81f72802b374376223676",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q08",
+      "question": "Which engagement had the highest burn in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "WITH ranked AS (\n  SELECT engagement_id, period_start, burn_ratio, ROUND(100 * burn_ratio, 1) AS burn_pct,\n         RANK() OVER (ORDER BY burn_ratio DESC) AS rnk\n  FROM dbx_proof.gold.engagement_burn_v1\n  WHERE period_start = DATE'2026-08-01' AND burn_ratio IS NOT NULL\n)\nSELECT engagement_id, period_start, burn_ratio, burn_pct\nFROM ranked\nWHERE rnk = 1",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 1120,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 4,
+                  "columns": [
+                    {
+                      "name": "engagement_id",
+                      "position": 0,
+                      "type_name": "INT",
+                      "type_text": "INT"
+                    },
+                    {
+                      "name": "period_start",
+                      "position": 1,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "burn_ratio",
+                      "position": 2,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 18,
+                      "type_text": "DECIMAL(38,18)"
+                    },
+                    {
+                      "name": "burn_pct",
+                      "position": 3,
+                      "type_name": "DECIMAL",
+                      "type_precision": 26,
+                      "type_scale": 1,
+                      "type_text": "DECIMAL(26,1)"
+                    }
+                  ]
+                },
+                "total_byte_count": 1120,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ef-090d-1204-9f36-58cef0ec3b03",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "0a9eb83fe1fd7890cf9c9babe8aefce3",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select engagement_id from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' order by burn_ratio desc, engagement_id limit 1",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 424,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "engagement_id",
+                      "position": 0,
+                      "type_name": "INT",
+                      "type_text": "INT"
+                    }
+                  ]
+                },
+                "total_byte_count": 424,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ef-05bf-1781-88e2-75f787661e44",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c017ee8a93a87bf17c6013",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q10",
+      "question": "How many engagements were over 70% burn in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT COUNT(*) AS engagements_over_70pct_burn\nFROM `dbx_proof`.`gold`.`engagement_burn_v1`\nWHERE `period_start` = DATE'2026-08-01'\n  AND `burn_ratio` IS NOT NULL\n  AND `burn_ratio` > 0.70",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 344,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "engagements_over_70pct_burn",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 344,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-ad47-1f1a-a96d-0d4a66bbd1dc",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "c6258649620c13a3ae522b70c0785130",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and burn_ratio > 0.7",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 416,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "count(1)",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 416,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-aacc-1a03-9fd4-cac29284c499",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1ca13249bb07cb1ab48fdad",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q11",
+      "question": "How many engagements were at risk in August 2026, meaning burn over 70% or margin under 15%?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT COUNT(*) AS engagements_at_risk\nFROM `dbx_proof`.`gold`.`engagement_burn_v1`\nWHERE `period_start` = DATE'2026-08-01'\n  AND ((`burn_ratio` > 0.70) OR (`margin_ratio` < 0.15))\n  AND `burn_ratio` IS NOT NULL\n  AND `margin_ratio` IS NOT NULL",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 336,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "engagements_at_risk",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 336,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-b4aa-1e43-9861-f23c5e088914",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "c2f8c8f579be58267a5ecb68cd29d76b",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and (burn_ratio > 0.7 or margin_ratio < 0.15)",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 416,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "count(1)",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 416,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-b14f-1725-b4c7-2c7e95ecf955",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c9193f926c1b40ec89b498",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q12",
+      "question": "How much had been invoiced to date on engagement 13 by the end of August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT `engagement_id`, `period_start`, `invoiced` FROM `dbx_proof`.`gold`.`engagement_financials_v1` WHERE `engagement_id` = 13 AND `period_start` = DATE'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 968,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 3,
+                  "columns": [
+                    {
+                      "name": "engagement_id",
+                      "position": 0,
+                      "type_name": "INT",
+                      "type_text": "INT"
+                    },
+                    {
+                      "name": "period_start",
+                      "position": 1,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "invoiced",
+                      "position": 2,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 2,
+                      "type_text": "DECIMAL(38,2)"
+                    }
+                  ]
+                },
+                "total_byte_count": 968,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-dc4b-1481-bf44-fe27e49b6bba",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "66919c20ceaa95f3a54c69822a3f7a2f",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select invoiced from dbx_proof.gold.engagement_financials_v1 where engagement_id = 13 and period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 456,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "invoiced",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 2,
+                      "type_text": "DECIMAL(38,2)"
+                    }
+                  ]
+                },
+                "total_byte_count": 456,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-d85c-1b46-aacc-4f45352f730c",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c51dc49ab99e2e1ca3d829",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q13",
+      "question": "What was the total unbilled work in progress across all engagements at the end of August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT SUM(`wip_unbilled`) AS total_unbilled_wip, DATE'2026-08-01' AS period_start FROM `dbx_proof`.`gold`.`engagement_financials_v1` WHERE `period_start` = DATE'2026-08-01' AND `wip_unbilled` IS NOT NULL;",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 496,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "total_unbilled_wip",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 4,
+                      "type_text": "DECIMAL(38,4)"
+                    },
+                    {
+                      "name": "period_start",
+                      "position": 1,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    }
+                  ]
+                },
+                "total_byte_count": 496,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-a8de-12de-864c-95e93fec574c",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "eac8301a22ded50adf4a03653e1d019b",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select sum(wip_unbilled) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 424,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "sum(wip_unbilled)",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 4,
+                      "type_text": "DECIMAL(38,4)"
+                    }
+                  ]
+                },
+                "total_byte_count": 424,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-a43b-1385-abfa-cc83f3ec0542",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1cb16398df89d53816aa922",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q14",
+      "question": "What were client 4's payment days (DSO) as of the end of August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT * FROM `dbx_proof`.`gold`.`client_payment_days`(p_client_id => 4, p_period_start => '2026-08-01')",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 768,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 4,
+                  "columns": [
+                    {
+                      "name": "client_id",
+                      "position": 0,
+                      "type_name": "INT",
+                      "type_text": "INT"
+                    },
+                    {
+                      "name": "period_start",
+                      "position": 1,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "dso_days",
+                      "position": 2,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 16,
+                      "type_text": "DECIMAL(38,16)"
+                    },
+                    {
+                      "name": "dso_baseline_days",
+                      "position": 3,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 16,
+                      "type_text": "DECIMAL(38,16)"
+                    }
+                  ]
+                },
+                "total_byte_count": 768,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-a773-1820-a101-49bd034ba479",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "e31d1782776235fe90b6ccaee853b965",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select max(dso_days) from dbx_proof.gold.engagement_financials_v1 where client_id = 4 and period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 424,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "max(dso_days)",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 16,
+                      "type_text": "DECIMAL(38,16)"
+                    }
+                  ]
+                },
+                "total_byte_count": 424,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-a43b-1732-a88a-ded29fdf2b93",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1ca1cd5988fbfff022cf20f",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q18",
+      "question": "How many engagements were in the amber health band in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT COUNT(*) AS amber_engagements_count\nFROM `dbx_proof`.`gold`.`engagement_health_v1`\nWHERE period_start = DATE'2026-08-01'\n  AND health_band ILIKE 'amber'\n  AND health_band IS NOT NULL",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 344,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "amber_engagements_count",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 344,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-f538-1c0d-98f6-927d86222199",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "3aef9bd4116f71a8b5547fe242996ad0",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select count(*) from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-08-01' and health_band = 'amber'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 344,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "count(1)",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 344,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-f235-1655-9401-6155401088a2",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c2198e9a0737189f13d466",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q19",
+      "question": "Which engagement had the lowest health score in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "WITH ranked AS (\n  SELECT \n    `engagement_id`,\n    `period_start`,\n    `health_score`,\n    RANK() OVER (ORDER BY `health_score` ASC) AS rnk\n  FROM `dbx_proof`.`gold`.`engagement_health_v1`\n  WHERE `period_start` = DATE'2026-08-01' AND `health_score` IS NOT NULL\n)\nSELECT `engagement_id`, `period_start`, `health_score`\nFROM ranked\nWHERE rnk = 1;",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 984,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 3,
+                  "columns": [
+                    {
+                      "name": "engagement_id",
+                      "position": 0,
+                      "type_name": "INT",
+                      "type_text": "INT"
+                    },
+                    {
+                      "name": "period_start",
+                      "position": 1,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "health_score",
+                      "position": 2,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 1,
+                      "type_text": "DECIMAL(38,1)"
+                    }
+                  ]
+                },
+                "total_byte_count": 984,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-a89f-1afd-9fed-dc755f751dc6",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "f445c40287a8130e96b9c30bfd9e1503",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select engagement_id from dbx_proof.gold.engagement_health_v1 where period_start = date '2026-08-01' order by health_score, engagement_id limit 1",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 424,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "engagement_id",
+                      "position": 0,
+                      "type_name": "INT",
+                      "type_text": "INT"
+                    }
+                  ]
+                },
+                "total_byte_count": 424,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-a43b-1653-82c2-c55db5af1097",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1cc19a2abb951abc0b6d084",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q20",
+      "question": "What was engagement 20's health score in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "select period_start, health_score from dbx_proof.gold.engagement_health_v1 where engagement_id = 20 and period_start = date'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 768,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "health_score",
+                      "position": 1,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 1,
+                      "type_text": "DECIMAL(38,1)"
+                    }
+                  ]
+                },
+                "total_byte_count": 768,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-d50a-1eaa-ab8e-eed29b414aca",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "744cd4d176d025514e7a40ec80aa13b7",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select health_score from dbx_proof.gold.engagement_health_v1 where engagement_id = 20 and period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 496,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "health_score",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 1,
+                      "type_text": "DECIMAL(38,1)"
+                    }
+                  ]
+                },
+                "total_byte_count": 496,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-d1e3-16ea-b1dd-87f6bb7b292a",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c61799bd2585c69793e0a8",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q21",
+      "question": "What was the total cost to date across active engagements at the end of August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT `period_start`, `cost_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` = DATE'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 760,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "cost_to_date_total",
+                      "position": 1,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 4,
+                      "type_text": "DECIMAL(38,4)"
+                    }
+                  ]
+                },
+                "total_byte_count": 760,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-fbbc-1b85-aff4-4f8ee0556ade",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "1bb8c1bb15a7af22050fc2363a186504",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select cost_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 464,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "cost_to_date_total",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 4,
+                      "type_text": "DECIMAL(38,4)"
+                    }
+                  ]
+                },
+                "total_byte_count": 464,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-f8a0-1b13-b67c-7edf34e2e61d",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c11e00b194fd939ca8460e",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q22",
+      "question": "What was the total revenue to date across active engagements in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT `period_start`, `revenue_to_date_total` FROM `dbx_proof`.`gold`.`portfolio_summary_v1` WHERE `period_start` = DATE'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 792,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "revenue_to_date_total",
+                      "position": 1,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 4,
+                      "type_text": "DECIMAL(38,4)"
+                    }
+                  ]
+                },
+                "total_byte_count": 792,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ef-0ebb-11cc-810e-a0842bb2b481",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "0244c4d2bc6a24008cf831b354dcf317",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select revenue_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 496,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "revenue_to_date_total",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 4,
+                      "type_text": "DECIMAL(38,4)"
+                    }
+                  ]
+                },
+                "total_byte_count": 496,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ef-0c2b-1133-a975-8ba3a481c68e",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1bf1b7bacdb234a50b9e1c4",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q26",
+      "question": "How many engagements had low projection confidence in August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT COUNT(*) AS engagements_low_projection_confidence\nFROM dbx_proof.gold.engagement_burn_v1\nWHERE period_start = DATE'2026-08-01'\n  AND projection_confidence ILIKE '%low%'\n  AND projection_confidence IS NOT NULL",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 360,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "engagements_low_projection_confidence",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 360,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-c81a-197b-9449-052094a8f1ed",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "8b92dcd64ce938bcc45feef5043b3450",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select count(*) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01' and projection_confidence = 'low'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 416,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "count(1)",
+                      "position": 0,
+                      "type_name": "LONG",
+                      "type_text": "BIGINT"
+                    }
+                  ]
+                },
+                "total_byte_count": 416,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-c4a4-182e-8d46-1292003fb963",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c71bdcad040384bfa70323",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q27",
+      "question": "How much had clients paid to date across all engagements by the end of August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "SELECT SUM(engagement_financials_v1.paid) AS total_paid_to_date\nFROM dbx_proof.gold.engagement_financials_v1\nWHERE engagement_financials_v1.period_start = DATE'2026-08-01' AND engagement_financials_v1.paid IS NOT NULL;",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 344,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "total_paid_to_date",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 2,
+                      "type_text": "DECIMAL(38,2)"
+                    }
+                  ]
+                },
+                "total_byte_count": 344,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-cf7c-1d39-8a90-9ae612fa7994",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "8634434f8f208fc34025b2cc4d4f4802",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select sum(paid) from dbx_proof.gold.engagement_financials_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 416,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "sum(paid)",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 2,
+                      "type_text": "DECIMAL(38,2)"
+                    }
+                  ]
+                },
+                "total_byte_count": 416,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-cb51-131b-a59a-ca06be41ffbd",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c7115697c8136d1e347516",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q29",
+      "question": "How many hours were logged across all engagements during August 2026?",
+      "script_finished_run_passed": false,
+      "details": {
+        "actual_response": [
+          {
+            "response": "select period_start, hours_to_date_total from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 752,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "hours_to_date_total",
+                      "position": 1,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 2,
+                      "type_text": "DECIMAL(38,2)"
+                    }
+                  ]
+                },
+                "total_byte_count": 752,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-a72c-10cf-b652-9bf680319ea4",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "BAD",
+        "assessment_reasons": [
+          "RESULT_MISSING_COLUMNS",
+          "LLM_JUDGE_INCORRECT_TABLE_OR_FIELD_USAGE"
+        ],
+        "benchmark_question_id": "f1d94613d814ce07485a50a11ed2eeae",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select sum(period_hours) from dbx_proof.gold.engagement_burn_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 424,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "sum(period_hours)",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 2,
+                      "type_text": "DECIMAL(38,2)"
+                    }
+                  ]
+                },
+                "total_byte_count": 424,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-a43b-15ab-8359-a892ad95844c",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1cc1011903670f57fb93fe3",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    },
+    {
+      "id": "q30",
+      "question": "How much did the mean health score of active engagements change from July to August 2026?",
+      "script_finished_run_passed": true,
+      "details": {
+        "actual_response": [
+          {
+            "response": "select period_start, mean_health_score_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date'2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 768,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 2,
+                  "columns": [
+                    {
+                      "name": "period_start",
+                      "position": 0,
+                      "type_name": "DATE",
+                      "type_text": "DATE"
+                    },
+                    {
+                      "name": "mean_health_score_delta_vs_prior_period",
+                      "position": 1,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 16,
+                      "type_text": "DECIMAL(38,16)"
+                    }
+                  ]
+                },
+                "total_byte_count": 768,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-e13a-14c3-9621-a7f207c80354",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "assessment": "GOOD",
+        "benchmark_question_id": "57c8fc167e9c3466856f3867587ae58a",
+        "eval_run_status": "DONE",
+        "expected_response": [
+          {
+            "response": "select mean_health_score_delta_vs_prior_period from dbx_proof.gold.portfolio_summary_v1 where period_start = date '2026-08-01'",
+            "response_type": "SQL",
+            "sql_execution_result": {
+              "manifest": {
+                "chunks": [
+                  {
+                    "byte_count": 472,
+                    "chunk_index": 0,
+                    "row_count": 1,
+                    "row_offset": 0
+                  }
+                ],
+                "schema": {
+                  "column_count": 1,
+                  "columns": [
+                    {
+                      "name": "mean_health_score_delta_vs_prior_period",
+                      "position": 0,
+                      "type_name": "DECIMAL",
+                      "type_precision": 38,
+                      "type_scale": 16,
+                      "type_text": "DECIMAL(38,16)"
+                    }
+                  ]
+                },
+                "total_byte_count": 472,
+                "total_chunk_count": 1,
+                "total_row_count": 1,
+                "truncated": false
+              },
+              "result": {
+                "chunk_index": 0,
+                "row_count": 1,
+                "row_offset": 0
+              },
+              "statement_id": "01f1f7ee-deca-1c4d-9405-6006c6a59922",
+              "status": {
+                "state": "SUCCEEDED"
+              }
+            }
+          }
+        ],
+        "manual_assessment": false,
+        "result_id": "01f1f7eea1c51419a91e32cfac70812a",
+        "space_id": "01f1f7eea17b1a588cb9d23e2755660f"
+      }
+    }
+  ]
+}
